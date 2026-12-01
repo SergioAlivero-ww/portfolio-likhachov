@@ -9,3 +9,40 @@ code: "https://github.com/SergioAlivero-ww/Journalist-app"
 meta: "PROJECT 002 · 2025–26 · JS · FIREBASE"
 seoDescription: "A journaling app with Google login, a real database and public share links. My first project built without a tutorial, and the first app I use every day."
 ---
+
+import CaseSection from '../../components/case/CaseSection.astro';
+import JournalistFigure from '../../components/figures/JournalistFigure.astro';
+
+<CaseSection label="Summary">
+
+A journaling app with Google login, a real database and public share links. My first project built without a tutorial, and the first app I use every day.
+
+</CaseSection>
+
+<CaseSection label="Why I built it">
+
+Courses taught me pieces of JavaScript, but not how they fit together. So I built something real, with real problems, in plain JavaScript on purpose.
+
+</CaseSection>
+
+<CaseSection label="How it works">
+
+<JournalistFigure />
+
+`Firestore → entries (state) → UI`, plus the URL as part of the state: `?entry=id` is the private view, `?share=id` is a public, read-only view. Navigation runs on `history.pushState`, without page reloads. Login has two paths: popup on desktop, redirect on mobile. A service worker keeps the app shell in cache.
+
+</CaseSection>
+
+<CaseSection label="Hard parts">
+
+- **Login on phones.** `signInWithPopup` didn't work reliably on mobile. I added a separate flow with `signInWithRedirect` and `getRedirectResult()`.
+- **The URL as app state.** Share links open one entry directly, in read-only mode, without reloading the page.
+- **Events on a dynamic UI.** After rendering with `innerHTML`, listeners went missing or got duplicated. I learned to bind them after every render.
+
+</CaseSection>
+
+<CaseSection label="What I learned">
+
+Keep data, state, rendering and events separate. Test on real phones, because mobile has its own bugs. Think in systems, not in lines of code.
+
+</CaseSection>

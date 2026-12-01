@@ -1,0 +1,59 @@
+---
+// Journalist — how it works: data → state → UI, the URL as part of the state,
+// two login paths and the service worker cache.
+import Figure from '../Figure.astro';
+---
+
+<Figure num={1} caption="How it works" class="my-4">
+  <svg class="gfx" viewBox="-1 -1 345 428" style="max-width: 440px" role="img" aria-labelledby="jr-title jr-desc">
+    <title id="jr-title">Journalist: how it works</title>
+    <desc id="jr-desc">
+      Firestore feeds entries (the state), which render the UI. The URL is part of the state: ?entry=id is the private
+      view, ?share=id is a public, read-only view; navigation uses history.pushState without page reloads. Login:
+      popup on desktop, redirect on mobile. A service worker keeps the app shell in cache.
+    </desc>
+    <defs>
+      <marker id="jr-a" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+        <path class="head" d="M0 0 L8 4 L0 8 Z"></path>
+      </marker>
+    </defs>
+
+    <!-- Data → state → UI -->
+    <rect class="box" x="0.5" y="0.5" width="149" height="43"></rect>
+    <text class="t strong" x="12" y="27" font-size="15">Firestore</text>
+    <path class="wire" d="M75 44 V84" marker-end="url(#jr-a)"></path>
+    <rect class="box" x="0.5" y="84.5" width="149" height="43"></rect>
+    <text class="t strong" x="12" y="111" font-size="15">entries (state)</text>
+    <path class="wire" d="M75 128 V168" marker-end="url(#jr-a)"></path>
+    <rect class="box" x="0.5" y="168.5" width="149" height="43"></rect>
+    <text class="t strong" x="12" y="195" font-size="15">UI</text>
+
+    <!-- URL as part of the state -->
+    <rect class="box" x="174.5" y="62.5" width="168" height="122"></rect>
+    <text class="t strong" x="186" y="86" font-size="15">URL</text>
+    <text class="t-mono" x="186" y="110" font-size="14">?entry=id</text>
+    <text class="t-muted" x="186" y="128" font-size="14">private view</text>
+    <text class="t-mono" x="186" y="150" font-size="14">?share=id</text>
+    <text class="t-muted" x="186" y="168" font-size="14">public, read-only view</text>
+    <path class="wire" d="M174 106 H150" marker-end="url(#jr-a)"></path>
+    <text class="t-mono" x="174" y="208" font-size="13">history.pushState</text>
+    <text class="t-muted" x="174" y="226" font-size="13">without page reloads</text>
+
+    <!-- Login: two paths -->
+    <rect class="box" x="0.5" y="250.5" width="342" height="75"></rect>
+    <text class="t strong" x="12" y="275" font-size="15">Login</text>
+    <line class="rule" x1="171" x2="171" y1="284" y2="318"></line>
+    <text class="t-mono" x="12" y="300" font-size="14">popup</text>
+    <text class="t-muted" x="12" y="318" font-size="14">desktop</text>
+    <text class="t-mono" x="184" y="300" font-size="14">redirect</text>
+    <text class="t-muted" x="184" y="318" font-size="14">mobile</text>
+
+    <!-- Service worker -->
+    <rect class="box" x="0.5" y="358.5" width="149" height="65"></rect>
+    <text class="t strong" x="12" y="385" font-size="15">service worker</text>
+    <path class="wire" d="M150 391 H174" marker-end="url(#jr-a)"></path>
+    <rect class="box-dash" x="174.5" y="358.5" width="168" height="65"></rect>
+    <text class="t strong" x="186" y="385" font-size="15">app shell</text>
+    <text class="t-muted" x="186" y="405" font-size="14">in cache</text>
+  </svg>
+</Figure>

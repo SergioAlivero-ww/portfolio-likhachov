@@ -9,3 +9,38 @@ code: "https://github.com/SergioAlivero-ww/astra-focus-tracker"
 meta: "PROJECT 003 · 2026 · JS · LOCALSTORAGE"
 seoDescription: "A focus timer: create activities, set daily goals, start, pause and watch live progress."
 ---
+
+import CaseSection from '../../components/case/CaseSection.astro';
+import AstraFigure from '../../components/figures/AstraFigure.astro';
+
+<CaseSection label="Summary">
+
+A focus timer: create activities, set daily goals, start, pause and watch live progress.
+
+</CaseSection>
+
+<CaseSection label="Why I built it">
+
+To understand application state: what you store, what you calculate and what you show.
+
+</CaseSection>
+
+<CaseSection label="How it works">
+
+<AstraFigure />
+
+</CaseSection>
+
+<CaseSection label="Hard parts">
+
+- **Time from timestamps, not `seconds++`.** Start, pause and resume calculate time from `Date.now()`, so the result stays correct even when the browser slows down timers.
+- **Two views, one truth.** The home view and the detail view update live from the same state.
+- **Daily reset** without breaking saved data.
+
+</CaseSection>
+
+<CaseSection label="What I learned">
+
+Design the state before the UI. Separate stored data from calculated values. Plan the architecture before adding features.
+
+</CaseSection>

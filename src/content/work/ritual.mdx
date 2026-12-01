@@ -9,3 +9,43 @@ code: "https://github.com/SergioAlivero-ww/ritual-habit-tracker"
 meta: "PROJECT 004 · 2026 · JS · LOCALSTORAGE"
 seoDescription: "A habit tracker: add daily habits, tick them off and see today's progress. Every new day, habits reset by themselves."
 ---
+
+import CaseSection from '../../components/case/CaseSection.astro';
+import RitualFigure from '../../components/figures/RitualFigure.astro';
+
+<CaseSection label="Summary">
+
+A habit tracker: add daily habits, tick them off and see today's progress. Every new day, habits reset by themselves.
+
+</CaseSection>
+
+<CaseSection label="Why I built it">
+
+After Journalist I wanted to rebuild the basics in a smaller, cleaner project: state, rendering from data, events and localStorage.
+
+</CaseSection>
+
+<CaseSection label="How it works">
+
+<RitualFigure />
+
+</CaseSection>
+
+<CaseSection label="Hard parts">
+
+- **A daily reset that never deletes habits,** only their status.
+- **The whole UI rendered from one array.** Change the data, render again.
+
+</CaseSection>
+
+<CaseSection label="Known issue">
+
+`getTodayDate()` uses `toISOString()`, which is UTC time. In Poland habits reset at 1:00 at night (2:00 in summer), not at midnight. The fix is to build the date from local time.
+
+</CaseSection>
+
+<CaseSection label="What I learned">
+
+Small projects are the best place to train fundamentals. Render the UI from the data, never the other way round.
+
+</CaseSection>
