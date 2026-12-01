@@ -1,129 +1,355 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Serhii Likhachov — AI &amp; automation, n8n, API integrations</title>
+  <meta name="description" content="Serhii Likhachov builds AI automations and API integrations that run in production for small businesses. Case study: KSeF Cost Radar, an n8n system live with a client.">
+  <meta property="og:title" content="Serhii Likhachov — AI &amp; automation">
+  <meta property="og:description" content="Automations that run in production. Case study: KSeF Cost Radar.">
+  <meta property="og:image" content="https://serhii-likhachov-portfolio.netlify.app/assets/img/radar/cover.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232A2926'/%3E%3Cpath d='M9 8v16h12' fill='none' stroke='%23E0A852' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/sheet.css">
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
 
+  <header class="topbar">
+    <div class="frame">
+      <a class="brand" href="#top">LIKHACHOV <span>/ PATHWAY</span></a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#work"><span class="n">01</span>Work</a>
+        <a href="#index"><span class="n">02</span>Index</a>
+        <a href="#method"><span class="n">03</span>Method</a>
+        <a href="#field"><span class="n">04</span>Field</a>
+        <a href="#log"><span class="n">05</span>Log</a>
+        <a href="#contact"><span class="n">06</span>Contact</a>
+      </nav>
+      <span class="rev">REV 2.0</span>
+    </div>
+  </header>
 
-    <nav id="navbar">
-       <div id="ham">
-            <span></span>
-            <span></span>
-            <span></span>
-       </div> 
-       <div id="links">
-            <a href="#Home">Home</a>
-            <a href="#About">About me</a>
-            <a href="#Projects">Projects</a>
-            <a href="#Contact">Contact</a>
-       </div>
-    </nav>
-    <section id="Home"> 
-        <div id="hero_img"> <img id="imgHero" src="imgs/Photobetter.jpg" alt="A serene landscape with a pathway leading into the distance, symbolizing a journey.">
-       </div>
-       <div id="hero_texts">
-            <h1 id="h1Hero">Welcome to my pathway</h1>
-            <p id="p1Hero">This is my personal portfolio, where you can get to know me both as a developer and as a human being. Here you will find my projects, my thoughts about learning, and the steps I am taking along my pathway.</p>
-            <p id="p2Hero">I hope this place feels calm, honest, and real.</p>
-       </div>
+  <main id="main">
+
+    <!-- § 00 HERO -->
+    <section class="frame hero" id="top">
+      <p class="label">§ 00 — Serhii Likhachov · Gdańsk, PL</p>
+      <h1>I build automations that run <span class="hl">in production</span>.</h1>
+      <p class="lead">AI, n8n and API integrations for small businesses. I start with the client, not the code: I spent years in sales and customer service, so I know what a working day looks like on the other side.</p>
+      <div class="hero-tags" aria-label="Core skills">
+        <span>n8n</span><span>KSeF API</span><span>OpenAI</span><span>JavaScript</span><span>REST &amp; webhooks</span><span>Client onboarding</span>
+      </div>
+      <div class="actions">
+        <a class="btn btn--ink" href="work/ksef-cost-radar.html">Read the case study →</a>
+        <a class="btn" href="https://github.com/SergioAlivero-ww" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="btn" href="https://www.linkedin.com/in/serhiilikhachov/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn" href="mailto:serhii.likhachov.dev@gmail.com">Email</a>
+      </div>
+
+      <div class="figures" aria-label="Key figures">
+        <div><b>79</b><span>n8n nodes in production</span></div>
+        <div><b>3</b><span>workflows, one system</span></div>
+        <div><b>&lt; 3 mo</b><span>from idea to live with a client</span></div>
+        <div><b>2–5 h</b><span>of invoice work saved per week</span></div>
+      </div>
     </section>
-    <section id="About" class="about-section">
-  <div class="container">
-    <h2>About me</h2>
 
-    <p>
-      I’m learning frontend development by building real projects.
-    </p>
+    <!-- § 01 SELECTED WORK -->
+    <section class="frame section" id="work">
+      <div class="sec-head">
+        <span class="label"><b>§ 01</b>Selected work</span>
+        <span class="label">Project 001</span>
+      </div>
 
-    <p>
-      I focus on understanding how applications actually work — state, data flow and user interaction — not just how they look.
-    </p>
+      <div class="case">
+        <div>
+          <p class="label">AmberLabs · 2026 · <span class="status status--live">Live</span></p>
+          <h2>KSeF Cost Radar</h2>
+          <p class="meta">n8n · KSeF API v2 · OpenAI · Google Sheets · Gmail · Telegram<br>Live with a client since November 2026</p>
+          <p>A weekly cost report for a small hospitality business, built automatically from purchase invoices in KSeF, Poland's national e-invoicing system.</p>
+          <p>The owner tracked costs by hand in a notebook, about an hour a day, and saw overspending only after the month had ended. Now one email arrives every Monday at 8:00: what was spent, how it compares with a typical week, and what stands out and why.</p>
 
-    <p>
-      Journalist is my first full application and the foundation of everything I build next.
-    </p>
-  </div>
-</section>
-    <section id="Projects">
-        <h2 id="Projects_H2">My Projects</h2>
+          <div class="formula" aria-label="Alert rule">alert ⇐ cost<sub>week</sub> vs median(cost<sub>w−1 … w−4</sub>)</div>
 
-       <div class="project-card">
-          <a href="Journalist.html" class="project-preview-link">
-             <img src="imgs/journalist-cover.png" alt="Journalist app preview" />
-          </a>
-        <h3>Journalist</h3>
+          <ol class="notes">
+            <li><span>D-01</span><div><b>AI does one job only.</b><p>It assigns categories to new line items. It never calculates and never sees amounts.</p></div></li>
+            <li><span>D-02</span><div><b>Privacy by design.</b><p>The model gets an item name. No tax IDs, no suppliers, no money.</p></div></li>
+            <li><span>D-03</span><div><b>A human checks every report.</b><p>Approval at 5:00. No click by 8:00 means it goes out anyway.</p></div></li>
+            <li><span>D-04</span><div><b>Fails loudly.</b><p>A separate error workflow reports any failed step to the team.</p></div></li>
+          </ol>
 
-        <p>
-        Minimalist journaling app built with Vanilla JavaScript and Firebase, focused on clarity, writing flow and mobile-first UX.
-        </p>
+          <div class="actions">
+            <a class="btn btn--ink" href="work/ksef-cost-radar.html">Full case study →</a>
+            <a class="btn" href="https://github.com/SergioAlivero-ww/ksef-cost-radar" target="_blank" rel="noopener">Repository ↗</a>
+          </div>
+        </div>
 
-        <p class="project-note">
-        This is the first application I built that I actually use every day.
-        </p>
+        <figure class="fig">
+          <div class="fig-box draw">
+            <svg class="dgm dgm-v" viewBox="0 0 320 690" role="img" aria-label="KSeF Cost Radar data flow, step by step from KSeF to the weekly report">
+              <defs>
+                <marker id="ahv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="arrow" d="M0 1L10 5L0 9z"/></marker>
+              </defs>
+              <path class="dim" d="M8 10H18M8 600H18M13 10V600"/>
+              <text class="t2" transform="translate(6 305) rotate(-90)" text-anchor="middle">79 NODES · 20 JS</text>
+              <g text-anchor="middle">
+                <rect class="box" x="36" y="10" width="270" height="46"/><text x="171" y="30">Schedule</text><text class="t2" x="171" y="46">Monday 05:00</text>
+                <rect class="box" x="36" y="88" width="270" height="46"/><text x="171" y="108">KSeF API v2</text><text class="t2" x="171" y="124">read-only token · RSA-OAEP</text>
+                <rect class="box" x="36" y="166" width="270" height="46"/><text x="171" y="186">De-duplicate</text><text class="t2" x="171" y="202">safe to run twice</text>
+                <rect class="box" x="36" y="244" width="270" height="46"/><text x="171" y="264">Parse XML FA(3)</text><text class="t2" x="171" y="280">corrections, EUR, gross prices</text>
+                <rect class="box box--main" x="36" y="322" width="270" height="46"/><text x="171" y="342">Categorize</text><text class="t2" x="171" y="358">memory first · new items → OpenAI</text>
+                <rect class="box" x="36" y="400" width="270" height="46"/><text x="171" y="420">Calculate week</text><text class="t2" x="171" y="436">plain JS · median of 4 weeks</text>
+                <rect class="box box--main" x="36" y="478" width="270" height="46"/><text x="171" y="498">Approval gate · 05:00</text><text class="t2" x="171" y="514">no click by 08:00 → sends</text>
+                <rect class="box box--hl" x="36" y="556" width="270" height="46"/><text x="171" y="576">Report → client · 08:00</text><text x="171" y="592" style="font-size:11px">email · Telegram · web</text>
+                <rect class="box box--dash" x="36" y="634" width="270" height="46"/><text x="171" y="654">Error workflow</text><text class="t2" x="171" y="670">any failure → team</text>
+              </g>
+              <path class="ln flow" d="M171 56V86" marker-end="url(#ahv)"/>
+              <path class="ln flow" d="M171 134V164" marker-end="url(#ahv)"/>
+              <path class="ln flow" d="M171 212V242" marker-end="url(#ahv)"/>
+              <path class="ln flow" d="M171 290V320" marker-end="url(#ahv)"/>
+              <path class="ln flow" d="M171 368V398" marker-end="url(#ahv)"/>
+              <path class="ln flow" d="M171 446V476" marker-end="url(#ahv)"/>
+              <path class="ln flow" d="M171 524V554" marker-end="url(#ahv)"/>
+            </svg>
+            <svg class="dgm dgm-h" viewBox="0 0 560 660" role="img" aria-labelledby="f1t f1d">
+              <title id="f1t">KSeF Cost Radar data flow</title>
+              <desc id="f1d">Every Monday at 5:00 the workflow logs in to KSeF, removes duplicates, parses XML invoices into line items, assigns categories from memory or with an AI model, calculates the week, waits for human approval and sends the report to the client at 8:00. A separate error workflow alerts the team.</desc>
+              <defs>
+                <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow" d="M0 1L10 5L0 9z"/></marker>
+              </defs>
 
-        
-            <div class="project-card-links">
-                <a href="https://journalist-e3348.web.app" target="_blank">Live</a>
-                <a href="https://github.com/SergioAlivero-ww/Journalist-app" target="_blank">Code</a>
-                <a href="Journalist.html">Case Study</a>
-            </div>
-            </div>
-      <!-- 2 -->
-            <div class="project-card">
-          <a href="https://ritual-by-likhachov.netlify.app" class="project-preview-link ritual-preview-link">
-             <img src="imgs/R2.png" alt="Ritual app preview" />
-          </a>
-        <h3>Ritual</h3>
+              <!-- dimension line -->
+              <path class="dim" d="M14 22H24M14 618H24M19 22V618"/>
+              <text class="t2" transform="translate(10 320) rotate(-90)" text-anchor="middle">RADAR WORKFLOW · 79 NODES · 20 JS</text>
 
-        <p>
-        Minimalist habit tracker built with Vanilla JavaScript, practicing state-driven rendering, daily reset logic and responsive UI design.        </p>
+              <!-- main column -->
+              <g text-anchor="middle">
+                <rect class="box" x="44" y="22" width="220" height="44"/>
+                <text x="154" y="42">Schedule</text><text class="t2" x="154" y="57">Monday 05:00</text>
 
-            <div class="project-card-links">
-                <a href="https://ritual-by-likhachov.netlify.app" target="_blank">Live</a>
-                <a href="https://github.com/SergioAlivero-ww/ritual-habit-tracker" target="_blank">Code</a>
-                <a href="Ritual.html">Case Study</a>
-            </div>
-            </div>
-      <!-- 3 -->
+                <rect class="box" x="44" y="98" width="220" height="44"/>
+                <text x="154" y="118">KSeF API v2</text><text class="t2" x="154" y="133">token login · RSA-OAEP</text>
 
-            <div class="project-card">
-          <a href="https://astra-focus-tracker.netlify.app/" class="project-preview-link astra-preview-link">
-             <img src="imgs/Astra1.png" alt="Astra app preview" />
-          </a>
-        <h3>Astra</h3>
+                <rect class="box" x="44" y="174" width="220" height="44"/>
+                <text x="154" y="194">De-duplicate</text><text class="t2" x="154" y="209">by KSeF number</text>
 
-        <p>
-        Minimalist focus time tracker built with Vanilla JavaScript, featuring timestamp-based timers, daily goals, live progress tracking and localStorage persistence.        </p>
+                <rect class="box" x="44" y="250" width="220" height="44"/>
+                <text x="154" y="270">Parse XML FA(3)</text><text class="t2" x="154" y="285">→ net PLN line items</text>
 
-            <div class="project-card-links">
-                <a href="https://astra-focus-tracker.netlify.app/" target="_blank">Live</a>
-                <a href="https://github.com/SergioAlivero-ww/astra-focus-tracker" target="_blank">Code</a>
-                <a href="Astra.html">Case Study</a>
-            </div>
-            </div>
-                </section>
+                <rect class="box box--main" x="44" y="326" width="220" height="44"/>
+                <text x="154" y="346">Category in memory?</text><text class="t2" x="154" y="361">yes → skip AI</text>
 
+                <rect class="box" x="44" y="422" width="220" height="44"/>
+                <text x="154" y="442">Calculate week</text><text class="t2" x="154" y="457">plain JS · median of 4 wks</text>
 
-             <footer id="Contact">
-  <p>Serhii Likhachov Pathway</p>
-  <p>© 2025 My Personal Portfolio. All rights reserved.</p>
+                <rect class="box box--main" x="44" y="498" width="220" height="44"/>
+                <text x="154" y="518">Approval gate</text><text class="t2" x="154" y="533">human ✓ at 05:00</text>
 
-  <p class="footer-text">
-    If you’d like to talk or build something together, you can find me here:
-  </p>
+                <rect class="box box--hl" x="44" y="574" width="220" height="44"/>
+                <text x="154" y="594">Report → client</text><text x="154" y="609" style="font-size:11px">08:00 · email · Telegram · web</text>
+              </g>
 
-  <div class="footer-links">
-    <a class="footer-link" href="https://www.linkedin.com/in/serhiilikhachov/?skipRedirect=true">LinkedIn</a>
-    <a class="footer-link" href="https://github.com/SergioAlivero-ww">GitHub</a>
-  </div>
-</footer>
+              <!-- flow -->
+              <path class="ln flow" d="M154 66V96" marker-end="url(#ah)"/>
+              <path class="ln flow" d="M154 142V172" marker-end="url(#ah)"/>
+              <path class="ln flow" d="M154 218V248" marker-end="url(#ah)"/>
+              <path class="ln flow" d="M154 294V324" marker-end="url(#ah)"/>
+              <path class="ln flow" d="M154 370V420" marker-end="url(#ah)"/>
+              <path class="ln flow" d="M154 466V496" marker-end="url(#ah)"/>
+              <path class="ln flow" d="M154 542V572" marker-end="url(#ah)"/>
+
+              <!-- AI branch -->
+              <g text-anchor="middle">
+                <rect class="box" x="318" y="326" width="200" height="44"/>
+                <text x="418" y="346">OpenAI</text><text class="t2" x="418" y="361">item name only · closed list</text>
+              </g>
+              <path class="ln flow" d="M264 348H316" marker-end="url(#ah)"/>
+              <text class="t2" x="290" y="341" text-anchor="middle">no</text>
+              <path class="ln flow" d="M418 370V396H154" />
+
+              <!-- annotations -->
+              <path class="lead-ln" d="M264 120H318"/>
+              <text class="t2" x="324" y="124">read-only token, revocable</text>
+              <path class="lead-ln" d="M264 196H318"/>
+              <text class="t2" x="324" y="200">safe to run twice</text>
+              <path class="lead-ln" d="M264 272H318"/>
+              <text class="t2" x="324" y="268">corrections, EUR,</text>
+              <text class="t2" x="324" y="282">gross-price invoices</text>
+              <path class="lead-ln" d="M264 520H318"/>
+              <text class="t2" x="324" y="516">no click by 08:00</text>
+              <text class="t2" x="324" y="530">→ sends on its own</text>
+
+              <!-- error workflow -->
+              <g text-anchor="middle">
+                <rect class="box box--dash" x="318" y="574" width="200" height="44"/>
+                <text x="418" y="594">Error workflow</text><text class="t2" x="418" y="609">any failure → team</text>
+              </g>
+            </svg>
+          </div>
+          <figcaption><span>Fig. 1 — Radar data flow</span><span>Scale: none</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- § 02 INDEX OF WORK -->
+    <section class="frame section" id="index">
+      <div class="sec-head">
+        <span class="label"><b>§ 02</b>Index of work</span>
+        <span class="label">Drawing register</span>
+      </div>
+
+      <table class="register">
+        <thead>
+          <tr><th>No.</th><th>Project</th><th>Stack</th><th>Year</th><th></th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="no">001</td>
+            <td class="name"><b>KSeF Cost Radar</b><span>Weekly cost report from KSeF e-invoices, live with a client.</span><span class="status status--live">Live</span></td>
+            <td class="stack">n8n · KSeF API · OpenAI</td>
+            <td class="year">2026</td>
+            <td class="links"><a href="work/ksef-cost-radar.html">Case study</a><a href="https://github.com/SergioAlivero-ww/ksef-cost-radar" target="_blank" rel="noopener">Repo ↗</a></td>
+          </tr>
+          <tr>
+            <td class="no">002</td>
+            <td class="name"><b>Journalist</b><span>Journaling app: Google login, Firestore, CRUD, shareable public entries.</span></td>
+            <td class="stack">JS · Firebase</td>
+            <td class="year">2025–26</td>
+            <td class="links"><a href="Journalist.html">Notes</a><a href="https://journalist-e3348.web.app" target="_blank" rel="noopener">Live ↗</a><a href="https://github.com/SergioAlivero-ww/Journalist-app" target="_blank" rel="noopener">Code ↗</a></td>
+          </tr>
+          <tr>
+            <td class="no">003</td>
+            <td class="name"><b>Astra</b><span>Focus timer with timestamp-based timing, daily goals and localStorage.</span></td>
+            <td class="stack">JS</td>
+            <td class="year">2026</td>
+            <td class="links"><a href="Astra.html">Notes</a><a href="https://astra-focus-tracker.netlify.app/" target="_blank" rel="noopener">Live ↗</a><a href="https://github.com/SergioAlivero-ww/astra-focus-tracker" target="_blank" rel="noopener">Code ↗</a></td>
+          </tr>
+          <tr>
+            <td class="no">004</td>
+            <td class="name"><b>Ritual</b><span>Habit tracker with state-driven rendering and daily reset logic.</span></td>
+            <td class="stack">JS</td>
+            <td class="year">2026</td>
+            <td class="links"><a href="Ritual.html">Notes</a><a href="https://ritual-by-likhachov.netlify.app" target="_blank" rel="noopener">Live ↗</a><a href="https://github.com/SergioAlivero-ww/ritual-habit-tracker" target="_blank" rel="noopener">Code ↗</a></td>
+          </tr>
+          <tr>
+            <td class="no">005</td>
+            <td class="name"><b>Lingua</b><span>Language-learning app, built with Jakub.</span></td>
+            <td class="stack">Lovable · Supabase</td>
+            <td class="year">2024</td>
+            <td class="links"><span class="muted mono">Archived</span></td>
+          </tr>
+          <tr class="slot">
+            <td class="no">006</td>
+            <td class="name"><b>Next sheet</b><span>Reserved.</span></td>
+            <td class="stack">—</td>
+            <td class="year">—</td>
+            <td class="links"></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- § 03 METHOD -->
+    <section class="frame section" id="method">
+      <div class="sec-head">
+        <span class="label"><b>§ 03</b>Method</span>
+        <span class="label">How I build</span>
+      </div>
+      <p class="lead" style="margin-bottom:36px">Technology is the last step, not the first. This is the process behind the Radar, and the one I'll use for the next client.</p>
+      <ol class="steps">
+        <li><span class="label">01 · Discover</span><h3>Talk first</h3><p>A client interview before any code: how they work today, where they lose time, what they really need. The Mom Test, not a feature list.</p></li>
+        <li><span class="label">02 · Specify</span><h3>Write it down</h3><p>Every decision in a written technical report. The Radar went through five versions, reviewed by my business partner.</p></li>
+        <li><span class="label">03 · Build</span><h3>Boring where it counts</h3><p>Plain code for the numbers, AI only where it adds value. Privacy and failure handling are designed in, not added later.</p></li>
+        <li><span class="label">04 · Go live</span><h3>Meet them where they are</h3><p>No new app, no login. The result arrives by email and on the phone, with a human check before it does.</p></li>
+        <li><span class="label">05 · Support</span><h3>Stay after launch</h3><p>Fixes and changes based on client feedback. The first live report is the start, not the end.</p></li>
+      </ol>
+    </section>
+
+    <!-- § 04 FIELD -->
+    <section class="frame section" id="field">
+      <div class="sec-head">
+        <span class="label"><b>§ 04</b>Build + field</span>
+        <span class="label">Two halves</span>
+      </div>
+      <p class="lead" style="margin-bottom:36px">I can build it, and I can sit across the table from the person who pays for it. Door-to-door sales, a hotel front desk and cold calls taught me the second part.</p>
+
+      <div class="halves">
+        <div class="half">
+          <span class="label">A · Build</span>
+          <h3>Engineering</h3>
+          <table class="spec">
+            <tr><th>Automation</th><td><b>n8n</b> (Code nodes, error workflows), webhooks, REST APIs, <b>KSeF API v2</b></td></tr>
+            <tr><th>AI</th><td><b>OpenAI API</b>, Claude, Claude Code, Cursor, Lovable</td></tr>
+            <tr><th>Code</th><td><b>JavaScript</b> (ES6+, async/await), HTML, CSS, Tailwind, Git</td></tr>
+            <tr><th>Data</th><td>Google Sheets, Firebase, Supabase, JSON, XML</td></tr>
+          </table>
+        </div>
+        <div class="half">
+          <span class="label">B · Field</span>
+          <h3>People and sales</h3>
+          <table class="spec">
+            <tr><th>Sales</th><td>Door-to-door PV and heat pumps, <b>PLN 35–70k</b> per deal, co-closed 2 deals</td></tr>
+            <tr><th>Conversion</th><td><b>10–15 bookings a month</b> moved from Booking.com to direct</td></tr>
+            <tr><th>Clients</th><td>Discovery calls, onboarding, post-launch support, cold calls to business owners</td></tr>
+            <tr><th>Hotel tech</th><td>HART PMS, Profitroom, Booking.com, daily</td></tr>
+            <tr><th>Languages</th><td><b>Polish</b> (fluent), <b>Russian</b> (native), <b>English</b> (B2), Ukrainian (understanding)</td></tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- § 05 LOG -->
+    <section class="frame section" id="log">
+      <div class="sec-head">
+        <span class="label"><b>§ 05</b>Log</span>
+        <span class="label">From store to system</span>
+      </div>
+      <ol class="axis">
+        <li><span class="label">2020–24</span><b>Bar, bakery, construction</b><p>Head baker, bartender, renovation crew. Work with people, under pressure.</p></li>
+        <li><span class="label">2023–24</span><b>Three online stores</b><p>Chinese suppliers, ads for the US market. First taste of building a business.</p></li>
+        <li><span class="label">2024</span><b>Lingua</b><p>Language-learning app, built with Jakub.</p></li>
+        <li><span class="label">2025</span><b>Code + sales</b><p>JavaScript apps after work. Door-to-door sales, then the hotel front desk.</p></li>
+        <li class="now"><span class="label">2026</span><b>AmberLabs</b><p>Co-founder &amp; CTO. First product live with a client: KSeF Cost Radar.</p></li>
+      </ol>
+
+      <table class="spec roles">
+        <tr><th>Sep 2026 – now</th><td><b>Co-Founder &amp; CTO · AmberLabs</b> — modern tech &amp; AI for SMEs. Architecture, build, client discovery, data privacy rules.</td></tr>
+        <tr><th>2025 – now</th><td><b>Receptionist · hotel, Gdańsk</b> — guest service, payments and invoicing, direct-booking conversion.</td></tr>
+        <tr><th>2025 · 4 mo</th><td><b>Sales Representative · 4eco</b> — PV and heat pumps door to door, subsidy paperwork, CRM.</td></tr>
+      </table>
+    </section>
+
+    <!-- § 06 CONTACT -->
+    <section class="frame section" id="contact">
+      <div class="sec-head">
+        <span class="label"><b>§ 06</b>Contact</span>
+        <span class="label">Gdańsk · remote</span>
+      </div>
+      <div class="contact">
+        <div>
+          <h2>Let's talk.</h2>
+          <p class="lead">About a role, a project, or a process that eats your team's time.</p>
+          <a class="mail" href="mailto:serhii.likhachov.dev@gmail.com">serhii.likhachov.dev@gmail.com</a>
+        </div>
+        <div class="actions" style="justify-content:flex-start">
+          <a class="btn" href="https://www.linkedin.com/in/serhiilikhachov/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="btn" href="https://github.com/SergioAlivero-ww" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="frame footer">
+    <table class="titleblock" aria-label="Title block">
+      <tr><td class="k">Project</td><td class="big" colspan="3">Likhachov / Pathway</td></tr>
+      <tr><td class="k">Drawn</td><td>S. Likhachov</td><td class="k">Rev</td><td>2.0</td></tr>
+      <tr><td class="k">Date</td><td>2026-12</td><td class="k">Sheet</td><td>01 / 02</td></tr>
+      <tr><td class="k">Loc</td><td>Gdańsk, PL</td><td class="k">Scale</td><td>1 : 1</td></tr>
+    </table>
+  </footer>
+
+  <script src="assets/js/sheet.js" defer></script>
 </body>
-    <script src="portfolio.js"></script>
 </html>

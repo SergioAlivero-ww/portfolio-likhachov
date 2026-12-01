@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KSeF Cost Radar — case study · Serhii Likhachov</title>
+  <meta name="description" content="How I built KSeF Cost Radar: an n8n system that turns Polish e-invoices into a weekly cost report for a small business. Discovery, architecture, engineering decisions and testing.">
+  <meta property="og:title" content="KSeF Cost Radar — case study">
+  <meta property="og:description" content="An n8n system live with a client: KSeF API, AI categorisation with privacy by design, human approval gate.">
+  <meta property="og:image" content="https://serhii-likhachov-portfolio.netlify.app/assets/img/radar/cover.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232A2926'/%3E%3Cpath d='M9 8v16h12' fill='none' stroke='%23E0A852' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/sheet.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="frame">
+      <a class="brand" href="../index.html">LIKHACHOV <span>/ PATHWAY</span></a>
+      <span class="rev">SHEET 001 · KSEF COST RADAR</span>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="frame doc-head">
+      <a class="back" href="../index.html#work">← Back to index</a>
+      <p class="label" style="margin-top:28px">Project 001 · AmberLabs · 2026 · <span class="status status--live">Live</span></p>
+      <h1>KSeF Cost Radar</h1>
+      <p class="lead">A weekly cost report for a small business, built automatically from purchase invoices in KSeF, Poland's national e-invoicing system. Every Monday at 8:00 the owner gets one email: how much was spent, how it compares with a typical week, and what stands out and why.</p>
+
+      <div class="figures" style="margin-top:44px">
+        <div><b>79</b><span>nodes in the main workflow</span></div>
+        <div><b>20</b><span>Code nodes in JavaScript</span></div>
+        <div><b>3</b><span>workflows: radar, page API, alerts</span></div>
+        <div><b>16.11.2026</b><span>first live report for the client</span></div>
+      </div>
+    </section>
+
+    <div class="frame cols" style="padding-top:clamp(40px,6vw,72px)">
+      <aside class="side">
+        <ol class="toc">
+          <li><a href="#summary">00 Summary</a></li>
+          <li><a href="#problem">01 Problem</a></li>
+          <li><a href="#discovery">02 Discovery</a></li>
+          <li><a href="#solution">03 What it does</a></li>
+          <li><a href="#architecture">04 Architecture</a></li>
+          <li><a href="#decisions">05 Decisions</a></li>
+          <li><a href="#testing">06 Testing</a></li>
+          <li><a href="#delivery">07 Delivery</a></li>
+          <li><a href="#screens">08 Screens</a></li>
+        </ol>
+      </aside>
+
+      <article>
+        <!-- 00 -->
+        <section class="block" id="summary" style="padding-top:0">
+          <span class="label">00 · Summary</span>
+          <table class="spec">
+            <tr><th>Client</th><td>Owner of a small hospitality business (anonymous)</td></tr>
+            <tr><th>My role</th><td><b>Technical co-founder.</b> Discovery, system design, build, launch and support. My business partner reviewed every technical decision.</td></tr>
+            <tr><th>Timeline</th><td>Customer interview in September 2026, about five weeks of building in October and November, first live report on 16 November 2026</td></tr>
+            <tr><th>Stack</th><td>n8n Cloud, KSeF API v2, OpenAI API, Google Sheets, Gmail, Telegram Bot API, one static HTML/CSS/JS page</td></tr>
+            <tr><th>Status</th><td>Live. Runs every Monday.</td></tr>
+          </table>
+        </section>
+
+        <!-- 01 -->
+        <section class="block prose" id="problem">
+          <span class="label">01 · Problem</span>
+          <h2>The data existed. Nobody had time to read it.</h2>
+          <p>The owner tracked costs by hand in a notebook. It took about an hour a day, and overspending only showed up after the month had ended.</p>
+          <p>Since 2026 most purchase invoices in Poland go through KSeF, with every line item in structured XML. So the information was already there, line by line. The problem was never data. It was time and attention.</p>
+        </section>
+
+        <!-- 02 -->
+        <section class="block prose" id="discovery">
+          <span class="label">02 · Discovery</span>
+          <h2>Start with the person, not the tool</h2>
+          <p>Before any technology I ran a customer interview using The Mom Test: questions about what the owner does today and what it costs them, not "would you like an app that…". The pain came first: one hour a day with a notebook and no warning before the month went over budget.</p>
+          <p class="quote">The conclusion: the owner doesn't need a dashboard. They need one clear message, once a week, where they already are.</p>
+          <p>That turned into design constraints before a single node was built:</p>
+          <ul>
+            <li><strong>No new app, no login, no spreadsheets.</strong> Email, a short phone message and one web page.</li>
+            <li><strong>Explain, don't just show.</strong> Every alert says which item, which supplier and how much more.</li>
+            <li><strong>Client data stays private.</strong> AI sees as little as possible.</li>
+            <li><strong>Never send something wrong.</strong> A human checks the report, without making the client wait.</li>
+          </ul>
+        </section>
+
+        <!-- 03 -->
+        <section class="block prose" id="solution">
+          <span class="label">03 · What it does</span>
+          <h2>Every Monday, from 5:00 to 8:00</h2>
+          <ol class="decisions" style="margin-bottom:24px">
+            <li><span>05:00</span><div><h3>Download</h3><p>Logs in to the KSeF API and downloads all purchase invoices from last week (Monday to Sunday, Polish time).</p></div></li>
+            <li><span>Parse</span><div><h3>Read the XML</h3><p>Turns every FA(3) invoice into line items. Correction invoices, foreign currencies and gross-price invoices all end up as net amounts in PLN.</p></div></li>
+            <li><span>Classify</span><div><h3>Assign a category</h3><p>Food, cleaning supplies, laundry, fixed costs, other. Known items come from memory. Only new items go to an AI model.</p></div></li>
+            <li><span>Compute</span><div><h3>Calculate the week</h3><p>Plain code: totals per category, comparison with a typical week and alerts that explain why.</p></div></li>
+            <li><span>08:00</span><div><h3>Approve and send</h3><p>The report reaches us first. At 8:00 the client gets an email, a short Telegram message and a link to the full report page.</p></div></li>
+          </ol>
+          <div class="formula">alert ⇐ cost<sub>week</sub> vs median(cost<sub>w−1 … w−4</sub>)</div>
+          <p>On the web page the client can mark any invoice as "don't count", for example a private purchase. Totals, comparisons and alerts recalculate instantly, also for past weeks.</p>
+          <figure class="fig" style="margin-top:28px">
+            <div class="fig-box" style="padding:0;background:#11161c">
+              <video src="../assets/img/radar/demo.mp4" poster="../assets/img/radar/cover.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Demo of the report page with test data"></video>
+            </div>
+            <figcaption><span>Fig. 1 — Report page, test data</span><span>UI in Polish</span></figcaption>
+          </figure>
+        </section>
+
+        <!-- 04 -->
+        <section class="block" id="architecture">
+          <span class="label">04 · Architecture</span>
+          <h2>Three workflows, one system</h2>
+          <figure class="fig" style="margin:24px 0 28px">
+            <div class="fig-box draw scroll-x">
+              <svg class="dgm dgm-wide" viewBox="0 0 770 410" role="img" aria-labelledby="f2t f2d">
+                <title id="f2t">KSeF Cost Radar system architecture</title>
+                <desc id="f2d">The Radar workflow reads invoices from KSeF, asks OpenAI only for new item categories, stores data in Google Sheets and sends the report through Gmail and Telegram to the owner. A page API workflow serves the web page from the same Google Sheets data. An error workflow alerts the team about any failure.</desc>
+                <defs>
+                  <marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow" d="M0 1L10 5L0 9z"/></marker>
+                </defs>
+                <g text-anchor="middle">
+                  <rect class="box" x="20" y="40" width="130" height="50"/><text x="85" y="61">KSeF API v2</text><text class="t2" x="85" y="77">invoices · XML</text>
+                  <rect class="box" x="20" y="150" width="130" height="50"/><text x="85" y="171">OpenAI</text><text class="t2" x="85" y="187">item names only</text>
+                  <rect class="box" x="480" y="20" width="130" height="44"/><text x="545" y="39">Gmail</text><text class="t2" x="545" y="54">approval · report</text>
+                  <rect class="box" x="480" y="84" width="130" height="44"/><text x="545" y="103">Telegram</text><text class="t2" x="545" y="118">totals only</text>
+                  <rect class="box box--hl" x="640" y="50" width="110" height="48"/><text x="695" y="70">Owner</text><text x="695" y="86" style="font-size:11px">Mon 08:00</text>
+                  <rect class="box" x="200" y="270" width="220" height="50"/><text x="310" y="291">Google Sheets</text><text class="t2" x="310" y="307">items · memory · weeks</text>
+                  <rect class="box" x="480" y="270" width="130" height="50"/><text x="545" y="291">Page API · 21</text><text class="t2" x="545" y="307">one webhook</text>
+                  <rect class="box" x="640" y="270" width="110" height="50"/><text x="695" y="291">Web page</text><text class="t2" x="695" y="307">static HTML</text>
+                  <rect class="box box--dash" x="480" y="354" width="270" height="40"/><text x="615" y="378">Error workflow · 4 → team</text>
+                </g>
+                <rect class="box box--main" x="200" y="20" width="220" height="200"/>
+                <text x="216" y="44">Radar workflow · 79</text>
+                <path class="dim" d="M216 54H404"/>
+                <g class="t2-list">
+                  <text class="t2" x="216" y="76">01  schedule · Mon 05:00</text>
+                  <text class="t2" x="216" y="96">02  KSeF login · download</text>
+                  <text class="t2" x="216" y="116">03  de-duplicate · parse XML</text>
+                  <text class="t2" x="216" y="136">04  categorize</text>
+                  <text class="t2" x="216" y="156">05  calculate week</text>
+                  <text class="t2" x="216" y="176">06  approval gate</text>
+                  <text class="t2" x="216" y="196">07  send · then save</text>
+                </g>
+                <path class="ln flow" d="M150 65H198" marker-end="url(#a4)"/>
+                <path class="ln flow" d="M152 175H198" marker-start="url(#a4)" marker-end="url(#a4)"/>
+                <path class="ln flow" d="M420 42H478" marker-end="url(#a4)"/>
+                <path class="ln flow" d="M420 106H478" marker-end="url(#a4)"/>
+                <path class="ln flow" d="M610 42H624V64H638" marker-end="url(#a4)"/>
+                <path class="ln flow" d="M610 106H624V84H638" marker-end="url(#a4)"/>
+                <path class="ln flow" d="M310 222V268" marker-start="url(#a4)" marker-end="url(#a4)"/>
+                <path class="ln flow" d="M422 295H478" marker-start="url(#a4)" marker-end="url(#a4)"/>
+                <path class="ln flow" d="M612 295H638" marker-start="url(#a4)" marker-end="url(#a4)"/>
+                <text class="t2" x="625" y="262" text-anchor="middle">POST · token · CORS</text>
+                <path class="lead-ln" d="M420 200H450V374H478"/>
+                <path class="lead-ln" d="M545 320V352"/>
+                <text class="t2" x="85" y="230" text-anchor="middle">new items only,</text>
+                <text class="t2" x="85" y="244" text-anchor="middle">closed category list</text>
+              </svg>
+            </div>
+            <figcaption><span>Fig. 2 — System architecture</span><span class="mobile-hint">Scroll →</span></figcaption>
+          </figure>
+
+          <table class="register register--plain">
+            <thead><tr><th>Workflow</th><th>Nodes</th><th>What it does</th></tr></thead>
+            <tbody>
+              <tr><td class="name"><b>Radar</b></td><td class="stack">79</td><td>KSeF, parsing, categories, weekly calculation, approval gate, sending, saving</td></tr>
+              <tr><td class="name"><b>Page API</b></td><td class="stack">21</td><td>One webhook for the web page: read 8 weeks of data, exclude or restore an invoice</td></tr>
+              <tr><td class="name"><b>Alerts</b></td><td class="stack">4</td><td>Error workflow: any failed node sends the step, error and time to the team</td></tr>
+            </tbody>
+          </table>
+          <p class="muted" style="font-size:14px;margin-top:14px">Main workflow node types: 20 Code (JavaScript), 14 Telegram, 11 Gmail, 10 Google Sheets, 7 HTTP Request, 1 OpenAI.</p>
+        </section>
+
+        <!-- 05 -->
+        <section class="block" id="decisions">
+          <span class="label">05 · Engineering decisions</span>
+          <h2>Why it's built this way</h2>
+          <ol class="decisions">
+            <li><span>D-01</span><div><h3>AI does one job only</h3><p>The model assigns a category to new line items. It never calculates, never writes report text and never sees amounts. Memory comes first, so the model sees each new item only once. Answers are checked against a closed list; anything outside it becomes "other". If the AI call fails three times, the report still goes out on time and memory stays clean.</p></div></li>
+            <li><span>D-02</span><div><h3>Privacy by design</h3><p>The model gets a number and an item name, for example <code>{"id": 1, "nazwa": "Jaja L 30 szt."}</code>. No tax IDs, no supplier names, no amounts. The KSeF token is read-only and the client can revoke it at any time. The Telegram message contains totals only.</p></div></li>
+            <li><span>D-03</span><div><h3>A human checks every report, without becoming a bottleneck</h3><p>The report reaches us at 5:00 with two buttons: "send at 8:00" or "hold". No decision by 8:00 means it goes out automatically and we get a notice. The client never waits for us.</p></div></li>
+            <li><span>D-04</span><div><h3>Safe to run twice</h3><p>Invoices are de-duplicated by their KSeF number. A week that was already sent is recognised and nothing goes out again. The week is saved only after the email is sent, so an interrupted run leaves no half-written data.</p></div></li>
+            <li><span>D-05</span><div><h3>Same numbers everywhere</h3><p>The Monday email and the web page use the same calculation and the same thresholds. Without exclusions the results match to the grosz, verified on five test weeks.</p></div></li>
+            <li><span>D-06</span><div><h3>Fails loudly</h3><p>An empty week, a second empty week in a row, KSeF not responding, the AI failing, Telegram not delivering, a report sent without approval: each case has its own handling and its own message to the team.</p></div></li>
+            <li><span>D-07</span><div><h3>Respects API limits</h3><p>KSeF allows 16 invoice downloads per minute and 64 per hour, so downloads run one every 5 seconds with retries. A backfill mode loads past weeks for a new client without sending anything.</p></div></li>
+          </ol>
+        </section>
+
+        <!-- 06 -->
+        <section class="block" id="testing">
+          <span class="label">06 · Testing</span>
+          <h2>Tested cases</h2>
+          <ul class="checks">
+            <li>Correction invoices (the difference is counted)</li>
+            <li>Invoice in EUR</li>
+            <li>Gross-price invoices</li>
+            <li>Week with no invoices</li>
+            <li>KSeF outage</li>
+            <li>AI outage and invalid AI answers</li>
+            <li>Workflow run twice</li>
+            <li>Approval with no click</li>
+            <li>"Hold" decision</li>
+            <li>Telegram failure</li>
+            <li>Web page on Safari, Chrome, Android, iPhone</li>
+            <li>Email vs page totals, five test weeks</li>
+          </ul>
+        </section>
+
+        <!-- 07 -->
+        <section class="block prose" id="delivery">
+          <span class="label">07 · Delivery</span>
+          <h2>How it was built and handed over</h2>
+          <ul>
+            <li><strong>Written spec first.</strong> Every decision went through a written technical report, five versions in total, reviewed by my business partner.</li>
+            <li><strong>Built next to a full-time job.</strong> About five weeks, around two hours a day, alongside night shifts.</li>
+            <li><strong>Fitted to the client's routine.</strong> A weekly report on the phone, in plain Polish, ready to forward.</li>
+            <li><strong>Support after launch.</strong> Fixes and changes based on client feedback.</li>
+          </ul>
+          <p>Time saved for the client: 2–5 hours of invoice work per week, compared with the notebook.</p>
+        </section>
+
+        <!-- 08 -->
+        <section class="block" id="screens">
+          <span class="label">08 · Screens</span>
+          <h2>What the client sees</h2>
+          <p class="muted" style="font-size:14px;margin-bottom:22px">All screenshots use test data. The interface is in Polish, for a Polish client.</p>
+          <div class="shots">
+            <figure class="fig"><div class="fig-box"><img src="../assets/img/radar/email-report.jpg" alt="Weekly email report with totals per category" loading="lazy"></div><figcaption><span>Fig. 3 — Weekly email</span></figcaption></figure>
+            <figure class="fig"><div class="fig-box"><img src="../assets/img/radar/alerts.jpg" alt="Alerts explaining which items and suppliers caused higher costs" loading="lazy"></div><figcaption><span>Fig. 4 — Alerts with reasons</span></figcaption></figure>
+            <figure class="fig"><div class="fig-box"><img src="../assets/img/radar/categories-and-items.jpg" alt="Categories and line items" loading="lazy"></div><figcaption><span>Fig. 5 — Categories and items</span></figcaption></figure>
+            <figure class="fig"><div class="fig-box"><img src="../assets/img/radar/invoices-exclude.jpg" alt="Invoice list with a don't count option" loading="lazy"></div><figcaption><span>Fig. 6 — "Don't count" toggle</span></figcaption></figure>
+            <figure class="fig wide"><div class="fig-box" style="background:#F2EFE8"><img src="../assets/img/radar/telegram.jpg" alt="Short Telegram summary on a phone" loading="lazy" style="height:420px;object-fit:contain;object-position:center"></div><figcaption><span>Fig. 7 — Telegram summary, totals only</span></figcaption></figure>
+          </div>
+        </section>
+
+        <section class="block">
+          <div class="cta-box">
+            <p>KSeF Cost Radar is a commercial AmberLabs product, so the workflows and code are not public. I'm happy to walk you through the live system.</p>
+            <div class="actions">
+              <a class="btn btn--ink" href="mailto:serhii.likhachov.dev@gmail.com?subject=KSeF%20Cost%20Radar">Ask for a walkthrough</a>
+              <a class="btn" href="https://github.com/SergioAlivero-ww/ksef-cost-radar" target="_blank" rel="noopener">Repository ↗</a>
+            </div>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="frame footer">
+    <table class="titleblock" aria-label="Title block">
+      <tr><td class="k">Project</td><td class="big" colspan="3">KSeF Cost Radar</td></tr>
+      <tr><td class="k">Drawn</td><td>S. Likhachov</td><td class="k">Rev</td><td>2.0</td></tr>
+      <tr><td class="k">Date</td><td>2026-12</td><td class="k">Sheet</td><td>02 / 02</td></tr>
+      <tr><td class="k">Client</td><td>Confidential</td><td class="k">Status</td><td>Live</td></tr>
+    </table>
+  </footer>
+
+  <script src="../assets/js/sheet.js" defer></script>
+</body>
+</html>
