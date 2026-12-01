@@ -4,11 +4,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionHead from '../components/SectionHead.astro';
 import Button from '../components/Button.astro';
 import StatBar from '../components/StatBar.astro';
-import SpecTable from '../components/SpecTable.astro';
 import Register from '../components/Register.astro';
 import EmailCopy from '../components/EmailCopy.astro';
 import RadarReportCard from '../components/RadarReportCard.tsx';
-import { getWork, sheetFor, toRegisterRow } from '../lib/work';
+import { getWork, toRegisterRow } from '../lib/work';
+import { LINKEDIN, GITHUB, EMAIL } from '../lib/links';
 
 const title = 'Serhii Likhachov — AI & Automation · n8n · API integrations';
 const description =
@@ -20,15 +20,11 @@ const CV = {
   aiPl: '/cv/Serhii_Likhachov_CV_AI_Automation.pdf',
   csPl: '/cv/Serhii_Likhachov_CV_Customer_Success.pdf',
 };
-const LINKEDIN = 'https://www.linkedin.com/in/serhiilikhachov/';
-const GITHUB = 'https://github.com/SergioAlivero-ww';
-const EMAIL = 'mailto:serhii.likhachov.dev@gmail.com';
 
-const heroStats = [
-  { value: '79', label: 'n8n nodes in production' },
-  { value: '2–5 h', label: 'saved per week' },
-  { value: '< 3 mo', label: 'idea to live' },
-  { value: 'PL · RU · EN', label: 'working languages' },
+const radarStats = [
+  { value: '79', label: 'automation steps (n8n nodes)' },
+  { value: '2–5 h', label: 'saved for the owner every week' },
+  { value: '< 3 months', label: 'from first interview to live' },
 ];
 
 const steps = [
@@ -64,14 +60,6 @@ const steps = [
   },
 ];
 
-const build: [string, string][] = [
-  ['AUTOMATION', 'n8n (Code nodes, error workflows), webhooks, REST APIs, KSeF API v2'],
-  ['AI', 'OpenAI API, Claude, Claude Code, Cursor, Lovable'],
-  ['CODE', 'JavaScript (ES6+, async/await), HTML, CSS, Tailwind, Git'],
-  ['DATA', 'Google Sheets, Firebase, Supabase, JSON, XML'],
-  ['SYSTEMS', 'KSeF, HART PMS, Profitroom, Booking.com'],
-];
-
 const timeline = [
   {
     when: 'Sep 2026 – now',
@@ -100,12 +88,26 @@ const timeline = [
   },
 ];
 
+const skills: { label: string; items: string[] }[] = [
+  { label: 'Automation', items: ['n8n (Code nodes, error workflows)', 'webhooks', 'REST APIs', 'KSeF API v2'] },
+  { label: 'AI', items: ['OpenAI API', 'Claude', 'Claude Code', 'Cursor', 'Lovable'] },
+  { label: 'Code', items: ['JavaScript (ES6+, async/await)', 'HTML', 'CSS', 'Tailwind', 'Git'] },
+  { label: 'Data', items: ['Google Sheets', 'Firebase', 'Supabase', 'JSON', 'XML'] },
+  { label: 'Systems', items: ['KSeF', 'HART PMS', 'Profitroom', 'Booking.com'] },
+];
+
+const languages = [
+  { name: 'Polish', level: 'Fluent' },
+  { name: 'Russian', level: 'Native' },
+  { name: 'English', level: 'B2' },
+  { name: 'Ukrainian', level: 'Understanding' },
+];
+
 // Featured projects (Radar) are in § 01, so the register starts at 002
 const registerRows = (await getWork()).filter((entry) => !entry.data.featured).map(toRegisterRow);
-const sheet = await sheetFor();
 ---
 
-<BaseLayout title={title} description={description} home sheet={sheet}>
+<BaseLayout title={title} description={description} home>
   <!-- ============ § 00 — HERO ============ -->
   <section class="wrap pt-5 pb-5 md:pt-10 md:pb-7" aria-labelledby="hero-title">
     <p class="label text-muted">§ 00 — SERHII LIKHACHOV · GDAŃSK, PL</p>
@@ -120,7 +122,7 @@ const sheet = await sheetFor();
       AI &amp; AUTOMATION · N8N · API INTEGRATIONS · CO-FOUNDER &amp; CTO @ AMBERLABS · GDAŃSK
     </p>
     <div class="mt-5 flex flex-col gap-1.5 sm:flex-row sm:flex-wrap">
-      <Button href="/work/ksef-cost-radar/">Read the Radar case study →</Button>
+      <Button href="#work">See my work ↓</Button>
       <Button href={CV.aiEn} variant="secondary" download>Download CV ↓</Button>
     </div>
     <p class="mt-3 flex flex-wrap gap-x-1 font-mono text-small">
@@ -130,17 +132,17 @@ const sheet = await sheetFor();
       <span class="text-muted" aria-hidden="true">·</span>
       <a class="link" href={EMAIL}>Email</a>
     </p>
-    <div class="mt-6 md:mt-8">
-      <StatBar items={heroStats} />
-    </div>
   </section>
 
   <!-- ============ § 01 — SELECTED WORK ============ -->
   <section id="work" class="wrap py-5 md:py-7">
     <SectionHead num="01" label="SELECTED WORK" aside="AMBERLABS · 2026 · LIVE" />
-    <div class="mt-5 grid gap-6 xl:grid-cols-[minmax(0,1fr)_680px] xl:gap-6">
+    <div class="mt-5 grid gap-6 xl:grid-cols-[minmax(0,1fr)_420px] xl:gap-6">
       <div>
         <h2 class="text-h2 font-semibold tracking-tight">KSeF Cost Radar</h2>
+        <p class="mt-2 max-w-text text-lead">
+          A tool that turns a company's purchase invoices into one clear cost report every Monday.
+        </p>
         <div class="mt-3 max-w-text space-y-2">
           <p>
             The owner of a small hospitality business tracked costs by hand in a notebook, about an hour a day.
@@ -152,13 +154,16 @@ const sheet = await sheetFor();
           </p>
           <p>The notebook is gone. The owner saves 2–5 hours a week.</p>
         </div>
+        <div class="mt-4 max-w-text">
+          <StatBar items={radarStats} />
+        </div>
         <p class="mt-3 font-mono text-small text-muted">n8n · KSeF API v2 · OpenAI · Google Sheets · Gmail · Telegram</p>
-        <p class="mt-3 flex flex-wrap gap-x-3 gap-y-1 font-mono text-small">
-          <a class="link" href="/work/ksef-cost-radar/">Read the case study →</a>
-          <a class="link" href="https://github.com/SergioAlivero-ww/ksef-cost-radar" target="_blank" rel="noopener"
-            >Repository ↗</a
+        <div class="mt-4 flex flex-col gap-1.5 sm:flex-row sm:flex-wrap">
+          <Button href="/work/ksef-cost-radar/">Read the case study →</Button>
+          <Button href="https://github.com/SergioAlivero-ww/ksef-cost-radar" variant="secondary" external
+            >Repository ↗</Button
           >
-        </p>
+        </div>
       </div>
       <RadarReportCard client:visible figure={1} caption="Weekly report" />
     </div>
@@ -208,32 +213,50 @@ const sheet = await sheetFor();
       and at a hotel front desk, and taught myself to code after work. So I build for the people who use the tool, not
       for other engineers.
     </p>
-    <div class="mt-6 grid gap-6 lg:grid-cols-2 lg:gap-6">
-      <div>
-        <h3 class="label mb-1.5 text-muted">Build</h3>
-        <SpecTable rows={build} />
-      </div>
-      <div>
-        <h3 class="label mb-1.5 text-muted">Experience</h3>
-        <ol class="border-t border-line">
-        {
-          timeline.map((item) => (
-            <li class="grid gap-0.5 border-b border-line py-2 md:grid-cols-[8rem_1fr] md:gap-3">
-              <p class="font-mono text-small text-muted">{item.when}</p>
-              <div>
-                <p class="font-semibold">{item.role}</p>
-                <p class="mt-0.5">{item.text}</p>
-              </div>
-            </li>
-          ))
-        }
-        </ol>
-      </div>
+
+    <!-- Experience: one timeline, every entry in the same grid (date | role | description) -->
+    <h3 class="label mt-6 text-muted">Experience</h3>
+    <ol class="mt-1.5 border-t border-line">
+      {
+        timeline.map((item) => (
+          <li class="grid gap-0.5 border-b border-line py-2 md:grid-cols-[8rem_15rem_1fr] md:items-baseline md:gap-3">
+            <p class="font-mono text-small text-muted">{item.when}</p>
+            <p class="font-semibold">{item.role}</p>
+            <p class="max-w-text">{item.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+
+    <!-- Skills: 5 equal columns, 2 on phones -->
+    <h3 class="label mt-6 text-muted">Skills</h3>
+    <div class="mt-1.5 grid grid-cols-2 gap-x-3 gap-y-4 lg:grid-cols-5">
+      {
+        skills.map((group) => (
+          <div class="border-t border-line pt-1.5">
+            <h4 class="label text-ink">{group.label}</h4>
+            <ul class="mt-1 space-y-0.5">
+              {group.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
     </div>
-    <p class="mt-4 font-mono text-small">
-      <span class="label mr-2 text-muted">LANGUAGES</span>Polish (fluent) · Russian (native) · English (B2) · Ukrainian
-      (understanding)
-    </p>
+
+    <!-- Languages: 4 equal tiles -->
+    <h3 class="label mt-6 text-muted">Languages</h3>
+    <dl class="mt-1.5 grid grid-cols-2 gap-px border border-line bg-line md:grid-cols-4">
+      {
+        languages.map((lang) => (
+          <div class="bg-paper px-2 py-2">
+            <dt class="text-stat font-medium tracking-tight">{lang.name}</dt>
+            <dd class="label mt-0.5 text-muted">{lang.level}</dd>
+          </div>
+        ))
+      }
+    </dl>
   </section>
 
   <!-- ============ § 05 — CONTACT ============ -->

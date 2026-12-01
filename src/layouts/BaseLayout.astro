@@ -1,5 +1,5 @@
 ---
-// Shared page frame: <head> with meta tags, navigation, main content, title block.
+// Shared page frame: <head> with meta tags, navigation, main content, footer.
 // Fonts: IBM Plex, local files. latin + latin-ext covers Polish letters (ą, ł, ń, ś…).
 import '@fontsource/ibm-plex-sans/latin-400.css';
 import '@fontsource/ibm-plex-sans/latin-ext-400.css';
@@ -13,18 +13,16 @@ import '@fontsource/ibm-plex-mono/latin-500.css';
 import '@fontsource/ibm-plex-mono/latin-ext-500.css';
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
-import TitleBlock from '../components/TitleBlock.astro';
+import Footer from '../components/Footer.astro';
 
 interface Props {
   title: string;
   description: string;
   /** true only on the home page: nav links scroll within the page */
   home?: boolean;
-  /** "SHEET" value in the title block */
-  sheet?: string;
 }
 
-const { title, description, home = false, sheet = '01 / 05' } = Astro.props;
+const { title, description, home = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 // Preview image for links (LinkedIn, Slack …): public/og.png, 1200×630
 const ogImage = new URL('/og.png', Astro.site);
@@ -62,6 +60,6 @@ const ogAlt = 'Serhii Likhachov. I build automations that run in production. Cas
     <main id="main">
       <slot />
     </main>
-    <TitleBlock sheet={sheet} />
+    <Footer />
   </body>
 </html>

@@ -22,13 +22,13 @@ Netlify builds with `npm run build` and publishes `dist/` (see `netlify.toml`).
 ```
 src/
   styles/global.css        design tokens (colours, fonts, sizes, 8 px grid) + base styles
-  layouts/BaseLayout.astro <head>, meta tags, fonts, navigation, title block
+  layouts/BaseLayout.astro <head>, meta tags, fonts, navigation, footer
   pages/index.astro        home page § 00–§ 05
   pages/work/[slug].astro  one page per project, shared header
   content.config.ts        the "work" collection (fields of a project)
   content/work/*.mdx       projects: front matter = register data, body = case study
   components/              Nav, SectionHead, Button, Figure, StatBar, SpecTable,
-                           Register, TitleBlock, EmailCopy, RadarReportCard (React)
+                           Register, Footer, EmailCopy, RadarReportCard (React)
   components/case/         blocks for case studies (CaseSection, Decision, …)
   components/figures/      technical drawings (SVG)
 public/cv/                 CV files (EN and PL)
@@ -43,4 +43,4 @@ public/cv/                 CV files (EN and PL)
    Shown in § 01 Selected work instead of the register? Add `featured: true` (Radar has it).
 
 The project appears in the register on the home page automatically, sorted by number,
-gets its own page at `/work/my-project/` and the next sheet number in the title block.
+and gets its own page at `/work/my-project/`.

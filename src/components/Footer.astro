@@ -1,0 +1,22 @@
+---
+// Footer: a thin line, name and place on the left, contact links on the right.
+// Phones: the links go below the name.
+import { LINKEDIN, GITHUB, EMAIL } from '../lib/links';
+---
+
+<footer class="mt-7 pb-5 md:mt-10">
+  <div class="wrap">
+    <div
+      class="flex flex-col gap-1 border-t border-line pt-3 font-mono text-small sm:flex-row sm:items-baseline sm:justify-between sm:gap-3"
+    >
+      <p class="text-muted">Serhii Likhachov · Gdańsk · © 2026</p>
+      <p class="flex flex-wrap gap-x-1">
+        <a class="link" href={LINKEDIN} target="_blank" rel="noopener">LinkedIn</a>
+        <span class="text-muted" aria-hidden="true">·</span>
+        <a class="link" href={GITHUB} target="_blank" rel="noopener">GitHub</a>
+        <span class="text-muted" aria-hidden="true">·</span>
+        <a class="link" href={EMAIL}>Email</a>
+      </p>
+    </div>
+  </div>
+</footer>

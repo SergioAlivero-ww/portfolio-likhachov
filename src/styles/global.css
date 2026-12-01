@@ -9,7 +9,7 @@
   /* --- Colours (CLAUDE.md) --- */
   --color-paper: #FAF8F4;      /* warm white background */
   --color-ink: #2A2926;        /* graphite: text, lines, drawings */
-  --color-muted: #66625B;      /* secondary text: 5.7:1 on paper (WCAG AA) */
+  --color-muted: #57534C;      /* secondary text: 7.2:1 on paper (WCAG AA with margin) */
   --color-line: #D9D3C8;       /* hairlines that separate content */
   --color-amber: #E0A852;      /* highlighter: max 1–2 times per screen,
                                   never as text colour (too light on paper) */

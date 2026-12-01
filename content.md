@@ -34,18 +34,12 @@ Linia roli (mono):
 `AI & AUTOMATION · N8N · API INTEGRATIONS · CO-FOUNDER & CTO @ AMBERLABS · GDAŃSK`
 
 Przyciski (2 główne):
-- `Read the Radar case study →` (do podstrony Radaru)
+- `See my work ↓` (przewija do § 01)
 - `Download CV ↓` (CV AI & Automation EN)
 
 Małe linki pod przyciskami: `LinkedIn` · `GitHub` · `Email`
 
-Pasek liczb (4):
-| Liczba | Podpis |
-|---|---|
-| 79 | n8n nodes in production |
-| 2–5 h | saved per week |
-| < 3 mo | idea to live |
-| PL · RU · EN | working languages |
+Hero nie ma paska liczb (liczby są w § 01).
 
 ---
 
@@ -55,6 +49,9 @@ Etykieta: `§ 01 — SELECTED WORK` · po prawej: `AMBERLABS · 2026 · LIVE`
 
 Tytuł: **KSeF Cost Radar**
 
+Podtytuł (większy niż zwykły tekst):
+A tool that turns a company's purchase invoices into one clear cost report every Monday.
+
 Tekst:
 The owner of a small hospitality business tracked costs by hand in a notebook, about an hour a day. Overspending showed up only after the month had ended.
 
@@ -62,12 +59,21 @@ Now one report arrives every Monday at 8:00: what was spent, how it compares wit
 
 The notebook is gone. The owner saves 2–5 hours a week.
 
-Stack (mono): `n8n · KSeF API v2 · OpenAI · Google Sheets · Gmail · Telegram`
+Pasek liczb (3), pod tekstem:
+| Liczba | Podpis |
+|---|---|
+| 79 | automation steps (n8n nodes) |
+| 2–5 h | saved for the owner every week |
+| < 3 months | from first interview to live |
 
-Linki: `Read the case study →` · `Repository ↗` (https://github.com/SergioAlivero-ww/ksef-cost-radar)
+Stack (mała linia, mono, ciemnoszary): `n8n · KSeF API v2 · OpenAI · Google Sheets · Gmail · Telegram`
+
+Przyciski (jak w hero):
+- `Read the case study →` (główny, do podstrony Radaru)
+- `Repository ↗` (drugi, https://github.com/SergioAlivero-ww/ksef-cost-radar)
 
 ### GRAFIKA: karta raportu jako rysunek techniczny produktu
-Karta zbudowana w kodzie (komponent), NIE screenshot. Styl portfolio: ostre rogi, grafit, bursztyn tylko na ostatnim słupku. Wokół karty 3 objaśnienia z cienkimi liniami (jak na rysunku technicznym).
+Karta zbudowana w kodzie (komponent), NIE screenshot. Styl portfolio: ostre rogi, grafit, bursztyn na ostatnim słupku i na kółkach z numerami. Na karcie 3 małe bursztynowe kółka z numerami 1, 2, 3, bezpośrednio na elementach karty (linia typowego tygodnia, alert, nagłówek). POD kartą legenda z tymi samymi numerami. Bez dymka po najechaniu (opis dla czytników ekranu w aria-label).
 
 Zawartość karty:
 ```
@@ -86,10 +92,10 @@ Last 7 weeks (k zł)                    - - - typical 15.7
 
 TEST DATA · TRANSLATED FROM POLISH · SIMPLIFIED
 ```
-Objaśnienia:
-1. → do przerywanej linii: `typical week = median of the last 4 weeks`
-2. → do alertu: `alerts explain why: item, supplier, amount`
-3. → do nagłówka: `arrives Monday 08:00 · email + Telegram`
+Legenda pod kartą (numer = kółko na karcie):
+1. kółko na przerywanej linii: `typical week = median of the last 4 weeks`
+2. kółko przy alercie: `alerts explain why: item, supplier, amount`
+3. kółko przy nagłówku: `arrives Monday 08:00 · email + Telegram`
 
 Animacja: słupki rosną raz, gdy sekcja wjedzie na ekran. Przy `prefers-reduced-motion` od razu pełna wysokość.
 
@@ -156,16 +162,11 @@ Tytuł: **Self-taught. Customer-tested.**
 Tekst:
 I didn't start with a computer science degree. I started in bakeries, on building sites, in door-to-door sales and at a hotel front desk, and taught myself to code after work. So I build for the people who use the tool, not for other engineers.
 
-### Lewa kolumna: Build
-| | |
-|---|---|
-| AUTOMATION | n8n (Code nodes, error workflows), webhooks, REST APIs, KSeF API v2 |
-| AI | OpenAI API, Claude, Claude Code, Cursor, Lovable |
-| CODE | JavaScript (ES6+, async/await), HTML, CSS, Tailwind, Git |
-| DATA | Google Sheets, Firebase, Supabase, JSON, XML |
-| SYSTEMS | KSeF, HART PMS, Profitroom, Booking.com |
+Kolejność bloków od góry: EXPERIENCE → SKILLS → LANGUAGES.
 
-### Prawa kolumna: oś czasu (etykieta: `EXPERIENCE`)
+### EXPERIENCE: jedna oś czasu na całą szerokość
+Każdy wpis w tej samej siatce: data (mono, stała szerokość) | rola + firma (pogrubione) | opis. Równe odstępy, cienka linia między wpisami. Na telefonie jedno pod drugim.
+
 **Sep 2026 – now · Co-Founder & CTO · AmberLabs**
 Modern tech & AI for SMEs. Architecture, tool choice and build. Client discovery, cold calls to business owners, data privacy rules.
 
@@ -181,8 +182,26 @@ PV systems and heat pumps (PLN 35–70k) door to door. Co-closed 2 deals. Subsid
 **2020 – 24 · Earlier**
 Head baker (Kajzer), construction and renovation (DEL), bartender (Pijalnia Wódki i Piwa).
 
-Pod spodem (mono):
-`LANGUAGES  Polish (fluent) · Russian (native) · English (B2) · Ukrainian (understanding)`
+### SKILLS: 5 równych kolumn (na telefonie 2)
+Etykieta u góry, pod nią pozycje jako lista, jedna pod drugą.
+
+| AUTOMATION | AI | CODE | DATA | SYSTEMS |
+|---|---|---|---|---|
+| n8n (Code nodes, error workflows) | OpenAI API | JavaScript (ES6+, async/await) | Google Sheets | KSeF |
+| webhooks | Claude | HTML | Firebase | HART PMS |
+| REST APIs | Claude Code | CSS | Supabase | Profitroom |
+| KSeF API v2 | Cursor | Tailwind | JSON | Booking.com |
+| | Lovable | Git | XML | |
+
+### LANGUAGES: 4 równe kafelki
+Język dużym tekstem, poziom pod spodem małą etykietą (mono).
+
+| Język | Poziom |
+|---|---|
+| Polish | Fluent |
+| Russian | Native |
+| English | B2 |
+| Ukrainian | Understanding |
 
 ---
 
@@ -213,14 +232,12 @@ Pliki CV (do folderu public/cv/):
 
 Telefonu NIE ma na stronie.
 
-## STOPKA — tabliczka rysunkowa
-```
-PROJECT  Likhachov / Pathway
-DRAWN    S. Likhachov      REV    2.0
-DATE     2026-12           SHEET  01 / 05
-LOC      Gdańsk, PL        © 2026
-```
-Numeracja arkuszy: strona główna 01, Radar 02, Journalist 03, Astra 04, Ritual 05, wszędzie „0X / 05”.
+## STOPKA (na wszystkich stronach)
+Cienka linia, pod nią jedna linijka (mono):
+- po lewej: `Serhii Likhachov · Gdańsk · © 2026`
+- po prawej linki: `LinkedIn` · `GitHub` · `Email`
+
+Na telefonie linki pod imieniem.
 
 ---
 

@@ -1,9 +1,12 @@
 // KSeF Cost Radar weekly report, drawn in code like a technical product drawing.
 // Data and texts come from content.md (test data, translated, simplified).
 //
-// Two drawings of the same card:
-//  - desktop (from 768px): card + 3 callouts with thin leader lines on the right
-//  - phone: card with numbered markers, the callouts are a numbered list below
+// Small amber circles with numbers sit on the card itself (header, typical-week
+// line, alert). The legend with the same numbers is a list below the card.
+//
+// Two sizes of the same card:
+//  - from 768px: 420 px wide, shown 1:1
+//  - phone: 343 px wide, tighter padding, footer on two lines
 // Both are real SVG text, so text stays sharp and at least 13 px.
 //
 // The bars grow once when the card enters the screen (CSS in global.css).
@@ -27,10 +30,11 @@ const METRICS: [string, string][] = [
   ['Difference', '+31%'],
 ];
 
-const CALLOUTS = [
-  { n: 1, lines: ['typical week =', 'median of the last 4 weeks'] },
-  { n: 2, lines: ['alerts explain why:', 'item, supplier, amount'] },
-  { n: 3, lines: ['arrives Monday 08:00 ·', 'email + Telegram'] },
+// Legend below the card. The number of each line = its place in the list (1, 2, 3).
+const LEGEND = [
+  'typical week = median of the last 4 weeks',
+  'alerts explain why: item, supplier, amount',
+  'arrives Monday 08:00 · email + Telegram',
 ];
 
 // Sizes of the two versions (SVG units = px at 1:1)
@@ -87,14 +91,17 @@ const AXIS_MAX = 24; // k zł at the top of the chart
 const SCALE = (Y.chartBottom - Y.chartTop) / AXIS_MAX; // px per 1k zł
 const Y_TYPICAL = Y.chartBottom - TYPICAL * SCALE;
 
+const MARKER_R = 9; // radius of the numbered circles
+const MARKER_ROOM = 8; // free space right of the bars, so marker 1 never touches the last bar
+
 const cardHeight = (s: Size) => Y.footer + (s.footer.length - 1) * 20 + 18;
 
-/** Small numbered square, like a balloon on a technical drawing */
-function Balloon({ n, x, y }: { n: number; x: number; y: number }) {
+/** Small amber circle with a number, like a balloon on a technical drawing */
+function Marker({ n, x, y }: { n: number; x: number; y: number }) {
   return (
     <g>
-      <rect className="box" x={x} y={y} width={20} height={20} />
-      <text className="t-mono" x={x + 10} y={y + 14.5} fontSize={13} textAnchor="middle">
+      <circle className="box-amber" cx={x} cy={y} r={MARKER_R} />
+      <text className="t-mono" x={x} y={y + 4.5} fontSize={13} textAnchor="middle">
         {n}
       </text>
     </g>
@@ -102,16 +109,16 @@ function Balloon({ n, x, y }: { n: number; x: number; y: number }) {
 }
 
 /** The report card itself */
-function Card({ s, markers }: { s: Size; markers: boolean }) {
+function Card({ s }: { s: Size }) {
   const inner = s.W - 2 * s.pad;
+  const right = s.W - s.pad; // right edge of the content: the markers sit on it
   const col = inner / 3;
-  const slot = inner / WEEKS.length;
+  const slot = (inner - MARKER_ROOM) / WEEKS.length;
   const barW = Math.round(slot * 0.56);
   const barX = (i: number) => s.pad + i * slot + (slot - barW) / 2;
   const H = cardHeight(s);
   const legendTextW = s.small * 5.9; // width of "typical 15.7"
-  const legendEnd = s.W - s.pad;
-  const dashTo = legendEnd - legendTextW - 6;
+  const dashTo = right - legendTextW - 6;
 
   return (
     <g>
@@ -124,7 +131,7 @@ function Card({ s, markers }: { s: Size; markers: boolean }) {
       <text className="t strong" x={s.pad} y={Y.week} fontSize={20}>
         Week 12–18 Oct
       </text>
-      <line className="rule" x1={s.pad} x2={s.W - s.pad} y1={Y.rule1} y2={Y.rule1} />
+      <line className="rule" x1={s.pad} x2={right} y1={Y.rule1} y2={Y.rule1} />
 
       {/* Three numbers */}
       {METRICS.map(([label, value], i) => (
@@ -137,14 +144,14 @@ function Card({ s, markers }: { s: Size; markers: boolean }) {
           </text>
         </g>
       ))}
-      <line className="rule" x1={s.pad} x2={s.W - s.pad} y1={Y.rule2} y2={Y.rule2} />
+      <line className="rule" x1={s.pad} x2={right} y1={Y.rule2} y2={Y.rule2} />
 
       {/* Chart label and legend */}
       <text className="t-muted" x={s.pad} y={Y.chartLabel} fontSize={s.small}>
         Last 7 weeks (k zł)
       </text>
       <line className="wire-dash" x1={dashTo - 22} x2={dashTo} y1={Y.chartLabel - 4} y2={Y.chartLabel - 4} />
-      <text className="t-muted" x={legendEnd} y={Y.chartLabel} fontSize={s.small} textAnchor="end">
+      <text className="t-muted" x={right} y={Y.chartLabel} fontSize={s.small} textAnchor="end">
         typical 15.7
       </text>
 
@@ -165,9 +172,9 @@ function Card({ s, markers }: { s: Size; markers: boolean }) {
           />
         );
       })}
-      <line className="wire" x1={s.pad} x2={s.W - s.pad} y1={Y.chartBottom} y2={Y.chartBottom} />
+      <line className="wire" x1={s.pad} x2={right} y1={Y.chartBottom} y2={Y.chartBottom} />
       {/* Typical week line, drawn over the bars */}
-      <line className="wire-dash" x1={s.pad} x2={s.W - s.pad} y1={Y_TYPICAL} y2={Y_TYPICAL} />
+      <line className="wire-dash" x1={s.pad} x2={right} y1={Y_TYPICAL} y2={Y_TYPICAL} />
       {/* Labels last, with a paper-coloured halo so the dashed line never cuts through them */}
       {WEEKS.map(([date, value], i) => (
         <g key={date}>
@@ -185,7 +192,7 @@ function Card({ s, markers }: { s: Size; markers: boolean }) {
           </text>
         </g>
       ))}
-      <line className="rule" x1={s.pad} x2={s.W - s.pad} y1={Y.rule3} y2={Y.rule3} />
+      <line className="rule" x1={s.pad} x2={right} y1={Y.rule3} y2={Y.rule3} />
 
       {/* Alert */}
       <rect className="ink" x={s.pad} y={Y.alertTop} width={3} height={Y.alertBottom - Y.alertTop} />
@@ -200,15 +207,15 @@ function Card({ s, markers }: { s: Size; markers: boolean }) {
           <text className="t" x={s.pad + 14} y={y} fontSize={s.body}>
             {name}
           </text>
-          <text className="t-mono" x={s.W - s.pad - 84} y={y} fontSize={s.body} textAnchor="end">
+          <text className="t-mono" x={right - 84} y={y} fontSize={s.body} textAnchor="end">
             {amount}
           </text>
-          <text className="t-muted" x={s.W - s.pad} y={y} fontSize={s.body} textAnchor="end">
+          <text className="t-muted" x={right} y={y} fontSize={s.body} textAnchor="end">
             (new item)
           </text>
         </g>
       ))}
-      <line className="rule" x1={s.pad} x2={s.W - s.pad} y1={Y.rule4} y2={Y.rule4} />
+      <line className="rule" x1={s.pad} x2={right} y1={Y.rule4} y2={Y.rule4} />
 
       {/* Footer note */}
       {s.footer.map((line, i) => (
@@ -224,24 +231,21 @@ function Card({ s, markers }: { s: Size; markers: boolean }) {
         </text>
       ))}
 
-      {/* Phone version: numbered markers on the card itself */}
-      {markers && (
-        <>
-          <Balloon n={3} x={s.W - s.pad - 20} y={Y.label - 15} />
-          <Balloon n={1} x={dashTo - 22 - 28} y={Y.chartLabel - 15} />
-          <Balloon n={2} x={s.W - s.pad - 20} y={Y.alertTitle - 15} />
-        </>
-      )}
+      {/* Numbered markers, explained in the legend below the card */}
+      <Marker n={1} x={right} y={Y_TYPICAL} />
+      <Marker n={2} x={right} y={Y.alertTitle - 5} />
+      <Marker n={3} x={right} y={Y.label - 5} />
     </g>
   );
 }
 
-const TITLE = 'KSeF Cost Radar weekly report';
-const DESC =
-  'Test data, translated from Polish, simplified. Week 12–18 Oct. This week 20 558 zł, typical week 15 697 zł, difference +31%. ' +
+// Text for screen readers (aria-label instead of <title>, so no tooltip on hover)
+const LABEL =
+  'KSeF Cost Radar weekly report. Test data, translated from Polish, simplified. Week 12–18 Oct. ' +
+  'This week 20 558 zł, typical week 15 697 zł, difference +31%. ' +
   'Last 7 weeks in thousands of złoty: 31.08 20.7, 07.09 15.0, 14.09 16.2, 21.09 15.2, 28.09 20.6, 05.10 15.1, 12.10 20.6; typical 15.7. ' +
   'Alert: Food 13 137 zł, 23% more than usual. Butter extra 82% +743 zł (new item), Tiger prawns +714 zł (new item). ' +
-  'Notes: 1, typical week = median of the last 4 weeks. 2, alerts explain why: item, supplier, amount. 3, arrives Monday 08:00 · email + Telegram.';
+  'Markers 1 to 3 are explained in the list below.';
 
 interface Props {
   /** Optional caption: "FIG. {figure} — {caption}" */
@@ -276,72 +280,34 @@ export default function RadarReportCard({ caption, figure }: Props) {
 
   const dH = cardHeight(DESKTOP);
   const mH = cardHeight(MOBILE);
-  // Desktop callout positions: [number, y of the target, start of the leader line]
-  const desktopTargets: { n: number; y: number }[] = [
-    { n: 3, y: 42 },
-    { n: 1, y: Y_TYPICAL },
-    { n: 2, y: (Y.alertTop + Y.alertBottom) / 2 },
-  ];
 
   return (
-    <figure ref={ref} className={`radar-card${inView ? ' is-in' : ''}`}>
-      {/* ---------- Desktop: card + callouts ---------- */}
+    <figure ref={ref} className={`radar-card max-w-[420px]${inView ? ' is-in' : ''}`}>
+      {/* From 768px: the card at 1:1 */}
       <svg
         className="gfx hidden md:block"
-        width={680}
+        width={DESKTOP.W}
         height={dH}
-        viewBox={`0 0 680 ${dH}`}
-        style={{ maxWidth: 680 }}
+        viewBox={`0 0 ${DESKTOP.W} ${dH}`}
         role="img"
-        aria-labelledby="radar-card-title-d radar-card-desc-d"
+        aria-label={LABEL}
       >
-        <title id="radar-card-title-d">{TITLE}</title>
-        <desc id="radar-card-desc-d">{DESC}</desc>
-        <Card s={DESKTOP} markers={false} />
-
-        {/* 3: bracket next to the header */}
-        <path className="lead" d="M424 14 H430 V70 H424" />
-        {/* 1: dot on the dashed typical line */}
-        <circle className="ink" cx={DESKTOP.W - DESKTOP.pad} cy={Y_TYPICAL} r={2.5} />
-        <line className="lead" x1={DESKTOP.W - DESKTOP.pad} x2={430} y1={Y_TYPICAL} y2={Y_TYPICAL} />
-        {/* 2: bracket next to the alert */}
-        <path className="lead" d={`M424 ${Y.alertTop} H430 V${Y.alertBottom} H424`} />
-
-        {desktopTargets.map(({ n, y }) => {
-          const callout = CALLOUTS.find((c) => c.n === n)!;
-          return (
-            <g key={n}>
-              <line className="lead" x1={430} x2={456} y1={y} y2={y} />
-              <Balloon n={n} x={456} y={y - 10} />
-              {callout.lines.map((line, i) => (
-                <text key={line} className="t" x={486} y={y + 5 + i * 20} fontSize={14}>
-                  {line}
-                </text>
-              ))}
-            </g>
-          );
-        })}
+        <Card s={DESKTOP} />
       </svg>
 
-      {/* ---------- Phone: card with markers, list below ---------- */}
-      <svg
-        className="gfx md:hidden"
-        viewBox={`0 0 ${MOBILE.W} ${mH}`}
-        style={{ maxWidth: 420 }}
-        role="img"
-        aria-labelledby="radar-card-title-m radar-card-desc-m"
-      >
-        <title id="radar-card-title-m">{TITLE}</title>
-        <desc id="radar-card-desc-m">{DESC}</desc>
-        <Card s={MOBILE} markers={true} />
+      {/* Phone: the smaller card, it scales with the screen */}
+      <svg className="gfx md:hidden" viewBox={`0 0 ${MOBILE.W} ${mH}`} role="img" aria-label={LABEL}>
+        <Card s={MOBILE} />
       </svg>
-      <ol className="mt-2 space-y-1 md:hidden" aria-hidden="true">
-        {CALLOUTS.map((c) => (
-          <li key={c.n} className="flex items-start gap-1.5 text-small">
-            <span className="flex h-2.5 w-2.5 shrink-0 items-center justify-center border border-ink font-mono text-[13px]">
-              {c.n}
+
+      {/* Legend: the same numbers as the markers on the card */}
+      <ol className="mt-2 space-y-1">
+        {LEGEND.map((text, i) => (
+          <li key={text} className="flex items-start gap-1.5 text-small">
+            <span className="mt-0.25 flex h-2.25 w-2.25 shrink-0 items-center justify-center rounded-full border border-ink bg-amber font-mono text-[13px] leading-none">
+              {i + 1}
             </span>
-            <span className="pt-px">{c.lines.join(' ')}</span>
+            <span>{text}</span>
           </li>
         ))}
       </ol>
