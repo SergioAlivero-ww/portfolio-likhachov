@@ -220,4 +220,41 @@
   .gfx .t-mono    { fill: var(--color-ink); font-family: var(--font-mono); }
   .gfx .t-mono-muted { fill: var(--color-muted); font-family: var(--font-mono); }
   .gfx .strong    { font-weight: 600; }
+  /* Paper-coloured outline behind text, so lines never cut through labels */
+  .gfx .halo      { paint-order: stroke; stroke: var(--color-paper); stroke-width: 4px; stroke-linejoin: round; }
+}
+
+/* ================================================================
+   RADAR REPORT CARD: bars grow once when the card enters the screen.
+   "html.js" is set in BaseLayout, so without JavaScript the bars
+   are simply shown at full height.
+   ================================================================ */
+@layer components {
+  .js .radar-card .bar {
+    transform: scaleY(0);
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    transition: transform 900ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .js .radar-card.is-in .bar {
+    transform: scaleY(1);
+  }
+  .js .radar-card .bar-value {
+    opacity: 0;
+    transition: opacity 300ms ease 700ms;
+  }
+  .js .radar-card.is-in .bar-value {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .js .radar-card .bar {
+      transform: none;
+      transition: none;
+    }
+    .js .radar-card .bar-value {
+      opacity: 1;
+      transition: none;
+    }
+  }
 }

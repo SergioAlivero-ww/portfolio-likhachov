@@ -7,6 +7,7 @@ import StatBar from '../components/StatBar.astro';
 import SpecTable from '../components/SpecTable.astro';
 import Register from '../components/Register.astro';
 import EmailCopy from '../components/EmailCopy.astro';
+import RadarReportCard from '../components/RadarReportCard.tsx';
 import { getWork, toRegisterRow } from '../lib/work';
 
 const title = 'Serhii Likhachov — AI & Automation · n8n · API integrations';
@@ -157,7 +158,7 @@ const registerRows = (await getWork()).map(toRegisterRow);
           >
         </p>
       </div>
-      <div data-slot="radar-card"></div>
+      <RadarReportCard client:visible figure={1} caption="Weekly report" />
     </div>
   </section>
 
