@@ -1,31 +1,34 @@
 ---
-// FIG. 2 — What AI sees: the only data sent to the model, and what is never sent.
+// FIG. 2 — What AI sees: two columns, "Sent to AI" and "Never sent".
+// Phones: the columns stack.
 import Figure from '../Figure.astro';
 
 const json = '{"id": 1, "nazwa": "Jaja L 30 szt."}';
-// [text, x, width] — width is used for the strike-through line
-const hidden: [string, number, number][] = [
-  ['tax ID', 0, 51],
-  ['supplier', 92, 68],
-  ['amount', 202, 51],
-];
+const neverSent = ['tax ID', 'supplier', 'amount'];
 ---
 
 <Figure num={2} caption="What AI sees" class="my-4">
-  <svg class="gfx" viewBox="-1 -1 345 110" style="max-width: 420px" role="img" aria-labelledby="ai-title ai-desc">
-    <title id="ai-title">What AI sees</title>
-    <desc id="ai-desc">{`Sent to AI: ${json}. Crossed out: tax ID, supplier, amount.`}</desc>
-    <rect class="box" x="0.5" y="0.5" width="342" height="52"></rect>
-    <text class="t-mono" x="14" y="32" font-size="14">{json}</text>
-    {
-      hidden.map(([text, x, w]) => (
-        <g>
-          <text class="t-mono-muted" x={x} y={92} font-size="14">
-            {text}
-          </text>
-          <line class="wire" x1={x - 3} x2={x + w + 3} y1={87} y2={87} />
-        </g>
-      ))
-    }
-  </svg>
+  <div
+    class="grid max-w-[38rem] border border-ink sm:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]"
+    role="group"
+    aria-label="What AI sees"
+  >
+    <div class="border-b border-ink p-2 sm:border-r sm:border-b-0">
+      <p class="label text-muted">Sent to AI</p>
+      <p class="mt-1.5 font-mono text-small break-words">{json}</p>
+    </div>
+    <div class="p-2">
+      <p class="label text-muted">Never sent</p>
+      <ul class="mt-1.5 grid gap-0.5 font-mono text-small">
+        {
+          neverSent.map((item) => (
+            <li class="flex items-center gap-1">
+              <span class="text-muted" aria-hidden="true">×</span>
+              {item}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
 </Figure>

@@ -1,6 +1,8 @@
 ---
-// Sticky navigation. On phones only the numbers are shown (01–05),
-// they match the § numbers of the sections. From 768px: "01 Work" etc.
+// Sticky navigation.
+// Phones: logo on top, below it a strip with "01 Work", "02 Method" … that scrolls
+// sideways inside itself (the page never scrolls sideways).
+// From 768px: one row, logo left, links right.
 interface Props {
   home?: boolean;
 }
@@ -15,25 +17,41 @@ const links = [
 ];
 // On sub-pages the links go back to the home page sections
 const prefix = home ? '' : '/';
+const linkClass =
+  'flex items-center gap-1 whitespace-nowrap text-small text-muted transition-colors hover:text-ink aria-[current=true]:text-ink aria-[current=true]:underline aria-[current=true]:decoration-2 aria-[current=true]:underline-offset-8';
 ---
 
 <header class="sticky top-0 z-50 border-b border-line bg-paper">
-  <nav class="wrap flex h-7 items-center justify-between gap-2" aria-label="Main">
-    <a href="/" class="font-mono text-[11px] font-medium tracking-[0.12em] uppercase whitespace-nowrap md:text-label">
-      LIKHACHOV / PATHWAY
-    </a>
-    <ul class="flex items-center gap-0.5 md:gap-3">
+  <nav class="wrap" aria-label="Main">
+    <div class="flex h-6 items-center justify-between gap-2 md:h-7">
+      <a href="/" class="font-mono text-label font-medium tracking-[0.12em] whitespace-nowrap uppercase">
+        LIKHACHOV / PATHWAY
+      </a>
+      <!-- Desktop links -->
+      <ul class="hidden items-center gap-3 md:flex">
+        {
+          links.map((link) => (
+            <li>
+              <a href={`${prefix}#${link.id}`} data-nav={link.id} class:list={[linkClass, 'py-0.5']}>
+                <span class="font-mono">{link.num}</span>
+                <span>{link.label}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <!-- Phone links: a strip that scrolls sideways -->
+    <ul
+      data-strip
+      class="relative -mx-2 flex gap-3 overflow-x-auto px-2 pb-1.5 [scrollbar-width:none] md:hidden [&::-webkit-scrollbar]:hidden"
+    >
       {
         links.map((link) => (
           <li>
-            <a
-              href={`${prefix}#${link.id}`}
-              data-nav={link.id}
-              aria-label={`${link.num} ${link.label}`}
-              class="flex h-4 w-4 items-center justify-center font-mono text-label text-muted transition-colors hover:text-ink aria-[current=true]:bg-ink aria-[current=true]:text-paper md:h-auto md:w-auto md:gap-1 md:py-0.5 md:text-small md:aria-[current=true]:bg-transparent md:aria-[current=true]:text-ink md:aria-[current=true]:underline md:aria-[current=true]:decoration-2 md:aria-[current=true]:underline-offset-8"
-            >
-              <span>{link.num}</span>
-              <span class="hidden font-sans md:inline">{link.label}</span>
+            <a href={`${prefix}#${link.id}`} data-nav={link.id} class:list={[linkClass, 'min-h-4 py-0.5']}>
+              <span class="font-mono">{link.num}</span>
+              <span>{link.label}</span>
             </a>
           </li>
         ))
@@ -46,22 +64,31 @@ const prefix = home ? '' : '/';
   // Highlights the link of the section you are reading.
   // A section is "current" when its top has passed under the navigation.
   const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-nav]'));
-  const sections = links
-    .map((link) => document.getElementById(link.dataset.nav ?? ''))
-    .filter((el): el is HTMLElement => el !== null);
+  const strip = document.querySelector<HTMLElement>('[data-strip]');
+  const ids = [...new Set(links.map((link) => link.dataset.nav ?? ''))];
+  const sections = ids.map((id) => document.getElementById(id)).filter((el): el is HTMLElement => el !== null);
+  let last: string | null = null;
 
   function update() {
     let current: string | null = null;
     for (const section of sections) {
-      if (section.getBoundingClientRect().top <= 120) current = section.id;
+      if (section.getBoundingClientRect().top <= 140) current = section.id;
     }
     // At the very bottom of the page the last section is current
     const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
     if (atBottom && sections.length > 0) current = sections[sections.length - 1].id;
+    if (current === last) return;
+    last = current;
 
     for (const link of links) {
       if (link.dataset.nav === current) link.setAttribute('aria-current', 'true');
       else link.removeAttribute('aria-current');
+    }
+    // Phones: keep the current link visible in the strip
+    const active = strip?.querySelector<HTMLElement>('[aria-current="true"]');
+    if (strip && active) {
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      strip.scrollTo({ left: active.parentElement!.offsetLeft - 16, behavior: reduce ? 'auto' : 'smooth' });
     }
   }
 

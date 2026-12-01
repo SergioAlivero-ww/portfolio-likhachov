@@ -1,132 +1,142 @@
 ---
-// FIG. 1 — KSeF Cost Radar architecture.
-// Two drawings of the same system:
-//  - desktop (768px+): three rows, 720 px wide, drawn at 1:1
-//  - phone: one main column with side boxes, text at least 13 px
-// Colours come from CSS classes in global.css (.gfx …). Amber only on "Owner".
+// FIG. 1 — KSeF Cost Radar architecture (facts from the Radar README).
+//
+// Main flow, left to right: KSeF API v2 → Radar workflow → Gmail + Telegram → Owner.
+// Radar is the biggest element and lists its own steps.
+// Side branch up: OpenAI, only for new items.
+// Below: Google Sheets is the memory. Radar reads it and saves the week only after sending.
+// The Page API (for the web page) reads and writes the same sheets.
+// Dashed: any failure in Radar or the Page API goes to the error workflow → team.
+//
+// Two drawings:
+//  - desktop (1024px+): 960 px wide, drawn at 1:1, labels on the arrows
+//  - phone/tablet: two lanes, numbered arrows, legend below
 import Figure from '../Figure.astro';
 
-type Node = { x: number; y: number; w: number; h: number; title: string; sub?: string[]; kind?: 'amber' | 'dash' };
-
-// ---------- Desktop ----------
-const C = [0, 188, 376, 564]; // column x
-const R = [0, 132, 264]; // row y
-const W = 156;
-const H = 84;
-const desktop: Node[] = [
-  { x: C[0], y: R[0], w: W, h: H, title: 'KSeF API v2' },
-  { x: C[1], y: R[0], w: W, h: H, title: 'Radar workflow', sub: ['79 nodes'] },
-  { x: C[2], y: R[0], w: W, h: H, title: 'Google Sheets', sub: ['items, memory,', 'weeks, exclusions'] },
-  { x: C[3], y: R[0], w: W, h: H, title: 'Gmail + Telegram' },
-  { x: C[1], y: R[1], w: W, h: H, title: 'OpenAI', sub: ['new items only', 'item names only'] },
-  { x: C[2], y: R[1], w: W, h: H, title: 'Page API', sub: ['21 nodes'] },
-  { x: C[3], y: R[1], w: W, h: H, title: 'Owner', sub: ['Mon 08:00'], kind: 'amber' },
-  { x: C[2], y: R[2], w: W, h: H, title: 'Web page', sub: ['static HTML'] },
-  { x: C[0], y: R[2], w: W, h: H, title: 'Error workflow', sub: ['4 nodes'], kind: 'dash' },
-  { x: C[1], y: R[2], w: W, h: H, title: 'Team', kind: 'dash' },
+// Arrow labels, shared by both drawings (phone: numbered legend)
+const LABELS = [
+  'invoices · XML FA(3)',
+  'item names only → category',
+  'report, after approval',
+  'reads memory',
+  'saves the week after sending',
+  '8 weeks of data · exclude / restore',
+  'webhook',
+  'any failure → team',
 ];
-// [path, two-way?, dashed?]
-const desktopWires: [string, boolean, boolean][] = [
-  ['M156 42 H188', false, false], // KSeF → Radar
-  ['M344 42 H376', false, false], // Radar → Sheets
-  ['M532 42 H564', false, false], // Sheets → Gmail + Telegram
-  ['M642 84 V132', false, false], // Gmail + Telegram → Owner
-  ['M266 84 V132', true, false], // Radar ↔ OpenAI
-  ['M454 84 V132', true, false], // Sheets ↔ Page API
-  ['M454 216 V264', true, false], // Page API ↔ Web page
-  ['M156 306 H188', false, true], // Error workflow → Team
-];
-
-// ---------- Phone ----------
-const MX = 0; // main column
-const MW = 176;
-const SX = 200; // side column
-const SW = 143;
-const mobile: Node[] = [
-  { x: MX, y: 0, w: MW, h: 52, title: 'KSeF API v2' },
-  { x: MX, y: 88, w: MW, h: 70, title: 'Radar workflow', sub: ['79 nodes'] },
-  { x: SX, y: 88, w: SW, h: 88, title: 'OpenAI', sub: ['new items only', 'item names only'] },
-  { x: MX, y: 212, w: MW, h: 88, title: 'Google Sheets', sub: ['items, memory,', 'weeks, exclusions'] },
-  { x: SX, y: 212, w: SW, h: 70, title: 'Page API', sub: ['21 nodes'] },
-  { x: MX, y: 336, w: MW, h: 52, title: 'Gmail + Telegram' },
-  { x: SX, y: 336, w: SW, h: 70, title: 'Web page', sub: ['static HTML'] },
-  { x: MX, y: 424, w: MW, h: 70, title: 'Owner', sub: ['Mon 08:00'], kind: 'amber' },
-  { x: MX, y: 530, w: MW, h: 70, title: 'Error workflow', sub: ['4 nodes'], kind: 'dash' },
-  { x: SX, y: 530, w: SW, h: 70, title: 'Team', kind: 'dash' },
-];
-const mobileWires: [string, boolean, boolean][] = [
-  ['M88 52 V88', false, false], // KSeF → Radar
-  ['M88 158 V212', false, false], // Radar → Sheets
-  ['M88 300 V336', false, false], // Sheets → Gmail + Telegram
-  ['M88 388 V424', false, false], // Gmail + Telegram → Owner
-  ['M176 123 H200', true, false], // Radar ↔ OpenAI
-  ['M176 247 H200', true, false], // Sheets ↔ Page API
-  ['M271.5 282 V336', true, false], // Page API ↔ Web page
-  ['M176 565 H200', false, true], // Error workflow → Team
-];
-
-const boxClass = (n: Node) => (n.kind === 'amber' ? 'box-amber' : n.kind === 'dash' ? 'box-dash' : 'box');
-const subClass = (n: Node) => (n.kind === 'amber' ? 't' : 't-muted');
 
 const desc =
-  'KSeF API v2 sends invoices to the Radar workflow (79 nodes). The Radar workflow asks OpenAI only about new items, ' +
-  'with item names only. It saves items, memory, weeks and exclusions in Google Sheets, then sends Gmail and Telegram ' +
-  'messages to the owner on Monday at 08:00. Next to it, a static web page talks to the Page API (21 nodes), which reads ' +
-  'and writes Google Sheets. Dashed: the error workflow (4 nodes) alerts the team.';
+  'KSeF API v2 sends purchase invoices (XML FA(3)) to the Radar workflow, 79 nodes, which runs every Monday at 05:00: ' +
+  'download, parse, classify, compute, approval, send, save the week. For new items only, Radar sends item names to OpenAI ' +
+  'and gets a category back. After approval Radar sends the report through Gmail and Telegram to the owner on Monday at 08:00. ' +
+  'Google Sheets is the memory (items, memory, weeks, exclusions): Radar reads it and saves the week only after sending. ' +
+  'The web page talks to the Page API (21 nodes) through one webhook; the Page API reads 8 weeks of data and can exclude or restore ' +
+  'an invoice in Google Sheets. Dashed: any failure in Radar or the Page API goes to the error workflow (4 nodes), which alerts the team.';
 ---
 
-<Figure num={1} caption="Architecture" class="my-5">
-  <!-- Desktop -->
+<Figure num={1} caption="Architecture" class="my-2">
+  <!-- ======================= Desktop ======================= -->
   <svg
-    class="gfx hidden md:block"
-    width="720"
-    height="350"
-    viewBox="-1 -1 722 350"
-    style="max-width: 720px"
+    class="gfx hidden lg:block"
+    width="960"
+    height="552"
+    viewBox="0 0 960 552"
+    style="max-width: 960px"
     role="img"
     aria-labelledby="arch-title-d arch-desc-d"
   >
     <title id="arch-title-d">KSeF Cost Radar architecture</title>
     <desc id="arch-desc-d">{desc}</desc>
     <defs>
-      <marker id="arch-a-d" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <marker id="ad-a" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
         <path class="head" d="M0 0 L8 4 L0 8 Z"></path>
       </marker>
-      <marker id="arch-ad-d" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <marker id="ad-d" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
         <path class="head-dash" d="M0 0 L8 4 L0 8 Z"></path>
       </marker>
     </defs>
-    {
-      desktopWires.map(([d, twoWay, dashed]) => (
-        <path
-          class={dashed ? 'wire-dash' : 'wire'}
-          d={d}
-          marker-end={`url(#${dashed ? 'arch-ad-d' : 'arch-a-d'})`}
-          marker-start={twoWay ? 'url(#arch-a-d)' : undefined}
-        />
-      ))
-    }
-    {
-      desktop.map((n) => (
-        <g>
-          <rect class={boxClass(n)} x={n.x + 0.5} y={n.y + 0.5} width={n.w - 1} height={n.h - 1} />
-          <text class="t strong" x={n.x + 12} y={n.y + 26} font-size="14">
-            {n.title}
-          </text>
-          {n.sub?.map((line, i) => (
-            <text class={subClass(n)} x={n.x + 12} y={n.y + 46 + i * 18} font-size="13">
-              {line}
-            </text>
-          ))}
-        </g>
-      ))
-    }
+
+    <!-- OpenAI: side branch above Radar -->
+    <rect class="box" x="335.5" y="0.75" width="169" height="68.5"></rect>
+    <text class="t strong" x="351" y="29" font-size="15">OpenAI</text>
+    <text class="t-muted" x="351" y="51" font-size="13">new items only</text>
+    <path class="wire" d="M400 130 V70" marker-end="url(#ad-a)"></path>
+    <path class="wire" d="M440 70 V130" marker-end="url(#ad-a)"></path>
+    <text class="t-muted" x="392" y="104" font-size="13" text-anchor="end">item names only</text>
+    <text class="t-muted" x="448" y="104" font-size="13">category</text>
+
+    <!-- Main flow: KSeF → Radar → Gmail + Telegram → Owner -->
+    <rect class="box" x="0.75" y="185.5" width="139" height="89"></rect>
+    <text class="t strong" x="14" y="222" font-size="15">KSeF API v2</text>
+    <text class="t-muted" x="14" y="244" font-size="13">purchase invoices</text>
+    <path class="wire" d="M140 230 H230" marker-end="url(#ad-a)"></path>
+    <text class="t-mono-muted" x="185" y="222" font-size="13" text-anchor="middle">XML FA(3)</text>
+
+    <!-- Radar: the biggest element, with its own steps -->
+    <rect class="box-strong" x="231" y="131" width="318" height="198"></rect>
+    <text class="t strong" x="248" y="161" font-size="18">Radar workflow</text>
+    <text class="t-mono" x="532" y="161" font-size="13" text-anchor="end">79 nodes</text>
+    <text class="t-mono-muted" x="248" y="183" font-size="13">Mon 05:00</text>
+    <line class="rule" x1="248" x2="532" y1="197" y2="197"></line>
+    <text class="t-mono" x="248" y="225" font-size="13">download → parse → classify</text>
+    <text class="t-mono" x="248" y="249" font-size="13">→ compute → approval</text>
+    <text class="t-mono" x="248" y="273" font-size="13">→ send 08:00 → save the week</text>
+
+    <path class="wire" d="M550 230 H650" marker-end="url(#ad-a)"></path>
+    <text class="t-muted" x="600" y="222" font-size="13" text-anchor="middle">report,</text>
+    <text class="t-muted" x="600" y="248" font-size="13" text-anchor="middle">after approval</text>
+
+    <rect class="box" x="650.75" y="185.5" width="159" height="89"></rect>
+    <text class="t strong" x="666" y="235" font-size="15">Gmail + Telegram</text>
+    <path class="wire" d="M810 230 H860" marker-end="url(#ad-a)"></path>
+
+    <rect class="box-amber" x="860.75" y="185.5" width="98.5" height="89"></rect>
+    <text class="t strong" x="874" y="222" font-size="15">Owner</text>
+    <text class="t" x="874" y="244" font-size="13">Mon 08:00</text>
+
+    <!-- Memory: Google Sheets (drawn as a data store) -->
+    <path class="wire" d="M350 400 V330" marker-end="url(#ad-a)"></path>
+    <text class="t-muted" x="342" y="370" font-size="13" text-anchor="end">reads memory</text>
+    <path class="wire" d="M430 330 V400" marker-end="url(#ad-a)"></path>
+    <text class="t-muted" x="438" y="362" font-size="13">saves the week</text>
+    <text class="t" x="438" y="380" font-size="13">after sending</text>
+
+    <rect class="box" x="270.75" y="400.5" width="239" height="89"></rect>
+    <line class="wire" x1="271" x2="510" y1="408" y2="408"></line>
+    <text class="t strong" x="286" y="434" font-size="15">Google Sheets</text>
+    <text class="t-muted" x="286" y="456" font-size="13">items, memory, weeks, exclusions</text>
+
+    <!-- Page API and the web page -->
+    <path class="wire" d="M510 445 H650" marker-start="url(#ad-a)" marker-end="url(#ad-a)"></path>
+    <text class="t-muted" x="580" y="437" font-size="13" text-anchor="middle">8 weeks of data</text>
+    <text class="t-muted" x="580" y="463" font-size="13" text-anchor="middle">exclude / restore</text>
+
+    <rect class="box" x="650.75" y="400.5" width="129" height="89"></rect>
+    <text class="t strong" x="666" y="434" font-size="15">Page API</text>
+    <text class="t-mono-muted" x="666" y="456" font-size="13">21 nodes</text>
+
+    <path class="wire" d="M780 445 H860" marker-start="url(#ad-a)" marker-end="url(#ad-a)"></path>
+    <text class="t-mono-muted" x="820" y="437" font-size="13" text-anchor="middle">webhook</text>
+
+    <rect class="box" x="860.75" y="400.5" width="98.5" height="89"></rect>
+    <text class="t strong" x="874" y="434" font-size="15">Web page</text>
+    <text class="t-muted" x="874" y="456" font-size="13">static HTML</text>
+
+    <!-- Errors: dashed from Radar and from the Page API -->
+    <path class="wire-dash" d="M231 300 H100 V420" marker-end="url(#ad-d)"></path>
+    <path class="wire-dash" d="M715 490 V530 H120 V490" marker-end="url(#ad-d)"></path>
+    <text class="t-muted halo" x="108" y="364" font-size="13">any failure → team</text>
+    <text class="t-muted halo" x="420" y="548" font-size="13" text-anchor="middle">any failure → team</text>
+
+    <rect class="box-dash" x="0.75" y="420.5" width="199" height="69"></rect>
+    <text class="t strong" x="14" y="448" font-size="15">Error workflow</text>
+    <text class="t-mono-muted" x="14" y="470" font-size="13">4 nodes</text>
   </svg>
 
-  <!-- Phone -->
+  <!-- ======================= Phone / tablet ======================= -->
   <svg
-    class="gfx md:hidden"
-    viewBox="-1 -1 345 602"
+    class="gfx lg:hidden"
+    viewBox="0 0 343 672"
     style="max-width: 420px"
     role="img"
     aria-labelledby="arch-title-m arch-desc-m"
@@ -134,37 +144,105 @@ const desc =
     <title id="arch-title-m">KSeF Cost Radar architecture</title>
     <desc id="arch-desc-m">{desc}</desc>
     <defs>
-      <marker id="arch-a-m" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <marker id="am-a" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
         <path class="head" d="M0 0 L8 4 L0 8 Z"></path>
       </marker>
-      <marker id="arch-ad-m" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <marker id="am-d" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
         <path class="head-dash" d="M0 0 L8 4 L0 8 Z"></path>
       </marker>
     </defs>
+
+    <!-- Row A: KSeF (main lane) and OpenAI (side lane) -->
+    <rect class="box" x="0.75" y="0.75" width="159" height="58.5"></rect>
+    <text class="t strong" x="12" y="25" font-size="15">KSeF API v2</text>
+    <text class="t-muted" x="12" y="46" font-size="14">purchase invoices</text>
+    <rect class="box" x="183.75" y="0.75" width="158.5" height="58.5"></rect>
+    <text class="t strong" x="196" y="25" font-size="15">OpenAI</text>
+    <text class="t-muted" x="196" y="46" font-size="14">new items only</text>
+
+    <path class="wire" d="M80 60 V110" marker-end="url(#am-a)"></path>
+    <path class="wire" d="M263 110 V60" marker-start="url(#am-a)" marker-end="url(#am-a)"></path>
+
+    <!-- Row B: Radar, full width -->
+    <rect class="box-strong" x="1" y="111" width="341" height="178"></rect>
+    <text class="t strong" x="13" y="139" font-size="17">Radar workflow</text>
+    <text class="t-mono" x="330" y="139" font-size="14" text-anchor="end">79 nodes</text>
+    <text class="t-mono-muted" x="13" y="161" font-size="14">Mon 05:00</text>
+    <line class="rule" x1="13" x2="330" y1="175" y2="175"></line>
+    <text class="t-mono" x="13" y="201" font-size="14">download → parse → classify</text>
+    <text class="t-mono" x="13" y="225" font-size="14">→ compute → approval</text>
+    <text class="t-mono" x="13" y="249" font-size="14">→ send 08:00 → save the week</text>
+
+    <path class="wire" d="M80 290 V350" marker-end="url(#am-a)"></path>
+    <path class="wire" d="M233 350 V290" marker-end="url(#am-a)"></path>
+    <path class="wire" d="M303 290 V350" marker-end="url(#am-a)"></path>
+
+    <!-- Row C: Gmail + Telegram, Google Sheets -->
+    <rect class="box" x="0.75" y="350.5" width="159" height="79"></rect>
+    <text class="t strong" x="12" y="380" font-size="15">Gmail +</text>
+    <text class="t strong" x="12" y="400" font-size="15">Telegram</text>
+    <rect class="box" x="183.75" y="350.5" width="158.5" height="79"></rect>
+    <line class="wire" x1="184" x2="342" y1="358" y2="358"></line>
+    <text class="t strong" x="196" y="382" font-size="15">Google Sheets</text>
+    <text class="t-muted" x="196" y="402" font-size="14">items, memory,</text>
+    <text class="t-muted" x="196" y="420" font-size="14">weeks, exclusions</text>
+
+    <path class="wire" d="M80 430 V480" marker-end="url(#am-a)"></path>
+    <path class="wire" d="M263 430 V480" marker-start="url(#am-a)" marker-end="url(#am-a)"></path>
+
+    <!-- Row D: Owner, Page API -->
+    <rect class="box-amber" x="0.75" y="480.5" width="159" height="69"></rect>
+    <text class="t strong" x="12" y="508" font-size="15">Owner</text>
+    <text class="t" x="12" y="530" font-size="14">Mon 08:00</text>
+    <rect class="box" x="183.75" y="480.5" width="158.5" height="69"></rect>
+    <text class="t strong" x="196" y="508" font-size="15">Page API</text>
+    <text class="t-mono-muted" x="196" y="530" font-size="14">21 nodes</text>
+
+    <path class="wire" d="M263 550 V600" marker-start="url(#am-a)" marker-end="url(#am-a)"></path>
+
+    <!-- Row E: Error workflow, Web page -->
+    <rect class="box-dash" x="0.75" y="600.5" width="159" height="69"></rect>
+    <text class="t strong" x="12" y="628" font-size="15">Error workflow</text>
+    <text class="t-muted" x="12" y="650" font-size="14">4 nodes</text>
+    <rect class="box" x="183.75" y="600.5" width="158.5" height="69"></rect>
+    <text class="t strong" x="196" y="628" font-size="15">Web page</text>
+    <text class="t-muted" x="196" y="650" font-size="14">static HTML</text>
+
+    <!-- Errors: dashed from Radar (channel between the lanes) and from the Page API -->
+    <path class="wire-dash" d="M171 290 V575 H120 V600" marker-end="url(#am-d)"></path>
+    <path class="wire-dash" d="M200 550 V575 H171"></path>
+
+    <!-- Numbered arrows (legend below the drawing) -->
     {
-      mobileWires.map(([d, twoWay, dashed]) => (
-        <path
-          class={dashed ? 'wire-dash' : 'wire'}
-          d={d}
-          marker-end={`url(#${dashed ? 'arch-ad-m' : 'arch-a-m'})`}
-          marker-start={twoWay ? 'url(#arch-a-m)' : undefined}
-        />
-      ))
-    }
-    {
-      mobile.map((n) => (
+      [
+        [88, 76, 1],
+        [271, 76, 2],
+        [88, 311, 3],
+        [241, 311, 4],
+        [311, 311, 5],
+        [271, 446, 6],
+        [271, 566, 7],
+        [126, 566, 8],
+      ].map(([x, y, n]) => (
         <g>
-          <rect class={boxClass(n)} x={n.x + 0.5} y={n.y + 0.5} width={n.w - 1} height={n.h - 1} />
-          <text class="t strong" x={n.x + 12} y={n.y + (n.sub ? 26 : 32)} font-size="15">
-            {n.title}
+          <rect class="box" x={x + 0.5} y={y + 0.5} width="19" height="19" />
+          <text class="t-mono" x={x + 10} y={y + 15} font-size="13" text-anchor="middle">
+            {n}
           </text>
-          {n.sub?.map((line, i) => (
-            <text class={subClass(n)} x={n.x + 12} y={n.y + 48 + i * 20} font-size="14">
-              {line}
-            </text>
-          ))}
         </g>
       ))
     }
   </svg>
+  <ol class="mt-2 grid gap-1 text-small lg:hidden" aria-hidden="true">
+    {
+      LABELS.map((label, i) => (
+        <li class="flex items-start gap-1.5">
+          <span class="flex h-2.5 w-2.5 shrink-0 items-center justify-center border border-ink font-mono text-[13px]">
+            {i + 1}
+          </span>
+          <span class="pt-px">{label}</span>
+        </li>
+      ))
+    }
+  </ol>
 </Figure>

@@ -79,9 +79,14 @@
     overflow-x: clip;            /* nothing may scroll the page sideways */
   }
 
-  /* Sections land below the sticky navigation */
+  /* Sections land below the sticky navigation (two rows on phones) */
   [id] {
-    scroll-margin-top: 5rem;
+    scroll-margin-top: 7rem;
+  }
+  @media (width >= 48rem) {
+    [id] {
+      scroll-margin-top: 5rem;
+    }
   }
 
   ::selection {
@@ -210,6 +215,7 @@
   }
   .gfx .box       { fill: var(--color-paper); stroke: var(--color-ink); stroke-width: 1.25; }
   .gfx .box-amber { fill: var(--color-amber); stroke: var(--color-ink); stroke-width: 1.25; }
+  .gfx .box-strong { fill: var(--color-paper); stroke: var(--color-ink); stroke-width: 2; }
   .gfx .box-dash  { fill: none; stroke: var(--color-muted); stroke-width: 1.25; stroke-dasharray: 5 4; }
   .gfx .rule      { fill: none; stroke: var(--color-line); stroke-width: 1; }
   .gfx .wire      { fill: none; stroke: var(--color-ink); stroke-width: 1.25; }
