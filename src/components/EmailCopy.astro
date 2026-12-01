@@ -1,0 +1,39 @@
+---
+// Big email address with a Copy button. After a click the button says "Copied" for 2 seconds.
+const email = 'serhii.likhachov.dev@gmail.com';
+const [user, domain] = email.split('@');
+---
+
+<div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+  <a
+    href={`mailto:${email}`}
+    class="text-[clamp(1.5rem,1rem+2.5vw,2.75rem)] leading-tight font-medium tracking-tight underline decoration-line decoration-1 underline-offset-[0.18em] transition-colors hover:decoration-ink"
+  >
+    {user}@<wbr />{domain}
+  </a>
+  <button
+    type="button"
+    data-copy={email}
+    class="inline-flex min-h-6 min-w-[6.5rem] items-center justify-center border border-ink px-2 font-mono text-small transition-colors hover:bg-ink/[0.06]"
+  >
+    <span data-copy-label aria-live="polite">Copy</span>
+  </button>
+</div>
+
+<script>
+  // Copies the address to the clipboard and shows "Copied" for a moment
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
+    const label = button.querySelector('[data-copy-label]');
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy ?? '');
+        if (label) label.textContent = 'Copied';
+        setTimeout(() => {
+          if (label) label.textContent = 'Copy';
+        }, 2000);
+      } catch {
+        // Clipboard not available (old browser or no permission): the mailto link still works
+      }
+    });
+  }
+</script>

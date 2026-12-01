@@ -36,7 +36,7 @@
   --text-h2--line-height: 1.08;
   --text-hero: clamp(2.5rem, 1rem + 5.6vw, 5rem);         /* 40 → 80px (64–80 on desktop) */
   --text-hero--line-height: 1.02;
-  --text-stat: clamp(1.75rem, 1.25rem + 1.6vw, 2.5rem);   /* 28 → 40px */
+  --text-stat: clamp(1.5rem, 1.1rem + 1vw, 2rem);         /* 24 → 32px */
   --text-stat--line-height: 1.1;
 
   /* --- Letter spacing --- */
@@ -137,13 +137,14 @@
     text-decoration-color: var(--color-ink);
   }
 
-  /* Highlighter on a few words (hero) */
+  /* Highlighter on a few words (hero): a thick amber underline that sits
+     behind the lower half of the letters, like a marker pen */
   .mark {
-    background-color: var(--color-amber);
-    color: var(--color-ink);
-    padding-inline: 0.06em;
-    box-decoration-break: clone;
-    -webkit-box-decoration-break: clone;
+    text-decoration-line: underline;
+    text-decoration-color: var(--color-amber);
+    text-decoration-thickness: 0.42em;
+    text-underline-offset: -0.34em;
+    text-decoration-skip-ink: none;
   }
 
   /* Long text written in MDX (case studies) */
