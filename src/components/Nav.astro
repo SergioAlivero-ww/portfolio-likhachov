@@ -30,7 +30,7 @@ const prefix = home ? '' : '/';
               href={`${prefix}#${link.id}`}
               data-nav={link.id}
               aria-label={`${link.num} ${link.label}`}
-              class="flex h-4 w-4.5 items-center justify-center font-mono text-label text-muted transition-colors hover:text-ink aria-[current=true]:bg-ink aria-[current=true]:text-paper md:h-auto md:w-auto md:gap-1 md:py-0.5 md:text-small md:aria-[current=true]:bg-transparent md:aria-[current=true]:text-ink md:aria-[current=true]:underline md:aria-[current=true]:decoration-2 md:aria-[current=true]:underline-offset-8"
+              class="flex h-4 w-4 items-center justify-center font-mono text-label text-muted transition-colors hover:text-ink aria-[current=true]:bg-ink aria-[current=true]:text-paper md:h-auto md:w-auto md:gap-1 md:py-0.5 md:text-small md:aria-[current=true]:bg-transparent md:aria-[current=true]:text-ink md:aria-[current=true]:underline md:aria-[current=true]:decoration-2 md:aria-[current=true]:underline-offset-8"
             >
               <span>{link.num}</span>
               <span class="hidden font-sans md:inline">{link.label}</span>

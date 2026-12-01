@@ -3,6 +3,7 @@ import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
+import { satteri } from '@astrojs/markdown-satteri';
 
 // https://docs.astro.build/en/reference/configuration-reference/
 export default defineConfig({
@@ -11,7 +12,8 @@ export default defineConfig({
   integrations: [mdx(), react()],
   markdown: {
     // Keep quotes and apostrophes exactly as written in content.md
-    smartypants: false,
+    // (no automatic “smart” quotes)
+    processor: satteri({ features: { smartPunctuation: false } }),
   },
   vite: {
     plugins: [tailwindcss()],
