@@ -1,7 +1,17 @@
 ---
-import '../styles/global.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Button from '../components/Button.astro';
+import StatBar from '../components/StatBar.astro';
+import SpecTable from '../components/SpecTable.astro';
+import Figure from '../components/Figure.astro';
 ---
-<html lang="en">
-  <head><meta charset="utf-8" /><title>Setup</title></head>
-  <body><p>Setup works.</p></body>
-</html>
+<BaseLayout title="Design system check" description="Temporary page" home>
+  <section id="work" class="wrap py-8">
+    <SectionHead num="01" label="SELECTED WORK" aside="AMBERLABS · 2026 · LIVE" title="KSeF Cost Radar" />
+    <div class="mt-4 flex gap-2"><Button href="#">Primary</Button><Button href="#" variant="secondary">Secondary</Button></div>
+    <div class="mt-4"><StatBar items={[{ value: '79', label: 'n8n nodes in production' }, { value: 'PL · RU · EN', label: 'working languages' }]} /></div>
+    <div class="mt-4"><SpecTable rows={[['AI', 'OpenAI API']]} /></div>
+    <Figure num={1} caption="Test" class="mt-4"><div class="h-8 border border-ink"></div></Figure>
+  </section>
+</BaseLayout>

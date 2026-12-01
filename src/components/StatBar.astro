@@ -1,0 +1,19 @@
+---
+// Bar of key numbers. Hairline grid: the gaps between cells show the line colour.
+// Phones: one row per number. 640px+: 2 columns. 1024px+: 4 columns.
+interface Props {
+  items: { value: string; label: string }[];
+}
+const { items } = Astro.props;
+---
+
+<dl class="grid grid-cols-1 gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+  {
+    items.map((item) => (
+      <div class="flex flex-row-reverse items-baseline justify-between gap-2 bg-paper px-2 py-2 sm:flex-col-reverse sm:items-start sm:justify-start sm:gap-1 sm:py-2.5">
+        <dt class="label text-right text-muted sm:text-left">{item.label}</dt>
+        <dd class="font-mono text-stat font-medium tracking-tight whitespace-nowrap">{item.value}</dd>
+      </div>
+    ))
+  }
+</dl>

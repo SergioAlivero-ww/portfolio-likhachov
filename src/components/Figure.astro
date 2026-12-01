@@ -1,0 +1,14 @@
+---
+// Figure with a technical caption: "FIG. 1 — Architecture"
+interface Props {
+  num: string | number;
+  caption: string;
+  class?: string;
+}
+const { num, caption, class: className } = Astro.props;
+---
+
+<figure class:list={[className]}>
+  <slot />
+  <figcaption class="label mt-2 border-t border-line pt-1 text-muted">FIG. {num} — {caption}</figcaption>
+</figure>

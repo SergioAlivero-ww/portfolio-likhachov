@@ -1,0 +1,26 @@
+---
+// Rectangular button (sharp corners, no pill shapes).
+// primary = graphite fill, secondary = graphite outline.
+interface Props {
+  href: string;
+  variant?: 'primary' | 'secondary';
+  download?: boolean;
+  external?: boolean;
+  class?: string;
+}
+const { href, variant = 'primary', download = false, external = false, class: className } = Astro.props;
+---
+
+<a
+  href={href}
+  download={download || undefined}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener' : undefined}
+  class:list={[
+    'inline-flex min-h-6 items-center justify-center border border-ink px-2.5 py-1 text-[0.9375rem] leading-tight font-medium transition-colors',
+    variant === 'primary' ? 'bg-ink text-paper hover:bg-ink/85' : 'text-ink hover:bg-ink/[0.06]',
+    className,
+  ]}
+>
+  <slot />
+</a>

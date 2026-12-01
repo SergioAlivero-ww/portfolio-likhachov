@@ -1,0 +1,26 @@
+---
+// Two-column specification table: mono label on the left, value on the right.
+// On phones the label sits above the value.
+interface Props {
+  rows: [string, string][];
+  /** width of the label column from 768px */
+  labelWidth?: 'narrow' | 'wide';
+}
+const { rows, labelWidth = 'narrow' } = Astro.props;
+---
+
+<dl class="border-t border-line">
+  {
+    rows.map(([label, value]) => (
+      <div
+        class:list={[
+          'grid gap-0.5 border-b border-line py-1.5 md:gap-3',
+          labelWidth === 'wide' ? 'md:grid-cols-[10rem_1fr]' : 'md:grid-cols-[8rem_1fr]',
+        ]}
+      >
+        <dt class="label pt-[0.2em] text-muted">{label}</dt>
+        <dd>{value}</dd>
+      </div>
+    ))
+  }
+</dl>

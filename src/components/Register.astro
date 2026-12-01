@@ -1,0 +1,55 @@
+---
+// Project register: a numbered table, no cards and no images.
+// Phones: one block per project. 768px+: four columns like a drawing register.
+export interface RegisterLink {
+  label: string;
+  href: string;
+  external?: boolean;
+}
+export interface RegisterRow {
+  number: string;
+  title: string;
+  stack: string;
+  description: string;
+  hardPart?: string;
+  links: RegisterLink[];
+}
+interface Props {
+  rows: RegisterRow[];
+}
+const { rows } = Astro.props;
+---
+
+<ol class="border-t border-ink">
+  {
+    rows.map((row) => (
+      <li class="grid gap-1 border-b border-line py-3 md:grid-cols-[4.5rem_14rem_1fr_9rem] md:gap-3">
+        <p class="font-mono text-small text-muted">{row.number}</p>
+        <div>
+          <h3 class="text-h3 font-semibold">{row.title}</h3>
+          <p class="mt-0.5 font-mono text-small text-muted">{row.stack}</p>
+        </div>
+        <div class="max-w-text">
+          <p>{row.description}</p>
+          {row.hardPart && <p class="mt-1 text-muted">Hard part: {row.hardPart}</p>}
+        </div>
+        {row.links.length > 0 && (
+          <ul class="flex flex-wrap gap-x-2.5 gap-y-1 font-mono text-small md:flex-col md:gap-1">
+            {row.links.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  class="link"
+                  target={link.external ? '_blank' : undefined}
+                  rel={link.external ? 'noopener' : undefined}
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+      </li>
+    ))
+  }
+</ol>

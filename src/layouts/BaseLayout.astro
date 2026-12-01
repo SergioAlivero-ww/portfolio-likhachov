@@ -1,0 +1,59 @@
+---
+// Shared page frame: <head> with meta tags, navigation, main content, title block.
+// Fonts: IBM Plex, local files. latin + latin-ext covers Polish letters (ą, ł, ń, ś…).
+import '@fontsource/ibm-plex-sans/latin-400.css';
+import '@fontsource/ibm-plex-sans/latin-ext-400.css';
+import '@fontsource/ibm-plex-sans/latin-500.css';
+import '@fontsource/ibm-plex-sans/latin-ext-500.css';
+import '@fontsource/ibm-plex-sans/latin-600.css';
+import '@fontsource/ibm-plex-sans/latin-ext-600.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '@fontsource/ibm-plex-mono/latin-ext-400.css';
+import '@fontsource/ibm-plex-mono/latin-500.css';
+import '@fontsource/ibm-plex-mono/latin-ext-500.css';
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import TitleBlock from '../components/TitleBlock.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  /** true only on the home page: nav links scroll within the page */
+  home?: boolean;
+  /** "SHEET" value in the title block */
+  sheet?: string;
+}
+
+const { title, description, home = false, sheet = '01 / 02' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="theme-color" content="#FAF8F4" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <!-- Marks that JavaScript runs, so graphics can start "empty" and animate in.
+         Without JavaScript everything is shown at full size. -->
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <Nav home={home} />
+    <main id="main">
+      <slot />
+    </main>
+    <TitleBlock sheet={sheet} />
+  </body>
+</html>

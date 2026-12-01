@@ -1,1 +1,222 @@
 @import "tailwindcss";
+
+/* ================================================================
+   DESIGN TOKENS — the only place where colours, fonts, sizes,
+   spacing and widths are defined. Tailwind turns every token
+   into utility classes (e.g. --color-ink → text-ink, bg-ink).
+   ================================================================ */
+@theme {
+  /* --- Colours (CLAUDE.md) --- */
+  --color-paper: #FAF8F4;      /* warm white background */
+  --color-ink: #2A2926;        /* graphite: text, lines, drawings */
+  --color-muted: #66625B;      /* secondary text: 5.7:1 on paper (WCAG AA) */
+  --color-line: #D9D3C8;       /* hairlines that separate content */
+  --color-amber: #E0A852;      /* highlighter: max 1–2 times per screen,
+                                  never as text colour (too light on paper) */
+
+  /* --- Fonts (local files, see BaseLayout) --- */
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* --- 8 px grid: 1 unit = 8 px, so p-1 = 8px, p-2 = 16px, gap-3 = 24px --- */
+  --spacing: 0.5rem;
+
+  /* --- Type scale --- */
+  --text-label: 0.75rem;                       /* 12px mono labels */
+  --text-label--line-height: 1.5;
+  --text-small: 0.875rem;                      /* 14px */
+  --text-small--line-height: 1.55;
+  --text-body: 1.0625rem;                      /* 17px */
+  --text-body--line-height: 1.65;
+  --text-lead: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);   /* 18 → 22px */
+  --text-lead--line-height: 1.5;
+  --text-h3: 1.25rem;                          /* 20px */
+  --text-h3--line-height: 1.3;
+  --text-h2: clamp(2rem, 1.25rem + 2.4vw, 3rem);          /* 32 → 48px */
+  --text-h2--line-height: 1.08;
+  --text-hero: clamp(2.5rem, 1rem + 5.6vw, 5rem);         /* 40 → 80px (64–80 on desktop) */
+  --text-hero--line-height: 1.02;
+  --text-stat: clamp(1.75rem, 1.25rem + 1.6vw, 2.5rem);   /* 28 → 40px */
+  --text-stat--line-height: 1.1;
+
+  /* --- Letter spacing --- */
+  --tracking-label: 0.14em;
+  --tracking-tight: -0.025em;
+
+  /* --- Widths --- */
+  --container-page: 76rem;     /* 1216px: whole page */
+  --container-text: 42rem;     /* 672px: comfortable reading width */
+}
+
+/* Mono label in capitals with wide letter spacing: § 01 — SELECTED WORK */
+@utility label {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+/* ================================================================
+   BASE
+   ================================================================ */
+@layer base {
+  html {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 100%;
+    -webkit-text-size-adjust: 100%;
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    overflow-x: clip;            /* nothing may scroll the page sideways */
+  }
+
+  /* Sections land below the sticky navigation */
+  [id] {
+    scroll-margin-top: 5rem;
+  }
+
+  ::selection {
+    background-color: var(--color-amber);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ================================================================
+   COMPONENT CLASSES
+   ================================================================ */
+@layer components {
+  /* Page container: 16px side gutter on phones, wider on bigger screens */
+  .wrap {
+    margin-inline: auto;
+    max-width: var(--container-page);
+    padding-inline: calc(var(--spacing) * 2);
+  }
+  @media (width >= 48rem) {
+    .wrap { padding-inline: calc(var(--spacing) * 3); }
+  }
+  @media (width >= 64rem) {
+    .wrap { padding-inline: calc(var(--spacing) * 4); }
+  }
+
+  /* Text link with a thin underline that turns thick on hover */
+  .link {
+    text-decoration-line: underline;
+    text-decoration-color: var(--color-line);
+    transition: text-decoration-color 150ms;
+  }
+  .link:hover {
+    text-decoration-color: var(--color-ink);
+  }
+
+  /* Highlighter on a few words (hero) */
+  .mark {
+    background-color: var(--color-amber);
+    color: var(--color-ink);
+    padding-inline: 0.06em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+
+  /* Long text written in MDX (case studies) */
+  .prose-sheet {
+    max-width: var(--container-text);
+  }
+  .prose-sheet > * + * {
+    margin-top: calc(var(--spacing) * 2);
+  }
+  .prose-sheet h3 {
+    margin-top: calc(var(--spacing) * 5);
+    font-size: var(--text-h3);
+    line-height: var(--text-h3--line-height);
+    font-weight: 600;
+  }
+  .prose-sheet strong {
+    font-weight: 600;
+  }
+  .prose-sheet a {
+    text-decoration-line: underline;
+    text-decoration-color: var(--color-line);
+  }
+  .prose-sheet a:hover {
+    text-decoration-color: var(--color-ink);
+  }
+  .prose-sheet code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    overflow-wrap: anywhere;
+  }
+  .prose-sheet ul {
+    list-style: none;
+    padding: 0;
+  }
+  .prose-sheet ul > li {
+    position: relative;
+    padding-left: calc(var(--spacing) * 3);
+  }
+  .prose-sheet ul > li + li {
+    margin-top: calc(var(--spacing) * 1.5);
+  }
+  .prose-sheet ul > li::before {
+    content: "—";
+    position: absolute;
+    left: 0;
+    color: var(--color-muted);
+  }
+}
+
+/* ================================================================
+   GRAPHICS (SVG): colours come from the tokens above
+   ================================================================ */
+@layer components {
+  .gfx {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .gfx .box       { fill: var(--color-paper); stroke: var(--color-ink); stroke-width: 1.25; }
+  .gfx .box-amber { fill: var(--color-amber); stroke: var(--color-ink); stroke-width: 1.25; }
+  .gfx .box-dash  { fill: none; stroke: var(--color-muted); stroke-width: 1.25; stroke-dasharray: 5 4; }
+  .gfx .rule      { fill: none; stroke: var(--color-line); stroke-width: 1; }
+  .gfx .wire      { fill: none; stroke: var(--color-ink); stroke-width: 1.25; }
+  .gfx .wire-dash { fill: none; stroke: var(--color-muted); stroke-width: 1.25; stroke-dasharray: 5 4; }
+  .gfx .lead      { fill: none; stroke: var(--color-ink); stroke-width: 0.75; }
+  .gfx .head      { fill: var(--color-ink); }
+  .gfx .head-dash { fill: var(--color-muted); }
+  .gfx .ink       { fill: var(--color-ink); }
+  .gfx .amber     { fill: var(--color-amber); }
+  .gfx .t         { fill: var(--color-ink); font-family: var(--font-sans); }
+  .gfx .t-muted   { fill: var(--color-muted); font-family: var(--font-sans); }
+  .gfx .t-mono    { fill: var(--color-ink); font-family: var(--font-mono); }
+  .gfx .t-mono-muted { fill: var(--color-muted); font-family: var(--font-mono); }
+  .gfx .strong    { font-weight: 600; }
+}
