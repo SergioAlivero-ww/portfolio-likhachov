@@ -8,7 +8,7 @@ import SpecTable from '../components/SpecTable.astro';
 import Register from '../components/Register.astro';
 import EmailCopy from '../components/EmailCopy.astro';
 import RadarReportCard from '../components/RadarReportCard.tsx';
-import { getWork, toRegisterRow } from '../lib/work';
+import { getWork, sheetFor, toRegisterRow } from '../lib/work';
 
 const title = 'Serhii Likhachov — AI & Automation · n8n · API integrations';
 const description =
@@ -42,7 +42,7 @@ const steps = [
     num: '02',
     step: 'Write it down',
     text: 'Every decision goes into a written spec before I build.',
-    proof: '→ Radar: five versions of the technical report, reviewed by my partner.',
+    proof: '→ Radar: five versions of the technical report, reviewed by my business partner.',
   },
   {
     num: '03',
@@ -100,10 +100,12 @@ const timeline = [
   },
 ];
 
-const registerRows = (await getWork()).map(toRegisterRow);
+// Featured projects (Radar) are in § 01, so the register starts at 002
+const registerRows = (await getWork()).filter((entry) => !entry.data.featured).map(toRegisterRow);
+const sheet = await sheetFor();
 ---
 
-<BaseLayout title={title} description={description} home>
+<BaseLayout title={title} description={description} home sheet={sheet}>
   <!-- ============ § 00 — HERO ============ -->
   <section class="wrap pt-5 pb-8 md:pt-10 md:pb-12" aria-labelledby="hero-title">
     <p class="label text-muted">§ 00 — SERHII LIKHACHOV · GDAŃSK, PL</p>
@@ -211,7 +213,9 @@ const registerRows = (await getWork()).map(toRegisterRow);
         <h3 class="label mb-1.5 text-muted">Build</h3>
         <SpecTable rows={build} />
       </div>
-      <ol class="border-t border-line lg:mt-3.75">
+      <div>
+        <h3 class="label mb-1.5 text-muted">Experience</h3>
+        <ol class="border-t border-line">
         {
           timeline.map((item) => (
             <li class="grid gap-0.5 border-b border-line py-2 md:grid-cols-[8rem_1fr] md:gap-3">
@@ -223,7 +227,8 @@ const registerRows = (await getWork()).map(toRegisterRow);
             </li>
           ))
         }
-      </ol>
+        </ol>
+      </div>
     </div>
     <p class="mt-4 font-mono text-small">
       <span class="label mr-2 text-muted">LANGUAGES</span>Polish (fluent) · Russian (native) · English (B2) · Ukrainian

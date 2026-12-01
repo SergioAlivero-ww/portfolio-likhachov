@@ -5,10 +5,10 @@
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import StatBar from '../../components/StatBar.astro';
-import { getWork, type WorkEntry } from '../../lib/work';
+import { getWorkPages, sheetFor, type WorkEntry } from '../../lib/work';
 
 export async function getStaticPaths() {
-  const entries = (await getWork()).filter((entry) => entry.data.page);
+  const entries = await getWorkPages();
   return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
 }
 
@@ -19,12 +19,13 @@ interface Props {
 const { entry } = Astro.props;
 const { data } = entry;
 const { Content } = await render(entry);
+const sheet = await sheetFor(entry);
 
 // Radar is "Selected work" on the home page, the others are in "Projects"
 const back = data.number === '001' ? '/#work' : '/#projects';
 ---
 
-<BaseLayout title={`${data.title} — Serhii Likhachov`} description={data.seoDescription ?? data.description} sheet="02 / 02">
+<BaseLayout title={`${data.title} — Serhii Likhachov`} description={data.seoDescription ?? data.description} sheet={sheet}>
   <article>
     <header class="wrap pt-3 pb-6 md:pt-5 md:pb-8">
       <a href={back} class="link font-mono text-small">← Back</a>

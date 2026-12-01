@@ -11,6 +11,7 @@ Opisy grafik i uwagi (po polsku) są instrukcją dla budowy, nie treścią stron
 ## <head>
 - Title: `Serhii Likhachov — AI & Automation · n8n · API integrations`
 - Description: `I build AI automations and API integrations that run in production. Case study: KSeF Cost Radar, an n8n system live with a client.`
+- Obrazek OG (public/og.png, 1200×630, w stylu strony): imię, nagłówek „I build automations that run in production.”, mała etykieta `Case study: KSeF Cost Radar`.
 
 ## Nawigacja
 Logo/nazwa: `LIKHACHOV / PATHWAY`
@@ -103,7 +104,7 @@ Tytuł: **Technology is the last step, not the first.**
 | Nr | Krok | Opis | Dowód (mono, szary) |
 |---|---|---|---|
 | 01 | Listen | I start with how the business works today and where it loses time. | → Radar: a customer interview (The Mom Test) before any code. |
-| 02 | Write it down | Every decision goes into a written spec before I build. | → Radar: five versions of the technical report, reviewed by my partner. |
+| 02 | Write it down | Every decision goes into a written spec before I build. | → Radar: five versions of the technical report, reviewed by my business partner. |
 | 03 | Build | Plain code for anything that counts money. AI only where it helps. | → Radar: AI only picks categories for new items. It never sees amounts. |
 | 04 | Test the ugly cases | Edge cases first, not the happy path. | → Radar: corrections, EUR invoices, empty weeks, outages, double runs. |
 | 05 | Launch and stay | Results go where the client already is, checked by a human first. | → Radar: approval at 5:00, report at 8:00, fixes from client feedback. |
@@ -142,7 +143,7 @@ Links: `Live ↗` (https://ritual-by-likhachov.netlify.app) · `Code ↗` (https
 Language-learning app, built with my business partner. Archived.
 (brak linków)
 
-Rejestr jest ciągły: Radar = 001. Każdy nowy projekt dostaje kolejny numer i dodaje się automatycznie z plików MDX.
+Numeracja jest ciągła: Radar = 001, ale Radara NIE ma w tym rejestrze (jest w § 01). Rejestr zaczyna się od 002. Każdy nowy projekt dostaje kolejny numer i dodaje się automatycznie z plików MDX.
 
 ---
 
@@ -164,7 +165,7 @@ I didn't start with a computer science degree. I started in bakeries, on buildin
 | DATA | Google Sheets, Firebase, Supabase, JSON, XML |
 | SYSTEMS | KSeF, HART PMS, Profitroom, Booking.com |
 
-### Prawa kolumna: oś czasu
+### Prawa kolumna: oś czasu (etykieta: `EXPERIENCE`)
 **Sep 2026 – now · Co-Founder & CTO · AmberLabs**
 Modern tech & AI for SMEs. Architecture, tool choice and build. Client discovery, cold calls to business owners, data privacy rules.
 
@@ -216,9 +217,10 @@ Telefonu NIE ma na stronie.
 ```
 PROJECT  Likhachov / Pathway
 DRAWN    S. Likhachov      REV    2.0
-DATE     2026-12           SHEET  01 / 02
+DATE     2026-12           SHEET  01 / 05
 LOC      Gdańsk, PL        © 2026
 ```
+Numeracja arkuszy: strona główna 01, Radar 02, Journalist 03, Astra 04, Ritual 05, wszędzie „0X / 05”.
 
 ---
 

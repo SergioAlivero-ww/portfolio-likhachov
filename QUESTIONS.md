@@ -1,7 +1,10 @@
 # QUESTIONS.md — pytania do content.md (v2-astro)
 
-**Status: zamknięte 01.12.2026.** Serhii przyjął wszystkie 13 punktów tak, jak są
-zrobione (bez obrazka Open Graph, „my partner” w § 02 bez zmian, bez etykiety osi czasu).
+**Status: zamknięte 01.12.2026.** Odpowiedzi Serhiiego:
+1–4 ok · 5 tak, obrazek OG zrobiony (public/og.png) · 6 Radar usunięty z rejestru, rejestr od 002 ·
+7 zmienione na „my business partner” · 8 arkusze 01–05: strona główna, Radar, Journalist, Astra, Ritual ·
+9 zostają oba · 10 ok · 11 dodana etykieta „EXPERIENCE” · 12 ok · 13 ok.
+Decyzje 5, 6, 7, 8 i 11 są też wpisane do content.md.
 
 Tam, gdzie content.md nie podawał gotowego tekstu, zrobiłem najprostsze rozwiązanie
 z istniejących słów i zapisałem pytanie. Nic z tego nie zmienia liczb ani faktów.
