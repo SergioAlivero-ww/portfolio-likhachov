@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KSeF Cost Radar · Case study · Serhii Likhachov</title>
+  <meta name="description" content="A weekly cost report for a small business, built automatically from KSeF purchase invoices. n8n, KSeF API and AI.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="../index.html">Serhii Likhachov</a>
+      <nav class="header-nav" aria-label="Main">
+        <a href="../cv/Serhii_Likhachov_CV_AI_Automation_EN.pdf">CV</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <a class="back" href="../index.html">← Back to home</a>
+
+    <section class="page-hero">
+      <p class="label">Case study · AmberLabs</p>
+      <h1>KSeF Cost Radar</h1>
+      <p class="lead">A weekly cost report for a small business, built automatically from purchase invoices in KSeF, Poland's national e-invoicing system.</p>
+
+      <dl class="facts">
+        <div><dt>Role</dt><dd>Technical co-founder. I designed and built it end to end.</dd></div>
+        <div><dt>Timeline</dt><dd>Project since Sep 2026, in production with a client since Nov 2026</dd></div>
+        <div><dt>Stack</dt><dd>n8n · KSeF API v2 · OpenAI API · Google Sheets · Gmail · Telegram</dd></div>
+      </dl>
+    </section>
+
+    <figure class="figure">
+      <img src="../imgs/radar/radar-cover.jpg" alt="KSeF Cost Radar cover: every Monday at 8:00, an email, a phone summary and a page with the full report" width="1600" height="1200">
+      <figcaption>All screenshots use test data from KSeF. The reports are in Polish. Click any screenshot to open it full size.</figcaption>
+    </figure>
+
+    <div class="prose">
+
+      <h2>The problem</h2>
+      <p>The owner of a small hospitality business counted costs by hand in a notebook. Overspending only showed up after the month had ended.</p>
+      <p>Since 2026 most purchase invoices in Poland go through KSeF, with every line item in structured XML. The data already exists. Nobody has time to read it.</p>
+
+      <h2>The result</h2>
+      <ul class="stats">
+        <li><span class="stat-num">2–5 h</span><span class="stat-label">of notebook work saved every week</span></li>
+        <li><span class="stat-num">&lt; 3 months</span><span class="stat-label">from idea to production</span></li>
+        <li><span class="stat-num">Nov 2026</span><span class="stat-label">in production with a client</span></li>
+      </ul>
+      <p>The owner stopped keeping the notebook. The report arrives on the phone every Monday, ready to screenshot and share.</p>
+
+      <h2>What it does</h2>
+      <p>Every Monday at 5:00 the workflow:</p>
+      <ol>
+        <li><strong>Logs in to the KSeF API</strong> and downloads all purchase invoices that reached KSeF last week (Monday to Sunday, Polish time).</li>
+        <li><strong>Reads the XML</strong> (FA(3) schema) and turns every invoice into line items. It handles correction invoices, foreign currencies and gross-price invoices, so every item ends up as a net amount in PLN.</li>
+        <li><strong>Assigns a category</strong> to each item: food, cleaning supplies, laundry, fixed costs or other. Known items come from memory. Only new items go to an AI model.</li>
+        <li><strong>Calculates the week</strong> in plain code: totals per category, a comparison with a typical week (median of the last 4 weeks) and alerts that explain <em>why</em>: which item, which supplier, how much more.</li>
+        <li><strong>Sends the report to us for approval.</strong> At 8:00 it goes to the client as an email, a short Telegram message and a link to a web page with the full report. If nobody clicks, it goes out on its own.</li>
+      </ol>
+      <p>On the web page the client can mark any invoice as "don't count", for example a private purchase. Totals, comparisons and alerts update instantly, also for past weeks.</p>
+
+      <h2>Screenshots</h2>
+      <div class="gallery">
+        <figure class="figure figure-narrow">
+          <a href="../imgs/radar/radar-email.jpg"><img src="../imgs/radar/radar-email.jpg" alt="The full weekly email: totals, comparison with a typical week, chart of recent weeks, alerts and categories" width="1000" height="3050" loading="lazy"></a>
+          <figcaption>The Monday email: totals, a typical week, alerts and categories.</figcaption>
+        </figure>
+        <figure class="figure">
+          <a href="../imgs/radar/radar-alerts.jpg"><img src="../imgs/radar/radar-alerts.jpg" alt="Alerts section: categories above normal, with the items and suppliers that caused the increase" width="1400" height="1785" loading="lazy"></a>
+          <figcaption>Alerts with reasons: which item, which supplier, how much more.</figcaption>
+        </figure>
+        <figure class="figure">
+          <a href="../imgs/radar/radar-categories.jpg"><img src="../imgs/radar/radar-categories.jpg" alt="Categories with bars compared with a typical week, and a searchable list of line items" width="1400" height="1810" loading="lazy"></a>
+          <figcaption>Categories and line items on the web page.</figcaption>
+        </figure>
+        <figure class="figure">
+          <a href="../imgs/radar/radar-invoices.jpg"><img src="../imgs/radar/radar-invoices.jpg" alt="List of the week's invoices, each with a don't count button" width="1400" height="2148" loading="lazy"></a>
+          <figcaption>Invoices with a "don't count" button. Everything recalculates instantly.</figcaption>
+        </figure>
+        <figure class="figure">
+          <a href="../imgs/radar/radar-telegram.jpg"><img src="../imgs/radar/radar-telegram.jpg" alt="Telegram bot message on a phone with the weekly totals and a link to the full report" width="1600" height="1200" loading="lazy"></a>
+          <figcaption>The short Telegram message: totals only, no product or supplier names.</figcaption>
+        </figure>
+      </div>
+
+      <h2>Architecture</h2>
+      <p>The main flow, every Monday:</p>
+      <ol class="flow">
+        <li>
+          <span class="flow-num">01</span>
+          <span class="flow-title">Schedule, Mon 5:00</span>
+          <span class="flow-desc">KSeF login with an RSA-OAEP encrypted token.</span>
+        </li>
+        <li>
+          <span class="flow-num">02</span>
+          <span class="flow-title">Last week's invoices</span>
+          <span class="flow-desc">Invoices that were already processed are skipped.</span>
+        </li>
+        <li>
+          <span class="flow-num">03</span>
+          <span class="flow-title">XML FA(3) → line items</span>
+          <span class="flow-desc">Corrections, currencies and gross prices handled.</span>
+        </li>
+        <li>
+          <span class="flow-num">04</span>
+          <span class="flow-title">Category in memory?</span>
+          <span class="flow-desc">Yes: use it. No: AI gets the item name only, picks from a closed list, the answer is validated.</span>
+        </li>
+        <li>
+          <span class="flow-num">05</span>
+          <span class="flow-title">Calculate the week</span>
+          <span class="flow-desc">Plain code. No AI in any number.</span>
+        </li>
+        <li class="is-human">
+          <span class="flow-num">06</span>
+          <span class="flow-title">Report to us</span>
+          <span class="flow-desc">Approve or hold. No click by 8:00 means approved. Hold means nothing is sent and we get an alert.</span>
+        </li>
+        <li>
+          <span class="flow-num">07</span>
+          <span class="flow-title">Client at 8:00</span>
+          <span class="flow-desc">Email and Telegram. Then the week is saved in Google Sheets.</span>
+        </li>
+      </ol>
+      <p>Next to the main flow:</p>
+      <ul class="flow-side">
+        <li><strong>Web page ↔ Page API ↔ Google Sheets.</strong> A static HTML page talks to one n8n webhook (token + CORS) to read data and exclude or restore invoices.</li>
+        <li><strong>Any failure → Error workflow → Telegram + email to the team.</strong></li>
+      </ul>
+
+      <p>Three n8n workflows, with 20 Code nodes in JavaScript:</p>
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr><th>Workflow</th><th>Nodes</th><th>What it does</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Radar</td><td class="num">79</td><td>KSeF, parsing, categories, weekly calculation, approval gate, sending, saving</td></tr>
+            <tr><td>Page API</td><td class="num">21</td><td>One webhook for the web page: read 8 weeks of data, exclude or restore an invoice</td></tr>
+            <tr><td>Alerts</td><td class="num">4</td><td>Error workflow: any failed node sends the step, error and time to the team</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Engineering decisions</h2>
+
+      <h3>AI does one job only</h3>
+      <p>The model assigns a category to new line items. It never calculates, never writes report text and never sees amounts. Memory comes first, so the model sees each new item only once. Its answers are checked against a closed list, and anything outside the list becomes "other". If the AI call fails three times, the report still goes out on time and memory stays clean.</p>
+
+      <h3>Privacy by design</h3>
+      <p>The model gets a number and an item name, for example <code>{"id": 1, "nazwa": "Jaja L 30 szt."}</code>. No tax IDs, no supplier names, no amounts. The KSeF token is read-only and the client can revoke it at any time. The Telegram message contains totals only.</p>
+
+      <h3>A human checks every report, without becoming a bottleneck</h3>
+      <p>The report reaches us at 5:00 with two buttons: "send at 8:00" or "hold". No decision by 8:00 means the report goes out automatically and we get a notice. The client never waits for us.</p>
+
+      <h3>Safe to run twice</h3>
+      <p>Invoices are de-duplicated by their KSeF number. A week that was already sent is recognised and nothing goes out again. The week is saved only after the email is sent, so an interrupted run leaves no half-written data.</p>
+
+      <h3>Same numbers everywhere</h3>
+      <p>The Monday email and the web page use the same calculation and the same thresholds. Without exclusions the results match to the grosz, verified on five test weeks.</p>
+
+      <h3>Fails loudly</h3>
+      <p>An empty week, a second empty week in a row, KSeF not responding, the AI failing, Telegram not delivering, a report sent without approval: each case has its own handling and its own message to the team.</p>
+
+      <h3>Respects API limits</h3>
+      <p>KSeF allows 16 invoice downloads per minute and 64 per hour, so downloads run one every 5 seconds, with retries. A backfill mode loads past weeks for a new client without sending anything.</p>
+
+      <h2>Tested cases</h2>
+      <ul>
+        <li>Correction invoices: the "before" row counts as negative, so the sum is the difference</li>
+        <li>An invoice in EUR and gross-price invoices</li>
+        <li>Weeks with no invoices</li>
+        <li>KSeF outage, AI outage and invalid AI answers</li>
+        <li>Running the workflow twice</li>
+        <li>Approval with no click, "hold", and a Telegram failure</li>
+        <li>The web page on Safari, Chrome, Android and iPhone</li>
+      </ul>
+
+      <h2>How it was built</h2>
+      <ul>
+        <li>It started with a customer interview (The Mom Test), not with technology. The pain came first: costs in a notebook and no warning before the month went over budget.</li>
+        <li>Interview and problem discovery in September 2026, then about five weeks of building in October and November, around two hours a day next to a full-time job with night shifts.</li>
+        <li>Every decision went through a written technical report (five versions), reviewed by my business partner.</li>
+      </ul>
+
+      <h2>Tech stack</h2>
+      <ul>
+        <li><strong>n8n Cloud:</strong> three workflows, 20 Code nodes in JavaScript</li>
+        <li><strong>KSeF API v2</strong> (Polish Ministry of Finance): token login with RSA-OAEP, invoice queries, XML download</li>
+        <li><strong>OpenAI API:</strong> classification only</li>
+        <li><strong>Google Sheets:</strong> storage for line items, category memory, weekly totals and excluded invoices</li>
+        <li><strong>Gmail</strong> (report, approval gate with buttons) and <strong>Telegram Bot API</strong></li>
+        <li><strong>Web page:</strong> one static HTML/CSS/JS file, n8n webhooks as the API, access token in the URL fragment, CORS limited to the page, <code>noindex</code></li>
+      </ul>
+
+      <h2>Want to see more?</h2>
+      <p>KSeF Cost Radar is a commercial product of AmberLabs, so the workflows and code are not public. If you'd like a live walkthrough of the system, write to me.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="mailto:serhii.likhachov.dev@gmail.com">Ask for a walkthrough</a>
+        <a class="btn btn-secondary" href="https://github.com/SergioAlivero-ww/ksef-cost-radar" target="_blank" rel="noopener">README on GitHub</a>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 Serhii Likhachov · Gdańsk</p>
+    </div>
+  </footer>
+
+</body>
+</html>

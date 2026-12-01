@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Journalist · Case study · Serhii Likhachov</title>
+  <meta name="description" content="Minimalist journaling app built with vanilla JavaScript and Firebase.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="../index.html">Serhii Likhachov</a>
+      <nav class="header-nav" aria-label="Main">
+        <a href="../cv/Serhii_Likhachov_CV_AI_Automation_EN.pdf">CV</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <a class="back" href="../index.html#projects">← All projects</a>
+
+    <section class="page-hero">
+      <p class="label">Project · JavaScript · Firebase</p>
+      <h1>Journalist</h1>
+      <p class="lead">Minimalist journaling app built with vanilla JavaScript and Firebase, focused on clarity, writing flow and mobile-first UX.</p>
+      <p class="link-row">
+        <a href="https://journalist-e3348.web.app" target="_blank" rel="noopener">Live demo</a>
+        <a href="https://github.com/SergioAlivero-ww/Journalist-app" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/SergioAlivero-ww/Journalist-app/blob/main/CASE_STUDY.md" target="_blank" rel="noopener">Full case study</a>
+      </p>
+    </section>
+
+    <figure class="figure">
+      <img src="../imgs/journalist/journalist-cover.png" alt="Journalist main editor view" width="1920" height="1080">
+    </figure>
+
+    <div class="prose">
+
+      <p>Journalist is the first application I built that I actually use in real life. What started as a learning project became a complete product with authentication, persistent data, public sharing and refined mobile UX.</p>
+
+      <h2>What it does</h2>
+      <p>Users can log in with Google, create and edit entries, organize them by category, search through content, open a full detail view and share selected entries via public links.</p>
+
+      <h2>What made it important for me</h2>
+      <p>This was the first project where I stopped thinking only about writing code and started thinking about building a complete application. I had to deal with state, rendering, data flow, authentication, edge cases and mobile behavior.</p>
+
+      <h2>Main challenges</h2>
+      <ul>
+        <li>Firebase authentication flow on desktop vs mobile</li>
+        <li>URL-based navigation and public shareable entries</li>
+        <li>Dynamic rendering and event binding after innerHTML updates</li>
+        <li>Mobile textarea behavior and scroll jumping</li>
+        <li>Long text wrapping and layout stability</li>
+      </ul>
+
+      <h2>Desktop</h2>
+      <div class="gallery">
+        <figure class="figure">
+          <img src="../imgs/journalist/journalist-1.png" alt="Journalist light mode interface" width="1920" height="1080" loading="lazy">
+        </figure>
+        <figure class="figure">
+          <img src="../imgs/journalist/journalist-2.png" alt="Journalist dark mode interface" width="1920" height="1080" loading="lazy">
+        </figure>
+        <figure class="figure">
+          <img src="../imgs/journalist/journalist-3.png" alt="Journalist entries list view" width="1920" height="1080" loading="lazy">
+        </figure>
+        <figure class="figure">
+          <img src="../imgs/journalist/journalist-4.png" alt="Journalist detail view" width="1920" height="1080" loading="lazy">
+        </figure>
+      </div>
+
+      <h2>Mobile</h2>
+      <p>Journalist was heavily polished for smaller screens. I tested it on different phones and improved spacing, touch interactions, detail view layout and editing flow.</p>
+      <div class="gallery-phones">
+        <img src="../imgs/journalist/journalist-mobile-1.jpg" alt="Journalist mobile editor view" width="922" height="2048" loading="lazy">
+        <img src="../imgs/journalist/journalist-mobile-2.jpg" alt="Journalist mobile detail view" width="922" height="2048" loading="lazy">
+        <img src="../imgs/journalist/journalist-mobile-3.jpg" alt="Journalist mobile entries list" width="922" height="2048" loading="lazy">
+      </div>
+
+      <h2>Try it</h2>
+      <p>Open the live app, log in with Google, create your own entries and see how the full experience works.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://journalist-e3348.web.app" target="_blank" rel="noopener">Open live app</a>
+        <a class="btn btn-secondary" href="https://github.com/SergioAlivero-ww/Journalist-app" target="_blank" rel="noopener">View code</a>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 Serhii Likhachov · Gdańsk</p>
+    </div>
+  </footer>
+
+</body>
+</html>

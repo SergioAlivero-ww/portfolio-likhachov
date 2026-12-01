@@ -11,3 +11,7 @@ Icon?
 .VolumeIcon.icns
 .DocumentRevisions-V100
 .com.apple.timemachine.donotpresent
+
+# Local files that must not be published (everything in the repo goes live on Netlify)
+cv/CV */
+imgs/_originals/

@@ -1,25 +1,25 @@
-# Likhachov | Pathway
+# Serhii Likhachov · Portfolio
 
-Personal portfolio website presenting my projects, development direction and case studies.
+Personal portfolio: AI automations, n8n and API integrations.
+Live: https://serhii-likhachov-portfolio.netlify.app
 
-## Live
-Portfolio will be deployed soon.
+Plain HTML and CSS: no frameworks, no build step, no JavaScript.
+Deployed by Netlify from the `main` branch.
 
-## Featured project
-### Journalist
-A minimalist journaling app built with Vanilla JavaScript and Firebase.
+## Structure
 
-Features:
-- Google authentication
-- Firestore database
-- CRUD operations
-- public entry sharing via URL
-- mobile-first UX
+```
+index.html              home page
+style.css               all styles (mobile first)
+projects/               case study pages
+  _template.html        copy this to start a new case study
+imgs/<project>/         screenshots, one folder per project
+cv/                     CV files to download
+_redirects              Netlify: old page addresses -> new ones
+```
 
-## Tech stack
-- HTML
-- CSS
-- JavaScript
+## Adding a project
 
-## Purpose
-This portfolio was built to present my work as a junior frontend developer and document my development path.
+1. In `index.html`, copy one `<article class="project">` block in the Projects section and change the text and links.
+2. For a case study, copy `projects/_template.html`, fill it in and put screenshots in `imgs/<project>/`.
+3. A new main project replaces the Featured section; the old one moves to the list.
