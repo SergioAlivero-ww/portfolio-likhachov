@@ -248,7 +248,7 @@ const LABEL =
   'Markers 1 to 3 are explained in the list below.';
 
 interface Props {
-  /** Optional caption: "FIG. {figure} — {caption}" */
+  /** Optional caption: "FIG. {figure} — {caption}" … "NTS" */
   caption?: string;
   figure?: string | number;
 }
@@ -285,22 +285,25 @@ export default function RadarReportCard({ caption, figure }: Props) {
     // Max width: 420 px on phones, 560 px from 768px (the card scales up a little).
     // The classes stand alone with spaces around them, otherwise Tailwind does not find them.
     <figure ref={ref} className={`radar-card max-w-[420px] md:max-w-[560px] ${inView ? 'is-in' : ''}`}>
-      {/* From 768px: the bigger card */}
-      <svg
-        className="gfx hidden md:block"
-        width={DESKTOP.W}
-        height={dH}
-        viewBox={`0 0 ${DESKTOP.W} ${dH}`}
-        role="img"
-        aria-label={LABEL}
-      >
-        <Card s={DESKTOP} />
-      </svg>
+      {/* The card with crop marks at its corners (class in global.css) */}
+      <div className="crop-marks">
+        {/* From 768px: the bigger card */}
+        <svg
+          className="gfx hidden md:block"
+          width={DESKTOP.W}
+          height={dH}
+          viewBox={`0 0 ${DESKTOP.W} ${dH}`}
+          role="img"
+          aria-label={LABEL}
+        >
+          <Card s={DESKTOP} />
+        </svg>
 
-      {/* Phone: the smaller card, it scales with the screen */}
-      <svg className="gfx md:hidden" viewBox={`0 0 ${MOBILE.W} ${mH}`} role="img" aria-label={LABEL}>
-        <Card s={MOBILE} />
-      </svg>
+        {/* Phone: the smaller card, it scales with the screen */}
+        <svg className="gfx md:hidden" viewBox={`0 0 ${MOBILE.W} ${mH}`} role="img" aria-label={LABEL}>
+          <Card s={MOBILE} />
+        </svg>
+      </div>
 
       {/* Legend: the same numbers as the markers on the card */}
       <ol className="mt-2 space-y-1">
@@ -315,8 +318,11 @@ export default function RadarReportCard({ caption, figure }: Props) {
       </ol>
 
       {caption && (
-        <figcaption className="label mt-2 border-t border-line pt-1 text-muted">
-          FIG. {figure} — {caption}
+        <figcaption className="label mt-2 flex justify-between gap-2 border-t border-line pt-1 text-muted">
+          <span>
+            FIG. {figure} — {caption}
+          </span>
+          <span>NTS</span>
         </figcaption>
       )}
     </figure>

@@ -1,20 +1,27 @@
 ---
-// One part of a case study: label on the left rail ("01 · Problem"), content on the right.
-// On phones the label sits above the content.
+// One part of a case study: a small section mark with a line across the page and the
+// name under it (on the left rail on desktop), content on the right.
+// On phones everything is one column.
 // Optional slot "wide": a figure that uses the full page width (below the title),
 // e.g. <ArchitectureDiagram slot="wide" />.
+import SectionMark from '../SectionMark.astro';
+
 interface Props {
   num?: string;
+  /** Last section number on the page, e.g. "07" */
+  total?: string;
   label: string;
   title?: string;
 }
-const { num, label, title } = Astro.props;
+const { num, total, label, title } = Astro.props;
 const hasWide = Astro.slots.has('wide');
 ---
 
-<section class="grid gap-x-6 gap-y-2 border-t border-ink py-4 md:py-5 lg:grid-cols-[13rem_minmax(0,1fr)]">
-  <p class="label text-muted">{num ? `${num} · ${label}` : label}</p>
-  <div class="min-w-0">
+<section class="grid gap-x-6 gap-y-2 pb-4 md:pb-5 lg:grid-cols-[13rem_minmax(0,1fr)]">
+  <div class="lg:col-span-2">
+    <SectionMark size="sm" num={num} total={total} label={label} prefix={num ? `${num} · ` : undefined} />
+  </div>
+  <div class="min-w-0 lg:col-start-2">
     {title && <h2 class="max-w-[28ch] text-title font-semibold tracking-tight text-balance">{title}</h2>}
     {
       !hasWide && (

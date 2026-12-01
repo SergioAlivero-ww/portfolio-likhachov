@@ -30,7 +30,7 @@ import ArchitectureDiagram from '../../components/figures/ArchitectureDiagram.as
 import AiSeesDiagram from '../../components/figures/AiSeesDiagram.astro';
 import ApprovalTimeline from '../../components/figures/ApprovalTimeline.astro';
 
-<CaseSection num="00" label="Summary">
+<CaseSection num="00" total="07" label="Summary">
   <SpecTable
     labelWidth="wide"
     rows={[
@@ -43,7 +43,7 @@ import ApprovalTimeline from '../../components/figures/ApprovalTimeline.astro';
   />
 </CaseSection>
 
-<CaseSection num="01" label="Problem" title="The data was there. Nobody had time to read it.">
+<CaseSection num="01" total="07" label="Problem" title="The data was there. Nobody had time to read it.">
 
 The owner tracked costs by hand in a notebook, about an hour a day. Overspending only showed up after the month had ended.
 
@@ -51,7 +51,7 @@ Since 2026 most purchase invoices in Poland go through KSeF, with every line ite
 
 </CaseSection>
 
-<CaseSection num="02" label="Discovery" title="Start with the person, not the tool.">
+<CaseSection num="02" total="07" label="Discovery" title="Start with the person, not the tool.">
 
 Before any technology, I ran a customer interview using The Mom Test: questions about what the owner does today and what it costs them, not "would you like an app that…".
 
@@ -66,7 +66,7 @@ That became four rules before the first node was built:
 
 </CaseSection>
 
-<CaseSection num="03" label="What it does" title="Every Monday, from 5:00 to 8:00.">
+<CaseSection num="03" total="07" label="What it does" title="Every Monday, from 5:00 to 8:00.">
   <StepTable
     rows={[
       ["05:00", "Download", "Logs in to the KSeF API and downloads last week's purchase invoices."],
@@ -87,7 +87,7 @@ On the web page the owner can mark any invoice as "don't count", for example a p
 
 </CaseSection>
 
-<CaseSection num="04" label="Architecture" title="Three workflows, one system.">
+<CaseSection num="04" total="07" label="Architecture" title="Three workflows, one system.">
   <ArchitectureDiagram slot="wide" />
   <DataTable
     head={["WORKFLOW", "NODES", "WHAT IT DOES"]}
@@ -100,7 +100,7 @@ On the web page the owner can mark any invoice as "don't count", for example a p
   />
 </CaseSection>
 
-<CaseSection num="05" label="Engineering decisions">
+<CaseSection num="05" total="07" label="Engineering decisions">
   <Decision
     code="D-01"
     title="AI does one job only."
@@ -142,7 +142,7 @@ On the web page the owner can mark any invoice as "don't count", for example a p
   />
 </CaseSection>
 
-<CaseSection num="06" label="Testing">
+<CaseSection num="06" total="07" label="Testing">
   <Checklist
     items={[
       "Correction invoices",
@@ -161,7 +161,7 @@ On the web page the owner can mark any invoice as "don't count", for example a p
   />
 </CaseSection>
 
-<CaseSection num="07" label="Delivery and result">
+<CaseSection num="07" total="07" label="Delivery and result">
 
 - **Written spec first:** five versions of the technical report, reviewed by my business partner.
 - **Built next to a full-time job:** about five weeks, around two hours a day.

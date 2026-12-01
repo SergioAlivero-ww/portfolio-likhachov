@@ -1,14 +1,22 @@
 ---
-// Figure with a technical caption: "FIG. 1 — Architecture"
+// Figure: the drawing on a lighter sheet with crop marks at the corners,
+// then the caption: "FIG. 1 — Architecture" on the left, "NTS" (not to scale) on the right.
+// Sheet padding: 8 px on phones (so text in the drawings stays at least 13 px), 24 px from 640px.
 interface Props {
   num: string | number;
   caption: string;
+  /** Spacing and max width of the whole figure (drawing + 2 × 24 px padding) */
   class?: string;
 }
 const { num, caption, class: className } = Astro.props;
 ---
 
 <figure class:list={[className]}>
-  <slot />
-  <figcaption class="label mt-2 border-t border-line pt-1 text-muted">FIG. {num} — {caption}</figcaption>
+  <div class="crop-marks bg-sheet p-1 sm:p-3">
+    <slot />
+  </div>
+  <figcaption class="label mt-2 flex justify-between gap-2 border-t border-line pt-1 text-muted">
+    <span>FIG. {num} — {caption}</span>
+    <span>NTS</span>
+  </figcaption>
 </figure>

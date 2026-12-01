@@ -12,7 +12,7 @@ const columns = items.length === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2 lg:grid-
 <dl class:list={['grid grid-cols-1 gap-px border border-line bg-line', columns]}>
   {
     items.map((item) => (
-      <div class="flex flex-row-reverse items-baseline justify-between gap-2 bg-paper px-2 py-2 sm:flex-col-reverse sm:items-start sm:justify-start sm:gap-1 sm:py-2.5">
+      <div class="flex flex-row-reverse items-baseline justify-between gap-2 bg-sheet px-2 py-2 sm:flex-col-reverse sm:items-start sm:justify-start sm:gap-1 sm:py-2.5">
         <dt class="label text-right text-muted sm:text-left">{item.label}</dt>
         <dd class="font-mono text-stat font-medium tracking-tight whitespace-nowrap">{item.value}</dd>
       </div>

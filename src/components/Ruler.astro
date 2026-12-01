@@ -1,0 +1,79 @@
+---
+// Ruler above the experience list (§ 04): a scale from 2020 to December 2026,
+// long ticks and labels every year, short ticks every quarter,
+// and below it one thin bar per role, each in its own row.
+//
+// Every x position is a percentage of the width, so the ruler always fits the screen
+// while the text keeps its size (13 px). Decoration only (aria-hidden):
+// the list below has the same facts as text.
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+
+const START = 2020;
+const END = 2026 + 11 / 12; // December 2026, also "now"
+const x = (year: number) => `${(((year - START) / (END - START)) * 100).toFixed(3)}%`;
+const w = (from: number, to: number) => `${(((to - from) / (END - START)) * 100).toFixed(3)}%`;
+
+// Label side: "after" = right of the bar, "before" = left of it (bars that reach "now")
+const rows = [
+  { label: 'Earlier', from: 2020, to: 2025, colour: 'fill-line', side: 'after' },
+  { label: 'E-commerce', from: 2023, to: 2025, colour: 'fill-muted', side: 'before' },
+  { label: '4eco', from: 2025, to: 2025 + 4 / 12, colour: 'fill-ink', side: 'after' }, // Jan–Apr 2025
+  { label: 'Receptionist', from: 2025 + 2 / 12, to: END, colour: 'fill-ink', side: 'before' }, // Mar 2025 – now
+  { label: 'AmberLabs', from: 2026 + 8 / 12, to: END, colour: 'fill-amber', side: 'before' }, // Sep 2026 – now
+];
+
+const years = [2020, 2021, 2022, 2023, 2024, 2025, 2026];
+const quarters: number[] = [];
+for (let q = START + 0.25; q < END; q += 0.25) {
+  if (!Number.isInteger(q)) quarters.push(q);
+}
+
+const AXIS = 24; // y of the scale line
+const ROW_1 = 44; // y of the first bar (centre)
+const ROW = 20; // distance between bars
+const BAR = 6; // bar thickness
+const height = ROW_1 + (rows.length - 1) * ROW + 10;
+---
+
+<svg class:list={['block w-full overflow-visible', className]} height={height} aria-hidden="true">
+  <!-- Scale: line, quarter ticks, year ticks with labels, end tick -->
+  <line class="stroke-ink" x1="0" x2="100%" y1={AXIS} y2={AXIS}></line>
+  {quarters.map((q) => <line class="stroke-muted" x1={x(q)} x2={x(q)} y1={AXIS - 6} y2={AXIS} />)}
+  {
+    years.map((year) => (
+      <>
+        <line class="stroke-ink" x1={x(year)} x2={x(year)} y1={AXIS - 16} y2={AXIS} />
+        <text class="fill-muted font-mono" x={x(year)} dx="4" y={AXIS - 8} font-size="13">
+          {year}
+        </text>
+      </>
+    ))
+  }
+  <line class="stroke-ink" x1="100%" x2="100%" y1={AXIS - 16} y2={AXIS}></line>
+
+  <!-- Roles -->
+  {
+    rows.map((row, i) => {
+      const y = ROW_1 + i * ROW;
+      const after = row.side === 'after';
+      return (
+        <>
+          <rect class={row.colour} x={x(row.from)} y={y - BAR / 2} width={w(row.from, row.to)} height={BAR} />
+          <text
+            class="fill-muted font-mono"
+            x={x(after ? row.to : row.from)}
+            dx={after ? 8 : -8}
+            y={y + 4.5}
+            font-size="13"
+            text-anchor={after ? 'start' : 'end'}
+          >
+            {row.label}
+          </text>
+        </>
+      );
+    })
+  }
+</svg>

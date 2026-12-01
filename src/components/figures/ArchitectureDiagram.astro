@@ -9,7 +9,7 @@
 // Dashed: any failure in Radar or the Page API goes to the error workflow → team.
 //
 // Two drawings:
-//  - desktop (1024px+): 960 px wide, drawn at 1:1, labels on the arrows
+//  - desktop (1280px+): 960 px wide, drawn at 1:1, labels on the arrows
 //  - phone/tablet: two lanes, numbered arrows, legend below
 import Figure from '../Figure.astro';
 
@@ -34,10 +34,10 @@ const desc =
   'an invoice in Google Sheets. Dashed: any failure in Radar or the Page API goes to the error workflow (4 nodes), which alerts the team.';
 ---
 
-<Figure num={1} caption="Architecture" class="my-2">
+<Figure num={1} caption="Architecture" class="my-2 max-w-[468px] xl:max-w-[1008px]">
   <!-- ======================= Desktop ======================= -->
   <svg
-    class="gfx hidden lg:block"
+    class="gfx hidden xl:block"
     width="960"
     height="552"
     viewBox="0 0 960 552"
@@ -135,7 +135,7 @@ const desc =
 
   <!-- ======================= Phone / tablet ======================= -->
   <svg
-    class="gfx lg:hidden"
+    class="gfx xl:hidden"
     viewBox="0 0 343 672"
     style="max-width: 420px"
     role="img"
@@ -226,14 +226,14 @@ const desc =
       ].map(([x, y, n]) => (
         <g>
           <rect class="box" x={x + 0.5} y={y + 0.5} width="19" height="19" />
-          <text class="t-mono" x={x + 10} y={y + 15} font-size="13" text-anchor="middle">
+          <text class="t-mono" x={x + 10} y={y + 15} font-size="14" text-anchor="middle">
             {n}
           </text>
         </g>
       ))
     }
   </svg>
-  <ol class="mt-2 grid gap-1 text-small lg:hidden" aria-hidden="true">
+  <ol class="mt-2 grid gap-1 text-small xl:hidden" aria-hidden="true">
     {
       LABELS.map((label, i) => (
         <li class="flex items-start gap-1.5">

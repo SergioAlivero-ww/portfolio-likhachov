@@ -7,9 +7,12 @@
    ================================================================ */
 @theme {
   /* --- Colours (CLAUDE.md) --- */
-  --color-paper: #FAF8F4;      /* warm white background */
+  --color-paper: #ECE8DF;      /* page background: dry, slightly beige-grey paper */
+  --color-sheet: #F4F1EA;      /* one tone lighter: figures, number tiles, cards
+                                  ("a sheet glued onto the page") */
   --color-ink: #2A2926;        /* graphite: text, lines, drawings */
-  --color-muted: #57534C;      /* secondary text: 7.2:1 on paper (WCAG AA with margin) */
+  --color-muted: #4F4B45;      /* secondary text: 7.1:1 on paper, 6.9:1 with the grain
+                                  (WCAG AA with margin) */
   --color-line: #D9D3C8;       /* hairlines that separate content */
   --color-amber: #E0A852;      /* highlighter: max 1–2 times per screen,
                                   never as text colour (too light on paper) */
@@ -77,6 +80,18 @@
     font-size: var(--text-body);
     line-height: var(--text-body--line-height);
     overflow-x: clip;            /* nothing may scroll the page sideways */
+  }
+
+  /* Paper grain: grey noise from an SVG filter (feTurbulence), fixed over the
+     whole page at 3% opacity, so it is barely visible. Clicks go through it. */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    pointer-events: none;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
   }
 
   /* Sections land below the sticky navigation (two rows on phones) */
@@ -201,6 +216,64 @@
     left: 0;
     color: var(--color-muted);
   }
+
+  /* Crop marks: four small "L" shapes 6 px outside the corners of a figure,
+     like the cut marks on a printed sheet. All four are drawn with background
+     gradients on one pseudo-element, so no extra markup is needed. */
+  .crop-marks {
+    position: relative;
+  }
+  .crop-marks::before {
+    --arm: 12px;   /* length of each arm of the L */
+    --w: 1.2px;    /* line width */
+    content: "";
+    position: absolute;
+    inset: calc(-6px - var(--w));
+    pointer-events: none;
+    background:
+      linear-gradient(var(--color-ink) 0 0) left top / var(--arm) var(--w) no-repeat,
+      linear-gradient(var(--color-ink) 0 0) left top / var(--w) var(--arm) no-repeat,
+      linear-gradient(var(--color-ink) 0 0) right top / var(--arm) var(--w) no-repeat,
+      linear-gradient(var(--color-ink) 0 0) right top / var(--w) var(--arm) no-repeat,
+      linear-gradient(var(--color-ink) 0 0) left bottom / var(--arm) var(--w) no-repeat,
+      linear-gradient(var(--color-ink) 0 0) left bottom / var(--w) var(--arm) no-repeat,
+      linear-gradient(var(--color-ink) 0 0) right bottom / var(--arm) var(--w) no-repeat,
+      linear-gradient(var(--color-ink) 0 0) right bottom / var(--w) var(--arm) no-repeat;
+  }
+
+  /* § 02 process line, drawn like a dimension line: a short tick across each end.
+     Phones: the line is vertical, so the ticks are horizontal. Desktop: the other way round. */
+  .dim-line::before,
+  .dim-line::after {
+    content: "";
+    position: absolute;
+    left: -5.5px;  /* centred on the 1 px line */
+    width: 12px;
+    height: 1px;
+    background-color: var(--color-ink);
+  }
+  .dim-line::before {
+    top: 0;
+  }
+  .dim-line::after {
+    bottom: 0;
+  }
+  @media (width >= 64rem) {
+    .dim-line::before,
+    .dim-line::after {
+      top: -5.5px;
+      bottom: auto;
+      width: 1px;
+      height: 12px;
+    }
+    .dim-line::before {
+      left: 0;
+    }
+    .dim-line::after {
+      left: auto;
+      right: 0;
+    }
+  }
 }
 
 /* ================================================================
@@ -213,9 +286,9 @@
     height: auto;
     overflow: visible;
   }
-  .gfx .box       { fill: var(--color-paper); stroke: var(--color-ink); stroke-width: 1.25; }
+  .gfx .box       { fill: var(--color-sheet); stroke: var(--color-ink); stroke-width: 1.25; }
   .gfx .box-amber { fill: var(--color-amber); stroke: var(--color-ink); stroke-width: 1.25; }
-  .gfx .box-strong { fill: var(--color-paper); stroke: var(--color-ink); stroke-width: 2; }
+  .gfx .box-strong { fill: var(--color-sheet); stroke: var(--color-ink); stroke-width: 2; }
   .gfx .box-dash  { fill: none; stroke: var(--color-muted); stroke-width: 1.25; stroke-dasharray: 5 4; }
   .gfx .rule      { fill: none; stroke: var(--color-line); stroke-width: 1; }
   .gfx .wire      { fill: none; stroke: var(--color-ink); stroke-width: 1.25; }
@@ -230,8 +303,9 @@
   .gfx .t-mono    { fill: var(--color-ink); font-family: var(--font-mono); }
   .gfx .t-mono-muted { fill: var(--color-muted); font-family: var(--font-mono); }
   .gfx .strong    { font-weight: 600; }
-  /* Paper-coloured outline behind text, so lines never cut through labels */
-  .gfx .halo      { paint-order: stroke; stroke: var(--color-paper); stroke-width: 4px; stroke-linejoin: round; }
+  /* Sheet-coloured outline behind text, so lines never cut through labels
+     (every drawing sits on a sheet) */
+  .gfx .halo      { paint-order: stroke; stroke: var(--color-sheet); stroke-width: 4px; stroke-linejoin: round; }
 }
 
 /* ================================================================

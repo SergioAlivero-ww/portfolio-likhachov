@@ -1,5 +1,8 @@
 ---
-// Section heading: thin line, "§ 01 — LABEL" in mono, optional text on the right, title.
+// Section heading on the home page: section mark (circle with the number, line to the
+// right edge), section name under the line, optional text on the right, then the title.
+import SectionMark from './SectionMark.astro';
+
 interface Props {
   num: string;
   label: string;
@@ -9,13 +12,13 @@ interface Props {
   as?: 'h1' | 'h2';
 }
 const { num, label, aside, title, as: Tag = 'h2' } = Astro.props;
+
+// The home page has sections 00–05, so the last number is 05
+const TOTAL = '05';
 ---
 
-<div class="border-t border-ink pt-1.5">
-  <p class="label flex flex-wrap justify-between gap-x-3 gap-y-0.5 text-muted">
-    <span>§ {num} — {label}</span>
-    {aside && <span>{aside}</span>}
-  </p>
+<div>
+  <SectionMark num={num} total={TOTAL} label={label} aside={aside} prefix={`§ ${num} — `} />
   {
     title && (
       <Tag class="mt-4 max-w-[22ch] text-h2 font-semibold tracking-tight text-balance">{title}</Tag>

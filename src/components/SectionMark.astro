@@ -1,0 +1,55 @@
+---
+// Section mark, like a detail mark on an architectural drawing: a circle cut by a
+// horizontal line, the section number on top and the last section number below.
+// The line runs on to the right edge and the section name sits under it.
+// The circle is decoration (aria-hidden). The name stays plain text, so screen readers
+// and Google see it; the number is added for screen readers only.
+interface Props {
+  /** "01". Without a number the circle stays empty. */
+  num?: string;
+  /** Last section number, e.g. "05" */
+  total?: string;
+  label: string;
+  /** Optional text on the right, e.g. "AMBERLABS · 2026 · LIVE" */
+  aside?: string;
+  /** Read before the name by screen readers only, e.g. "§ 01 — " */
+  prefix?: string;
+  /** lg: home page sections (40 px), sm: parts of a project page (34 px) */
+  size?: 'lg' | 'sm';
+}
+const { num, total, label, aside, prefix, size = 'lg' } = Astro.props;
+
+const d = size === 'lg' ? 40 : 34; // circle diameter
+const c = d / 2; // centre
+const font = size === 'lg' ? 14 : 13; // number size, never below 13 px
+const gap = size === 'lg' ? 4.5 : 3.5; // space between a number and the line
+const cap = font * 0.7; // height of a digit
+---
+
+<div class="flex items-start">
+  <svg class="shrink-0 overflow-visible" width={d} height={d} viewBox={`0 0 ${d} ${d}`} aria-hidden="true">
+    <circle class="stroke-ink" cx={c} cy={c} r={c - 0.6} fill="none" stroke-width="1.2"></circle>
+    <line class="stroke-ink" x1="0" x2={d} y1={c} y2={c} stroke-width="1.2"></line>
+    {
+      num && (
+        <text class="fill-ink font-mono" x={c} y={c - gap} font-size={font} text-anchor="middle">
+          {num}
+        </text>
+      )
+    }
+    {
+      num && total && (
+        <text class="fill-muted font-mono" x={c} y={c + gap + cap} font-size={font} text-anchor="middle">
+          {total}
+        </text>
+      )
+    }
+  </svg>
+  <!-- The line continues the bar of the circle to the right edge -->
+  <div class="min-w-0 flex-1 border-t-[1.2px] border-ink" style={`margin-top: ${c - 0.6}px`}>
+    <p class="label flex flex-wrap justify-between gap-x-3 gap-y-0.5 pl-1.5 text-muted">
+      <span>{prefix && <span class="sr-only">{prefix}</span>}{label}</span>
+      {aside && <span>{aside}</span>}
+    </p>
+  </div>
+</div>
