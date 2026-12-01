@@ -103,8 +103,8 @@ const languages = [
   { name: 'Ukrainian', level: 'Understanding' },
 ];
 
-// Featured projects (Radar) are in § 01, so the register starts at 002
-const registerRows = (await getWork()).filter((entry) => !entry.data.featured).map(toRegisterRow);
+// All projects, from 001. Featured ones (Radar) get a short row that points up to § 01.
+const registerRows = (await getWork()).map(toRegisterRow);
 ---
 
 <BaseLayout title={title} description={description} home>
@@ -115,8 +115,8 @@ const registerRows = (await getWork()).filter((entry) => !entry.data.featured).m
       I build automations that run <span class="mark">in production</span>.
     </h1>
     <p class="mt-4 max-w-text text-lead">
-      AI, n8n and API integrations for small businesses. I start with the people, not the code. Years in sales and at
-      a hotel front desk taught me how.
+      AI automations and API integrations that real people use every week. I start with the people, not the code.
+      Years in sales and at a hotel front desk taught me how.
     </p>
     <p class="label mt-4 max-w-[60rem] text-ink">
       AI &amp; AUTOMATION · N8N · API INTEGRATIONS · CO-FOUNDER &amp; CTO @ AMBERLABS · GDAŃSK
@@ -144,6 +144,7 @@ const registerRows = (await getWork()).filter((entry) => !entry.data.featured).m
           A tool that turns a company's purchase invoices into one clear cost report every Monday.
         </p>
         <div class="mt-3 max-w-text space-y-2">
+          <p>I ran the customer interview, designed the system and built it end to end.</p>
           <p>
             The owner of a small hospitality business tracked costs by hand in a notebook, about an hour a day.
             Overspending showed up only after the month had ended.
@@ -195,10 +196,10 @@ const registerRows = (await getWork()).filter((entry) => !entry.data.featured).m
 
   <!-- ============ § 03 — PROJECTS ============ -->
   <section id="projects" class="wrap py-5 md:py-7">
-    <SectionHead num="03" label="PROJECTS" title="Earlier builds" />
+    <SectionHead num="03" label="PROJECTS" title="All projects" />
     <p class="mt-3 max-w-text text-lead">
-      How I learned to build: three apps in plain JavaScript and a first product with my business partner. No
-      frameworks, so I had to understand state, rendering and data myself.
+      Radar is my first live product. Before it, I learned to build with three apps in plain JavaScript and a first
+      product with my business partner. No frameworks, so I had to understand state, rendering and data myself.
     </p>
     <div class="mt-6">
       <Register rows={registerRows} />
@@ -219,7 +220,7 @@ const registerRows = (await getWork()).filter((entry) => !entry.data.featured).m
     <ol class="mt-1.5 border-t border-line">
       {
         timeline.map((item) => (
-          <li class="grid gap-0.5 border-b border-line py-2 md:grid-cols-[8rem_15rem_1fr] md:items-baseline md:gap-3">
+          <li class="grid gap-0.5 border-b border-line py-2 md:grid-cols-[8rem_15rem_1fr] md:items-baseline md:gap-3 lg:grid-cols-[8rem_22rem_1fr]">
             <p class="font-mono text-small text-muted">{item.when}</p>
             <p class="font-semibold">{item.role}</p>
             <p class="max-w-text">{item.text}</p>

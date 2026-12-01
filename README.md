@@ -40,7 +40,8 @@ public/cv/                 CV files (EN and PL)
    `description`, optional `hardPart`, `live`, `code`, `meta`.
 3. Write the case study below the front matter with `<CaseSection label="…">`.
    No page needed? Add `page: false`.
-   Shown in § 01 Selected work instead of the register? Add `featured: true` (Radar has it).
+   Shown in § 01 Selected work? Add `featured: true` (Radar has it). The register then
+   shows only a short row with "Featured above." and a link up to § 01.
 
 The project appears in the register on the home page automatically, sorted by number,
 and gets its own page at `/work/my-project/`.

@@ -14,7 +14,7 @@ Opisy grafik i uwagi (po polsku) są instrukcją dla budowy, nie treścią stron
 - Obrazek OG (public/og.png, 1200×630, w stylu strony): imię, nagłówek „I build automations that run in production.”, mała etykieta `Case study: KSeF Cost Radar`.
 
 ## Nawigacja
-Logo/nazwa: `LIKHACHOV / PATHWAY`
+Logo/nazwa (lewy górny róg, zwykły font, pogrubione): `Serhii Likhachov`
 Linki: `01 Work` · `02 Method` · `03 Projects` · `04 Background` · `05 Contact`
 
 ---
@@ -28,7 +28,7 @@ Nagłówek:
 (bursztynowy zakreślacz na „in production”)
 
 Zdanie pod nagłówkiem:
-AI, n8n and API integrations for small businesses. I start with the people, not the code. Years in sales and at a hotel front desk taught me how.
+AI automations and API integrations that real people use every week. I start with the people, not the code. Years in sales and at a hotel front desk taught me how.
 
 Linia roli (mono):
 `AI & AUTOMATION · N8N · API INTEGRATIONS · CO-FOUNDER & CTO @ AMBERLABS · GDAŃSK`
@@ -53,6 +53,8 @@ Podtytuł (większy niż zwykły tekst):
 A tool that turns a company's purchase invoices into one clear cost report every Monday.
 
 Tekst:
+I ran the customer interview, designed the system and built it end to end.
+
 The owner of a small hospitality business tracked costs by hand in a notebook, about an hour a day. Overspending showed up only after the month had ended.
 
 Now one report arrives every Monday at 8:00: what was spent, how it compares with a typical week, and what stands out and why. It's built automatically from KSeF, Poland's e-invoicing system.
@@ -123,12 +125,16 @@ Wygląd: desktop 5 kolumn połączonych cienką linią procesu z numerowanymi pu
 
 Etykieta: `§ 03 — PROJECTS`
 
-Tytuł: **Earlier builds**
+Tytuł: **All projects**
 
 Intro:
-How I learned to build: three apps in plain JavaScript and a first product with my business partner. No frameworks, so I had to understand state, rendering and data myself.
+Radar is my first live product. Before it, I learned to build with three apps in plain JavaScript and a first product with my business partner. No frameworks, so I had to understand state, rendering and data myself.
 
 Rejestr (tabela; numery i stack w mono, „Hard part” szary; bez kart i obrazków):
+
+**001 · KSeF Cost Radar** · `n8n · KSeF API · OpenAI · 2026`
+Featured above.
+Links: `↑ See above` (do § 01)
 
 **002 · Journalist** · `JS · Firebase · 2025–26`
 Journaling app with Google login, Firestore, search and public share links. The first app I built that I use every day.
@@ -149,7 +155,7 @@ Links: `Live ↗` (https://ritual-by-likhachov.netlify.app) · `Code ↗` (https
 Language-learning app, built with my business partner. Archived.
 (brak linków)
 
-Numeracja jest ciągła: Radar = 001, ale Radara NIE ma w tym rejestrze (jest w § 01). Rejestr zaczyna się od 002. Każdy nowy projekt dostaje kolejny numer i dodaje się automatycznie z plików MDX.
+Numeracja jest ciągła: rejestr zaczyna się od 001 (Radar). Radar jest opisany w § 01, więc w rejestrze ma tylko krótki wiersz z odnośnikiem w górę. Każdy nowy projekt dostaje kolejny numer i dodaje się automatycznie z plików MDX.
 
 ---
 
@@ -165,7 +171,7 @@ I didn't start with a computer science degree. I started in bakeries, on buildin
 Kolejność bloków od góry: EXPERIENCE → SKILLS → LANGUAGES.
 
 ### EXPERIENCE: jedna oś czasu na całą szerokość
-Każdy wpis w tej samej siatce: data (mono, stała szerokość) | rola + firma (pogrubione) | opis. Równe odstępy, cienka linia między wpisami. Na telefonie jedno pod drugim.
+Każdy wpis w tej samej siatce: data (mono, stała szerokość) | rola + firma (pogrubione) | opis. Równe odstępy, cienka linia między wpisami. Na telefonie jedno pod drugim. Na desktopie kolumna z rolą i firmą jest na tyle szeroka, że każda rola mieści się w jednej linii.
 
 **Sep 2026 – now · Co-Founder & CTO · AmberLabs**
 Modern tech & AI for SMEs. Architecture, tool choice and build. Client discovery, cold calls to business owners, data privacy rules.
@@ -295,7 +301,7 @@ Formuła (mono, w ramce): `alert ⇐ cost_week vs median(last 4 weeks)`
 
 On the web page the owner can mark any invoice as "don't count", for example a private purchase. Totals and alerts recalculate instantly, also for past weeks.
 
-GRAFIKA: ta sama karta raportu co na stronie głównej (ten sam komponent).
+GRAFIKA: ta sama karta raportu co na stronie głównej (ten sam komponent). Maksymalnie ok. 560 px szerokości, wyrównana do lewej, legenda 1–3 pod kartą.
 
 ## 04 · Architecture
 **Three workflows, one system.**

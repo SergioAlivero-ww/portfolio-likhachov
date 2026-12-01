@@ -5,8 +5,8 @@
 // line, alert). The legend with the same numbers is a list below the card.
 //
 // Two sizes of the same card:
-//  - from 768px: 420 px wide, shown 1:1
-//  - phone: 343 px wide, tighter padding, footer on two lines
+//  - from 768px: drawn 420 px wide, shown at most 560 px wide
+//  - phone: drawn 343 px wide, tighter padding, footer on two lines, at most 420 px wide
 // Both are real SVG text, so text stays sharp and at least 13 px.
 //
 // The bars grow once when the card enters the screen (CSS in global.css).
@@ -282,8 +282,10 @@ export default function RadarReportCard({ caption, figure }: Props) {
   const mH = cardHeight(MOBILE);
 
   return (
-    <figure ref={ref} className={`radar-card max-w-[420px]${inView ? ' is-in' : ''}`}>
-      {/* From 768px: the card at 1:1 */}
+    // Max width: 420 px on phones, 560 px from 768px (the card scales up a little).
+    // The classes stand alone with spaces around them, otherwise Tailwind does not find them.
+    <figure ref={ref} className={`radar-card max-w-[420px] md:max-w-[560px] ${inView ? 'is-in' : ''}`}>
+      {/* From 768px: the bigger card */}
       <svg
         className="gfx hidden md:block"
         width={DESKTOP.W}

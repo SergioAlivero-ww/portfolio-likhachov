@@ -23,6 +23,18 @@ export function workUrl(entry: WorkEntry): string {
 /** One register row built from an MDX file */
 export function toRegisterRow(entry: WorkEntry): RegisterRow {
   const { data } = entry;
+
+  // Featured projects (Radar) are described in § 01, so their row only points up there
+  if (data.featured) {
+    return {
+      number: data.number,
+      title: data.title,
+      stack: data.stack,
+      description: 'Featured above.',
+      links: [{ label: '↑ See above', href: '#work' }],
+    };
+  }
+
   const links: RegisterRow['links'] = [];
   if (data.live) links.push({ label: 'Live ↗', href: data.live, external: true });
   if (data.code) links.push({ label: 'Code ↗', href: data.code, external: true });

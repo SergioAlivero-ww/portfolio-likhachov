@@ -23,7 +23,7 @@ const work = defineCollection({
     repo: z.url().optional(),
     /** false = only in the register, no own page (e.g. archived projects) */
     page: z.boolean().default(true),
-    /** true = shown in § 01 Selected work, so not repeated in the register */
+    /** true = shown in § 01 Selected work; the register shows only a short row pointing up */
     featured: z.boolean().default(false),
     /** Page header: "PROJECT 002 · 2025–26 · JS · FIREBASE" */
     meta: z.string().optional(),
