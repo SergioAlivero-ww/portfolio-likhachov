@@ -10,20 +10,27 @@ Portfolio techniczne, które będzie rosło razem z moimi projektami. Ma pokaza�
 Technika jest główna, praca z klientem i sprzedaż to mocny dodatek.
 
 ## Styl
-Minimalistycznie, technicznie, ale przede wszystkim JASNO i przyjemnie dla oka.
-- Spokojne tło w ciepłej bieli, BEZ siatki i bez ozdobnych linii. Linie tylko tam, gdzie naprawdę oddzielają treść.
-- Kolory: grafit #2A2926 (tekst), ciepła biel (tło), bursztyn #E0A852 jako jedyny akcent, używany oszczędnie.
-- Dużo światła między sekcjami. Wyraźna hierarchia: od razu widać, co jest najważniejsze.
-- Tekst główny czytelnym fontem bezszeryfowym. Monospace tylko na małe etykiety i liczby, żeby dodać technicznego charakteru.
-- Schematy (np. architektura Radaru) proste i czytelne, bez nadmiaru szczegółów.
-- Formuły i liczby tylko prawdziwe.
-- Bez cieni, gradientów i animacji dla efektu.
-- Najpierw telefon. Wszystko ma być czytelne na mobile.
+Arkusz techniczny / zeszyt inżyniera, ale CZYSTY i spokojny dla oka.
+- Tło: ciepła biel, gładkie. BEZ siatki, bez ozdobnych linii. Linie tylko tam, gdzie oddzielają treść.
+- Kolory: grafit #2A2926 (tekst), ciepła biel (tło), bursztyn #E0A852 jako zakreślacz, najwyżej 1–2 razy na ekran.
+- Typografia: tekst bezszeryfowy (IBM Plex Sans), detale techniczne w monospace (IBM Plex Mono): etykiety, numery sekcji (§ 01), liczby, podpisy FIG.
+- Ostre rogi, bez cieni, bez gradientów. Animacja tylko wtedy, gdy coś wyjaśnia.
+- Projekty pokazujemy GRAFIKAMI zbudowanymi w kodzie, w stylu rysunku technicznego produktu (z objaśnieniami). Nie screenshotami.
+- Strona MUSI wyglądać inaczej niż amberlabs-site.pages.dev: zero nagłówków szeryfowych, zero ciemnych sekcji, zero zaokrąglonych kart i przycisków-pigułek.
+- Najpierw telefon. Wszystko czytelne na mobile, tekst w grafikach minimum 13 px.
 
 ## Technika
-- Czysty HTML, CSS i JS. Bez frameworków i bez kroku budowania. Muszę rozumieć i obronić każdą linijkę.
-- Strona po angielsku, prostym językiem (mój angielski to B2).
+- Astro + Tailwind CSS + MDX. Komponenty React tylko tam, gdzie coś się rusza (np. karta Radaru).
+- Projekty jako pliki MDX w content collection. Nowy plik = nowy projekt, który sam pojawia się w rejestrze na stronie głównej.
+- Fonty IBM Plex hostowane lokalnie.
+- Strona po angielsku.
 - Hosting: Netlify, automatyczny deploy z gałęzi main.
+- Kod ma być prosty i czytelny. Muszę go rozumieć i umieć obronić na rozmowie.
+
+## Treść
+- Jedynym źródłem tekstów jest content.md. Wstawiaj teksty słowo w słowo.
+- content.md ma pierwszeństwo przed CV i README Radaru.
+- Nie wymyślaj, nie skracaj i nie „ulepszaj” tekstów. Jeśli czegoś brakuje albo coś nie pasuje, zapytaj mnie.
 
 ## Zasady treści
 - Prawda ponad wszystko. Nie wymyślaj stanowisk, dat, liczb ani umiejętności. Liczby biorę z CV i z README Radaru: https://github.com/SergioAlivero-ww/ksef-cost-radar
@@ -31,6 +38,7 @@ Minimalistycznie, technicznie, ale przede wszystkim JASNO i przyjemnie dla oka.
 - Nazwa hotelu, w którym pracuję (Dom Zdrojowy), może być.
 - CV do pobrania na stronie.
 - AmberLabs opisujemy jako „Modern tech & AI for SMEs”, a nie „budujemy automatyzacje”.
+- O wspólniku piszemy zawsze „my business partner”. Nigdy z imienia.
 
 ## Jak ze mną pracujesz
 - Piszesz do mnie po polsku, krótko i konkretnie.

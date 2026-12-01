@@ -424,6 +424,152 @@ ol {
 }
 
 
+/* ---------- 8b. SVG diagram (home page, Radar) ----------
+   Two versions of the same drawing. On phones we show the one-column SVG,
+   from 720 px the two-row SVG. Text sizes below are in SVG units:
+   desktop is drawn at 1:1, the phone version is 300 units wide, so 14 units
+   stay at least 13 px even on a 320 px wide phone. */
+
+.diagram {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.diagram-desktop {
+  display: none;
+}
+
+.diagram-mobile {
+  max-width: 360px;
+}
+
+.diagram .node {
+  fill: var(--bg);
+  stroke: var(--text);
+  stroke-width: 1.25;
+}
+
+.diagram .node-accent {
+  fill: var(--accent);
+  stroke: var(--accent);
+  stroke-width: 1.25;
+}
+
+.diagram .node-side {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.25;
+  stroke-dasharray: 5 4;
+}
+
+.diagram .link {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 1.25;
+}
+
+.diagram .link-side {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.25;
+  stroke-dasharray: 5 4;
+}
+
+.diagram .arrowhead {
+  fill: var(--text);
+}
+
+.diagram .arrowhead-side {
+  fill: var(--muted);
+}
+
+.diagram .t-title {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  fill: var(--text);
+}
+
+.diagram .t-sub {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  fill: var(--muted);
+}
+
+/* Muted grey is too light on amber, so text on the amber box is graphite */
+.diagram .t-on-accent {
+  fill: var(--text);
+}
+
+/* "yes" / "no" next to the arrows */
+.diagram .t-label {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  fill: var(--muted);
+}
+
+@media (min-width: 720px) {
+  .diagram-desktop {
+    display: block;
+  }
+
+  .diagram-mobile {
+    display: none;
+  }
+
+  /* Desktop boxes are narrower, so text is one step smaller (still 13 px+) */
+  .diagram-desktop .t-title {
+    font-size: 14px;
+  }
+
+  .diagram-desktop .t-sub,
+  .diagram-desktop .t-label {
+    font-size: 13px;
+  }
+}
+
+
+/* ---------- 8c. Small screenshots that open full size ---------- */
+
+.thumbs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 480px;
+  margin: 40px 0 8px;
+}
+
+.thumb {
+  margin: 0;
+}
+
+/* Every thumbnail has the same shape; the image is cropped to fit */
+.thumb img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: top;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+/* The Telegram message is at the bottom of the phone screen */
+.thumb-bottom img {
+  object-position: bottom;
+}
+
+.thumb figcaption {
+  margin-top: 6px;
+  font-size: 14px;
+}
+
+.thumbs-note {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+
 /* ---------- 9. Images with captions ---------- */
 
 .figure {
