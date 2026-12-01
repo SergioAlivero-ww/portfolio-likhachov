@@ -12,6 +12,14 @@ Icon?
 .DocumentRevisions-V100
 .com.apple.timemachine.donotpresent
 
-# Local files that must not be published (everything in the repo goes live on Netlify)
-cv/CV */
-imgs/_originals/
+# Astro / Node
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+npm-debug.log*
+
+# Local source files that are not part of the site
+/cv/
+_local/
