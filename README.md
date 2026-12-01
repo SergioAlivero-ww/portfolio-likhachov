@@ -16,7 +16,7 @@ assets/img/<project>/      figures and screenshots (test data only)
 Journalist.html, Ritual.html, Astra.html, style.css, imgs/   rev 1 case notes (to be redrawn)
 ```
 
-Rev 1 (junior frontend portfolio, June 2026) is tagged `v1-frontend`.
+Rev 1 (junior frontend portfolio, June 2026) is commit `d8bfe23` in the history.
 
 ## Adding a project
 
