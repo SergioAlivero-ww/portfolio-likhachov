@@ -1,0 +1,62 @@
+---
+// One page per project from the "work" collection (/work/ksef-cost-radar/, /work/journalist/ …).
+// Shared header: back link, project line, title, optional lead, links and numbers.
+// The rest of the page is the MDX file itself.
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StatBar from '../../components/StatBar.astro';
+import { getWork, type WorkEntry } from '../../lib/work';
+
+export async function getStaticPaths() {
+  const entries = (await getWork()).filter((entry) => entry.data.page);
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+interface Props {
+  entry: WorkEntry;
+}
+
+const { entry } = Astro.props;
+const { data } = entry;
+const { Content } = await render(entry);
+
+// Radar is "Selected work" on the home page, the others are in "Projects"
+const back = data.number === '001' ? '/#work' : '/#projects';
+---
+
+<BaseLayout title={`${data.title} — Serhii Likhachov`} description={data.seoDescription ?? data.description} sheet="02 / 02">
+  <article>
+    <header class="wrap pt-3 pb-6 md:pt-5 md:pb-8">
+      <a href={back} class="link font-mono text-small">← Back</a>
+      <p class="label mt-6 text-muted md:mt-8">{data.meta}</p>
+      <h1 class="mt-3 text-hero font-semibold tracking-tight text-balance">{data.title}</h1>
+      {data.lead && <p class="mt-4 max-w-text text-lead">{data.lead}</p>}
+      {
+        (data.live || data.code) && (
+          <p class="mt-4 flex flex-wrap gap-x-3 gap-y-1 font-mono text-small">
+            {data.live && (
+              <a class="link" href={data.live} target="_blank" rel="noopener">
+                Live ↗
+              </a>
+            )}
+            {data.code && (
+              <a class="link" href={data.code} target="_blank" rel="noopener">
+                Code ↗
+              </a>
+            )}
+          </p>
+        )
+      }
+      {
+        data.stats && (
+          <div class="mt-6 md:mt-8">
+            <StatBar items={data.stats} />
+          </div>
+        )
+      }
+    </header>
+    <div class="wrap">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>

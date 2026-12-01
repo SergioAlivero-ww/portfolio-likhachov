@@ -1,0 +1,170 @@
+---
+// FIG. 1 — KSeF Cost Radar architecture.
+// Two drawings of the same system:
+//  - desktop (768px+): three rows, 720 px wide, drawn at 1:1
+//  - phone: one main column with side boxes, text at least 13 px
+// Colours come from CSS classes in global.css (.gfx …). Amber only on "Owner".
+import Figure from '../Figure.astro';
+
+type Node = { x: number; y: number; w: number; h: number; title: string; sub?: string[]; kind?: 'amber' | 'dash' };
+
+// ---------- Desktop ----------
+const C = [0, 188, 376, 564]; // column x
+const R = [0, 132, 264]; // row y
+const W = 156;
+const H = 84;
+const desktop: Node[] = [
+  { x: C[0], y: R[0], w: W, h: H, title: 'KSeF API v2' },
+  { x: C[1], y: R[0], w: W, h: H, title: 'Radar workflow', sub: ['79 nodes'] },
+  { x: C[2], y: R[0], w: W, h: H, title: 'Google Sheets', sub: ['items, memory,', 'weeks, exclusions'] },
+  { x: C[3], y: R[0], w: W, h: H, title: 'Gmail + Telegram' },
+  { x: C[1], y: R[1], w: W, h: H, title: 'OpenAI', sub: ['new items only', 'item names only'] },
+  { x: C[2], y: R[1], w: W, h: H, title: 'Page API', sub: ['21 nodes'] },
+  { x: C[3], y: R[1], w: W, h: H, title: 'Owner', sub: ['Mon 08:00'], kind: 'amber' },
+  { x: C[2], y: R[2], w: W, h: H, title: 'Web page', sub: ['static HTML'] },
+  { x: C[0], y: R[2], w: W, h: H, title: 'Error workflow', sub: ['4 nodes'], kind: 'dash' },
+  { x: C[1], y: R[2], w: W, h: H, title: 'Team', kind: 'dash' },
+];
+// [path, two-way?, dashed?]
+const desktopWires: [string, boolean, boolean][] = [
+  ['M156 42 H188', false, false], // KSeF → Radar
+  ['M344 42 H376', false, false], // Radar → Sheets
+  ['M532 42 H564', false, false], // Sheets → Gmail + Telegram
+  ['M642 84 V132', false, false], // Gmail + Telegram → Owner
+  ['M266 84 V132', true, false], // Radar ↔ OpenAI
+  ['M454 84 V132', true, false], // Sheets ↔ Page API
+  ['M454 216 V264', true, false], // Page API ↔ Web page
+  ['M156 306 H188', false, true], // Error workflow → Team
+];
+
+// ---------- Phone ----------
+const MX = 0; // main column
+const MW = 176;
+const SX = 200; // side column
+const SW = 143;
+const mobile: Node[] = [
+  { x: MX, y: 0, w: MW, h: 52, title: 'KSeF API v2' },
+  { x: MX, y: 88, w: MW, h: 70, title: 'Radar workflow', sub: ['79 nodes'] },
+  { x: SX, y: 88, w: SW, h: 88, title: 'OpenAI', sub: ['new items only', 'item names only'] },
+  { x: MX, y: 212, w: MW, h: 88, title: 'Google Sheets', sub: ['items, memory,', 'weeks, exclusions'] },
+  { x: SX, y: 212, w: SW, h: 70, title: 'Page API', sub: ['21 nodes'] },
+  { x: MX, y: 336, w: MW, h: 52, title: 'Gmail + Telegram' },
+  { x: SX, y: 336, w: SW, h: 70, title: 'Web page', sub: ['static HTML'] },
+  { x: MX, y: 424, w: MW, h: 70, title: 'Owner', sub: ['Mon 08:00'], kind: 'amber' },
+  { x: MX, y: 530, w: MW, h: 70, title: 'Error workflow', sub: ['4 nodes'], kind: 'dash' },
+  { x: SX, y: 530, w: SW, h: 70, title: 'Team', kind: 'dash' },
+];
+const mobileWires: [string, boolean, boolean][] = [
+  ['M88 52 V88', false, false], // KSeF → Radar
+  ['M88 158 V212', false, false], // Radar → Sheets
+  ['M88 300 V336', false, false], // Sheets → Gmail + Telegram
+  ['M88 388 V424', false, false], // Gmail + Telegram → Owner
+  ['M176 123 H200', true, false], // Radar ↔ OpenAI
+  ['M176 247 H200', true, false], // Sheets ↔ Page API
+  ['M271.5 282 V336', true, false], // Page API ↔ Web page
+  ['M176 565 H200', false, true], // Error workflow → Team
+];
+
+const boxClass = (n: Node) => (n.kind === 'amber' ? 'box-amber' : n.kind === 'dash' ? 'box-dash' : 'box');
+const subClass = (n: Node) => (n.kind === 'amber' ? 't' : 't-muted');
+
+const desc =
+  'KSeF API v2 sends invoices to the Radar workflow (79 nodes). The Radar workflow asks OpenAI only about new items, ' +
+  'with item names only. It saves items, memory, weeks and exclusions in Google Sheets, then sends Gmail and Telegram ' +
+  'messages to the owner on Monday at 08:00. Next to it, a static web page talks to the Page API (21 nodes), which reads ' +
+  'and writes Google Sheets. Dashed: the error workflow (4 nodes) alerts the team.';
+---
+
+<Figure num={1} caption="Architecture" class="my-5">
+  <!-- Desktop -->
+  <svg
+    class="gfx hidden md:block"
+    width="720"
+    height="350"
+    viewBox="-1 -1 722 350"
+    style="max-width: 720px"
+    role="img"
+    aria-labelledby="arch-title-d arch-desc-d"
+  >
+    <title id="arch-title-d">KSeF Cost Radar architecture</title>
+    <desc id="arch-desc-d">{desc}</desc>
+    <defs>
+      <marker id="arch-a-d" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+        <path class="head" d="M0 0 L8 4 L0 8 Z"></path>
+      </marker>
+      <marker id="arch-ad-d" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+        <path class="head-dash" d="M0 0 L8 4 L0 8 Z"></path>
+      </marker>
+    </defs>
+    {
+      desktopWires.map(([d, twoWay, dashed]) => (
+        <path
+          class={dashed ? 'wire-dash' : 'wire'}
+          d={d}
+          marker-end={`url(#${dashed ? 'arch-ad-d' : 'arch-a-d'})`}
+          marker-start={twoWay ? 'url(#arch-a-d)' : undefined}
+        />
+      ))
+    }
+    {
+      desktop.map((n) => (
+        <g>
+          <rect class={boxClass(n)} x={n.x + 0.5} y={n.y + 0.5} width={n.w - 1} height={n.h - 1} />
+          <text class="t strong" x={n.x + 12} y={n.y + 26} font-size="14">
+            {n.title}
+          </text>
+          {n.sub?.map((line, i) => (
+            <text class={subClass(n)} x={n.x + 12} y={n.y + 46 + i * 18} font-size="13">
+              {line}
+            </text>
+          ))}
+        </g>
+      ))
+    }
+  </svg>
+
+  <!-- Phone -->
+  <svg
+    class="gfx md:hidden"
+    viewBox="-1 -1 345 602"
+    style="max-width: 420px"
+    role="img"
+    aria-labelledby="arch-title-m arch-desc-m"
+  >
+    <title id="arch-title-m">KSeF Cost Radar architecture</title>
+    <desc id="arch-desc-m">{desc}</desc>
+    <defs>
+      <marker id="arch-a-m" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+        <path class="head" d="M0 0 L8 4 L0 8 Z"></path>
+      </marker>
+      <marker id="arch-ad-m" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+        <path class="head-dash" d="M0 0 L8 4 L0 8 Z"></path>
+      </marker>
+    </defs>
+    {
+      mobileWires.map(([d, twoWay, dashed]) => (
+        <path
+          class={dashed ? 'wire-dash' : 'wire'}
+          d={d}
+          marker-end={`url(#${dashed ? 'arch-ad-m' : 'arch-a-m'})`}
+          marker-start={twoWay ? 'url(#arch-a-m)' : undefined}
+        />
+      ))
+    }
+    {
+      mobile.map((n) => (
+        <g>
+          <rect class={boxClass(n)} x={n.x + 0.5} y={n.y + 0.5} width={n.w - 1} height={n.h - 1} />
+          <text class="t strong" x={n.x + 12} y={n.y + (n.sub ? 26 : 32)} font-size="15">
+            {n.title}
+          </text>
+          {n.sub?.map((line, i) => (
+            <text class={subClass(n)} x={n.x + 12} y={n.y + 48 + i * 20} font-size="14">
+              {line}
+            </text>
+          ))}
+        </g>
+      ))
+    }
+  </svg>
+</Figure>

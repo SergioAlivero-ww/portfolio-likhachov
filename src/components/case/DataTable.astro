@@ -1,0 +1,39 @@
+---
+// Small data table with mono column headers. Numbers are in mono.
+// Phones: each row becomes a small block, so nothing scrolls sideways.
+interface Props {
+  head: string[];
+  rows: string[][];
+  /** index of the column with numbers */
+  numeric?: number;
+}
+const { head, rows, numeric } = Astro.props;
+---
+
+<table class="w-full border-collapse text-left">
+  <thead class="sr-only md:not-sr-only">
+    <tr class="border-b border-ink">
+      {head.map((h) => <th class="label py-1 pr-3 font-normal text-muted">{h}</th>)}
+    </tr>
+  </thead>
+  <tbody>
+    {
+      rows.map((row) => (
+        <tr class="grid grid-cols-[1fr_auto] border-b border-line py-1.5 md:table-row md:py-0">
+          {row.map((cell, i) => (
+            <td
+              class:list={[
+                'md:py-1.5 md:pr-3 md:align-top',
+                i === 0 && 'font-semibold',
+                i === numeric && 'font-mono',
+                i === row.length - 1 && 'col-span-2 mt-0.5 md:mt-0',
+              ]}
+            >
+              {cell}
+            </td>
+          ))}
+        </tr>
+      ))
+    }
+  </tbody>
+</table>

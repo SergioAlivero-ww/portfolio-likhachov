@@ -1,0 +1,45 @@
+---
+// FIG. 3 — Monday 05:00 → 08:00: run, report to the team with two buttons, send at 08:00.
+// Vertical, so it reads the same on phones and desktop. Text is 14–15 px.
+import Figure from '../Figure.astro';
+
+const AX = 70; // x of the time axis
+---
+
+<Figure num={3} caption="05:00 → 08:00" class="my-4">
+  <svg class="gfx" viewBox="-1 -1 345 268" style="max-width: 420px" role="img" aria-labelledby="tl-title tl-desc">
+    <title id="tl-title">05:00 → 08:00</title>
+    <desc id="tl-desc">
+      05:00: run. 05:00: report to team with two buttons, send at 8:00 or hold. No click by 8:00: it goes out
+      automatically, and we get a notice. 08:00: send.
+    </desc>
+
+    <!-- Time axis -->
+    <line class="wire" x1={AX} x2={AX} y1="18" y2="244"></line>
+
+    <!-- 05:00 run -->
+    <text class="t-mono" x="56" y="24" font-size="14" text-anchor="end">05:00</text>
+    <circle class="ink" cx={AX} cy="19" r="5"></circle>
+    <text class="t strong" x="90" y="24" font-size="15">run</text>
+
+    <!-- 05:00 report to team -->
+    <text class="t-mono" x="56" y="78" font-size="14" text-anchor="end">05:00</text>
+    <circle class="ink" cx={AX} cy="73" r="5"></circle>
+    <text class="t strong" x="90" y="78" font-size="15">report to team</text>
+    <rect class="box" x="90.5" y="92.5" width="112" height="30"></rect>
+    <text class="t-mono" x="146.5" y="112" font-size="13" text-anchor="middle">send at 8:00</text>
+    <rect class="box" x="212.5" y="92.5" width="56" height="30"></rect>
+    <text class="t-mono" x="240.5" y="112" font-size="13" text-anchor="middle">hold</text>
+
+    <!-- No click: dashed note -->
+    <path class="wire-dash" d="M146.5 123 V146"></path>
+    <text class="t-muted" x="90" y="166" font-size="14">no click by 8:00</text>
+    <text class="t-muted" x="90" y="186" font-size="14">→ goes out automatically,</text>
+    <text class="t-muted" x="90" y="206" font-size="14">we get a notice</text>
+
+    <!-- 08:00 send -->
+    <text class="t-mono" x="56" y="250" font-size="14" text-anchor="end">08:00</text>
+    <rect class="ink" x={AX - 5} y="240" width="10" height="10"></rect>
+    <text class="t strong" x="90" y="250" font-size="15">send</text>
+  </svg>
+</Figure>

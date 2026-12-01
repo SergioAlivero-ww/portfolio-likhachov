@@ -1,0 +1,21 @@
+---
+// List with ticked boxes (tested cases).
+interface Props {
+  items: string[];
+}
+const { items } = Astro.props;
+---
+
+<ul class="grid gap-x-4 gap-y-1 sm:grid-cols-2">
+  {
+    items.map((item) => (
+      <li class="flex items-start gap-1.5">
+        <svg class="mt-[0.3em] h-2 w-2 shrink-0" viewBox="0 0 16 16" aria-hidden="true">
+          <rect x="0.75" y="0.75" width="14.5" height="14.5" fill="none" stroke="currentColor" stroke-width="1.5" />
+          <path d="M4 8.5 L7 11.5 L12.5 5" fill="none" stroke="currentColor" stroke-width="1.75" />
+        </svg>
+        <span>{item}</span>
+      </li>
+    ))
+  }
+</ul>

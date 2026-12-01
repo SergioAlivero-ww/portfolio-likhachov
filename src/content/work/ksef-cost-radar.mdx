@@ -13,3 +13,168 @@ stats:
   - { value: "16.11.2026", label: "first live report" }
 seoDescription: "A weekly cost report for a small business, built automatically from purchase invoices in KSeF, Poland's national e-invoicing system."
 ---
+
+import CaseSection from '../../components/case/CaseSection.astro';
+import CaseCta from '../../components/case/CaseCta.astro';
+import Quote from '../../components/case/Quote.astro';
+import StepTable from '../../components/case/StepTable.astro';
+import Formula from '../../components/case/Formula.astro';
+import DataTable from '../../components/case/DataTable.astro';
+import Decision from '../../components/case/Decision.astro';
+import Checklist from '../../components/case/Checklist.astro';
+import SpecTable from '../../components/SpecTable.astro';
+import Button from '../../components/Button.astro';
+import RadarReportCard from '../../components/RadarReportCard.tsx';
+import ArchitectureDiagram from '../../components/figures/ArchitectureDiagram.astro';
+import AiSeesDiagram from '../../components/figures/AiSeesDiagram.astro';
+import ApprovalTimeline from '../../components/figures/ApprovalTimeline.astro';
+
+<CaseSection num="00" label="Summary">
+  <SpecTable
+    labelWidth="wide"
+    rows={[
+      ["CLIENT", "Owner of a small hospitality business"],
+      ["MY ROLE", "Technical co-founder: discovery, system design, build, launch and support. My business partner reviewed every technical decision."],
+      ["TIMELINE", "Customer interview in September 2026, about five weeks of building in October and November, first live report on 16 November 2026."],
+      ["STACK", "n8n Cloud, KSeF API v2, OpenAI API, Google Sheets, Gmail, Telegram Bot API, one static web page"],
+      ["STATUS", "Live. Runs every Monday."],
+    ]}
+  />
+</CaseSection>
+
+<CaseSection num="01" label="Problem" title="The data was there. Nobody had time to read it.">
+
+The owner tracked costs by hand in a notebook, about an hour a day. Overspending only showed up after the month had ended.
+
+Since 2026 most purchase invoices in Poland go through KSeF, with every line item in structured XML. The information already existed, line by line. The problem was time and attention.
+
+</CaseSection>
+
+<CaseSection num="02" label="Discovery" title="Start with the person, not the tool.">
+
+Before any technology, I ran a customer interview using The Mom Test: questions about what the owner does today and what it costs them, not "would you like an app that…".
+
+<Quote>The owner doesn't need a dashboard. They need one clear message, once a week, where they already are.</Quote>
+
+That became four rules before the first node was built:
+
+- **No new app, no login, no spreadsheets.** Email, a short phone message and one web page.
+- **Explain, don't just show.** Every alert says which item, which supplier and how much more.
+- **Client data stays private.** AI sees as little as possible.
+- **Never send something wrong.** A human checks every report, without making the client wait.
+
+</CaseSection>
+
+<CaseSection num="03" label="What it does" title="Every Monday, from 5:00 to 8:00.">
+  <StepTable
+    rows={[
+      ["05:00", "Download", "Logs in to the KSeF API and downloads last week's purchase invoices."],
+      ["", "Parse", "Turns every FA(3) XML invoice into line items. Corrections, foreign currencies and gross prices all become net amounts in PLN."],
+      ["", "Classify", "Food, cleaning, laundry, fixed costs, other. Known items come from memory. Only new items go to AI."],
+      ["", "Compute", "Plain code: totals per category, a typical week and alerts with reasons."],
+      ["08:00", "Send", "After approval: an email, a short Telegram message and a web page with the full report."],
+    ]}
+  />
+
+<Formula text="alert ⇐ cost_week vs median(last 4 weeks)" />
+
+On the web page the owner can mark any invoice as "don't count", for example a private purchase. Totals and alerts recalculate instantly, also for past weeks.
+
+<div class="pt-3">
+  <RadarReportCard client:visible />
+</div>
+
+</CaseSection>
+
+<CaseSection num="04" label="Architecture" title="Three workflows, one system.">
+  <ArchitectureDiagram />
+  <DataTable
+    head={["WORKFLOW", "NODES", "WHAT IT DOES"]}
+    numeric={1}
+    rows={[
+      ["Radar", "79", "KSeF, parsing, categories, weekly calculation, approval, sending, saving"],
+      ["Page API", "21", "One webhook for the web page: 8 weeks of data, exclude or restore an invoice"],
+      ["Alerts", "4", "Any failed node sends the step, error and time to the team"],
+    ]}
+  />
+</CaseSection>
+
+<CaseSection num="05" label="Engineering decisions">
+  <Decision
+    code="D-01"
+    title="AI does one job only."
+    text={`It picks a category for new line items. It never calculates, never writes report text and never sees amounts. Answers are checked against a closed list, and anything outside it becomes "other". If AI fails three times, the report still goes out on time.`}
+  />
+  <Decision
+    code="D-02"
+    title="Privacy by design."
+    text={`The KSeF token is read-only and the client can revoke it at any time. The Telegram message shows totals only.`}
+  >
+    <AiSeesDiagram />
+  </Decision>
+  <Decision
+    code="D-03"
+    title="A human checks every report, without becoming a bottleneck."
+    text={`At 5:00 the report reaches us with two buttons, "send at 8:00" or "hold". No click by 8:00 means it goes out automatically, and we get a notice.`}
+  >
+    <ApprovalTimeline />
+  </Decision>
+  <Decision
+    code="D-04"
+    title="Safe to run twice."
+    text={`Invoices are de-duplicated by KSeF number. A week that was already sent never goes out again. The week is saved only after sending, so an interrupted run leaves no half-written data.`}
+  />
+  <Decision
+    code="D-05"
+    title="Same numbers everywhere."
+    text={`The email and the web page use the same calculation. Without exclusions they match to the grosz, checked on five test weeks.`}
+  />
+  <Decision
+    code="D-06"
+    title="Fails loudly."
+    text={`KSeF down, AI failing, Telegram not delivering, empty weeks: each case has its own handling and its own message to the team.`}
+  />
+  <Decision
+    code="D-07"
+    title="Respects API limits."
+    text={`KSeF allows 16 downloads a minute and 64 an hour, so downloads run every 5 seconds with retries. A backfill mode loads past weeks for a new client without sending anything.`}
+  />
+</CaseSection>
+
+<CaseSection num="06" label="Testing">
+  <Checklist
+    items={[
+      "Correction invoices",
+      "EUR invoice",
+      "gross-price invoices",
+      "empty week",
+      "KSeF outage",
+      "AI outage and invalid answers",
+      "double run",
+      "no click on approval",
+      "\"hold\"",
+      "Telegram failure",
+      "web page on Safari, Chrome, Android and iPhone",
+      "email vs page totals on five test weeks",
+    ]}
+  />
+</CaseSection>
+
+<CaseSection num="07" label="Delivery and result">
+
+- **Written spec first:** five versions of the technical report, reviewed by my business partner.
+- **Built next to a full-time job:** about five weeks, around two hours a day.
+- **Fitted to the owner's routine:** a weekly report on the phone, ready to forward.
+- **Support after launch:** fixes and changes based on feedback.
+
+<Quote>The notebook is gone. The owner saves 2–5 hours a week.</Quote>
+
+</CaseSection>
+
+<CaseCta>
+  <p class="max-w-text text-lead">KSeF Cost Radar is a commercial AmberLabs product, so the code is private. I'm happy to walk you through the live system.</p>
+  <div class="mt-4 flex flex-col gap-1.5 sm:flex-row sm:flex-wrap">
+    <Button href="mailto:serhii.likhachov.dev@gmail.com?subject=KSeF%20Cost%20Radar">Ask for a walkthrough</Button>
+    <Button href="https://github.com/SergioAlivero-ww/ksef-cost-radar" variant="secondary" external>Repository ↗</Button>
+  </div>
+</CaseCta>

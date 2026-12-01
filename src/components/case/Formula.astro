@@ -1,0 +1,9 @@
+---
+// A formula in mono, in a thin frame.
+interface Props {
+  text: string;
+}
+const { text } = Astro.props;
+---
+
+<p class="inline-block max-w-full border border-ink px-2 py-1.5 font-mono text-small break-words">{text}</p>

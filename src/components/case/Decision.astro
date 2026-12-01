@@ -1,0 +1,18 @@
+---
+// One engineering decision: "D-01 · AI does one job only." + explanation.
+// A figure can follow (put it between the opening and closing tag).
+interface Props {
+  code: string;
+  title: string;
+  text: string;
+}
+const { code, title, text } = Astro.props;
+---
+
+<div class="border-b border-line py-3 first:pt-0 last:border-b-0 last:pb-0">
+  <p class="max-w-text">
+    <strong class="font-semibold"><span class="font-mono font-medium">{code}</span> · {title}</strong>
+    {' '}{text}
+  </p>
+  <slot />
+</div>

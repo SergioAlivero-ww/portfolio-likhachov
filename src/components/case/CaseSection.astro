@@ -1,0 +1,20 @@
+---
+// One part of a case study: label on the left rail ("01 · Problem"), content on the right.
+// On phones the label sits above the content.
+interface Props {
+  num?: string;
+  label: string;
+  title?: string;
+}
+const { num, label, title } = Astro.props;
+---
+
+<section class="grid gap-2 border-t border-ink py-6 md:py-8 lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-6">
+  <p class="label text-muted">{num ? `${num} · ${label}` : label}</p>
+  <div class="min-w-0">
+    {title && <h2 class="max-w-[28ch] text-title font-semibold tracking-tight text-balance">{title}</h2>}
+    <div class:list={['prose-sheet', title && 'mt-3']}>
+      <slot />
+    </div>
+  </div>
+</section>

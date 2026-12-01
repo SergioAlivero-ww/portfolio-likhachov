@@ -1,0 +1,20 @@
+---
+// Time / step / description table (Radar: "Every Monday, from 5:00 to 8:00").
+// Phones: time and step on one line, description below.
+interface Props {
+  rows: [time: string, step: string, text: string][];
+}
+const { rows } = Astro.props;
+---
+
+<ol class="border-t border-ink">
+  {
+    rows.map(([time, step, text]) => (
+      <li class="grid grid-cols-[4.5rem_1fr] gap-x-2 gap-y-0.5 border-b border-line py-1.5 md:grid-cols-[4.5rem_8rem_1fr] md:gap-x-3">
+        <span class="font-mono text-small">{time}</span>
+        <span class="font-semibold">{step}</span>
+        <span class="col-start-2 md:col-start-auto">{text}</span>
+      </li>
+    ))
+  }
+</ol>
