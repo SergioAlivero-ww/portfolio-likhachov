@@ -1,5 +1,8 @@
 # QUESTIONS.md — pytania do content.md (v2-astro)
 
+**Status: zamknięte 01.12.2026.** Serhii przyjął wszystkie 13 punktów tak, jak są
+zrobione (bez obrazka Open Graph, „my partner” w § 02 bez zmian, bez etykiety osi czasu).
+
 Tam, gdzie content.md nie podawał gotowego tekstu, zrobiłem najprostsze rozwiązanie
 z istniejących słów i zapisałem pytanie. Nic z tego nie zmienia liczb ani faktów.
 
