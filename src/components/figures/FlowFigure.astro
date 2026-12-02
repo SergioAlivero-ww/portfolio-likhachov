@@ -1,11 +1,12 @@
 ---
 // Drawing: one or more vertical chains of steps joined by arrows ("a → b → c").
 // Phones: chains one under another. From 768 px: side by side.
-// Optional: a highlighted label above the chains and a return arrow from the last step back
-// to the first (first chain only).
+// Optional: a highlighted label above the chains, a small label above each chain
+// (e.g. READ / WRITE) and a return arrow from the last step back to the first (first chain only).
 //
 // All labels come from the MDX file. Every step is a box of the same width.
 // A chain is narrower than a phone screen, so it is drawn 1:1 and the text stays 14–15 px.
+// The sheet has the same width as every other figure on the page (720 px max).
 import Figure from '../Figure.astro';
 import SvgLabel from './SvgLabel.astro';
 import { plainLabel } from '../../lib/figure';
@@ -17,17 +18,18 @@ interface Props {
   chains: string[][];
   /** Highlighted label above the drawing, e.g. "DATABASE → STATE → UI" */
   highlight?: string;
+  /** One small label above each chain, in the same order, e.g. ["READ", "WRITE"] */
+  labels?: string[];
   /** Label of a return arrow from the last step back to the first */
   loop?: string;
 }
-const { num, caption, chains, highlight, loop } = Astro.props;
+const { num, caption, chains, highlight, labels, loop } = Astro.props;
 
 const BOX_W = 260;
 const BOX_H = 40;
 const GAP = 28; // arrow between two boxes
 const LOOP_W = 36; // room on the right for the return arrow
 const LOOP_H = 44; // room below for the return arrow and its label
-const CHAIN_GAP = 33; // between chains drawn side by side: 2 × 16 px + the hairline
 
 const top = (i: number) => i * (BOX_H + GAP);
 
@@ -44,12 +46,9 @@ const drawings = chains.map((steps, c) => {
     label: steps.map(plainLabel).join(' → ') + (withLoop ? `. ${plainLabel(loop)}` : ''),
   };
 });
-
-// The sheet is only as wide as the drawings next to each other (+ 2 × 24 px padding)
-const maxWidth = drawings.reduce((sum, d) => sum + d.w + 2, 0) + (drawings.length - 1) * CHAIN_GAP + 48;
 ---
 
-<Figure num={num} caption={caption} style={`max-width: ${maxWidth}px`}>
+<Figure num={num} caption={caption} class="max-w-[720px]">
   {
     highlight && (
       <p class="mb-2 font-mono text-small">
@@ -64,6 +63,7 @@ const maxWidth = drawings.reduce((sum, d) => sum + d.w + 2, 0) + (drawings.lengt
         // A hairline separates the chains: above the next one on phones, between them from 768 px
         return (
           <div class:list={[c > 0 && 'border-t border-line pt-3 md:border-t-0 md:border-l md:pt-0 md:pl-2']}>
+            {labels?.[c] && <p class="mb-1 font-mono text-small tracking-label text-muted">{labels[c]}</p>}
             {/* Fixed width (never wider than the sheet), so the drawing is never scaled down */}
             <div class="max-w-full" style={`width: ${d.w + 2}px`}>
               <svg

@@ -373,7 +373,7 @@ Przyciski: `Live ↗` (https://journalist-e3348.web.app) · `Code ↗` (https://
 Pasek liczb:
 | ~1,100 | lines of JavaScript |
 | 30 | commits |
-| Dec 2025 – Mar 2026 | built |
+| Dec ’25 – Mar ’26 | built |
 | Daily | in use |
 
 ## 00 · Summary
@@ -405,6 +405,7 @@ FIG. 1 — DATA FLOW
 `Firestore → loadEntriesFromFirestore() → entries (app state) → refreshListUI() → renderEntries() → UI`
 Pod spodem (druga linia, przepływ zapisu): `UI → persistEntry() → Firestore → reload → render`
 Wyróżniony podpis na rysunku: `DATABASE → STATE → UI`
+Podpisy nad liniami: `READ` (pierwsza linia, odczyt) i `WRITE` (druga linia, zapis)
 
 FIG. 2 — DATA MODEL (ramka z modelem danych, mono):
 ```
@@ -457,7 +458,7 @@ Przyciski: `Live ↗` (https://astra-focus-tracker.netlify.app/) · `Code ↗` (
 Pasek liczb:
 | ~420 | lines of JavaScript |
 | 11 | commits |
-| May – Jun 2026 | built |
+| May – Jun ’26 | built |
 | 0 | libraries |
 
 ## 00 · Summary
@@ -530,7 +531,7 @@ Przyciski: `Live ↗` (https://ritual-by-likhachov.netlify.app) · `Code ↗` (h
 Pasek liczb:
 | ~160 | lines of JavaScript |
 | 1 | file |
-| May 2026 | built |
+| May ’26 | built |
 | 0 | libraries |
 
 ## 00 · Summary

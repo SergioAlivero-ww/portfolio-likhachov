@@ -16,7 +16,9 @@ npm run preview   # preview the build
 npx astro check   # type check
 ```
 
-Netlify builds with `npm run build` and publishes `dist/` (see `netlify.toml`).
+Live at https://portfolio-likhachov.pages.dev. Cloudflare Pages builds with `npm run build`
+and publishes `dist/`. `netlify.toml` is only kept so the old Netlify address redirects
+to the new one (Cloudflare ignores that file).
 
 ## Structure
 ```

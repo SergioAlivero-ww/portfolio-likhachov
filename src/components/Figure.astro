@@ -7,13 +7,11 @@ interface Props {
   caption: string;
   /** Spacing and max width of the whole figure (drawing + 2 × 24 px padding) */
   class?: string;
-  /** For a max width computed from the drawing, e.g. "max-width: 340px" */
-  style?: string;
 }
-const { num, caption, class: className, style } = Astro.props;
+const { num, caption, class: className } = Astro.props;
 ---
 
-<figure class:list={[className]} style={style}>
+<figure class:list={[className]}>
   <div class="crop-marks bg-sheet p-1 sm:p-3">
     <slot />
   </div>

@@ -11,7 +11,7 @@ lead: "A journaling app with Google login, a real database and public share link
 stats:
   - { value: "~1,100", label: "lines of JavaScript" }
   - { value: "30", label: "commits" }
-  - { value: "Dec 2025 – Mar 2026", label: "built" }
+  - { value: "Dec ’25 – Mar ’26", label: "built" }
   - { value: "Daily", label: "in use" }
 seoDescription: "A journaling app with Google login, a real database and public share links. My first project built without a tutorial, and the first app I use every day."
 sheet:
@@ -73,6 +73,7 @@ import CodeFigure from '../../components/figures/CodeFigure.astro';
   num={1}
   caption="DATA FLOW"
   highlight="DATABASE → STATE → UI"
+  labels={["READ", "WRITE"]}
   chains={[
     ["Firestore", "`loadEntriesFromFirestore()`", "entries (app state)", "`refreshListUI()`", "`renderEntries()`", "UI"],
     ["UI", "`persistEntry()`", "Firestore", "reload", "render"],

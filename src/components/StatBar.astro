@@ -2,12 +2,18 @@
 // Bar of key numbers. Hairline grid: the gaps between cells show the line colour.
 // Phones: one row per number.
 // 3 numbers: 3 columns from 640px. 4 numbers: 2 columns from 640px, 4 from 1024px.
-// A long value (e.g. "Dec 2025 – Mar 2026") wraps onto two balanced lines instead of overflowing.
+//
+// A long value (more than 12 characters, e.g. "Dec ’25 – Mar ’26") needs more room:
+// 4 columns only from 1280px, and a slightly smaller number size there (24px),
+// so it stays on one line. If it still does not fit, it wraps onto two balanced lines.
 interface Props {
   items: { value: string; label: string }[];
 }
 const { items } = Astro.props;
-const columns = items.length === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2 lg:grid-cols-4';
+
+const long = items.some((item) => item.value.length > 12);
+const columns =
+  items.length === 3 ? 'sm:grid-cols-3' : long ? 'sm:grid-cols-2 xl:grid-cols-4' : 'sm:grid-cols-2 lg:grid-cols-4';
 ---
 
 <dl class:list={['grid grid-cols-1 gap-px border border-line bg-line', columns]}>
@@ -15,7 +21,9 @@ const columns = items.length === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2 lg:grid-
     items.map((item) => (
       <div class="flex flex-row-reverse items-baseline justify-between gap-2 bg-sheet px-2 py-2 sm:flex-col-reverse sm:items-start sm:justify-start sm:gap-1 sm:py-2.5">
         <dt class="label text-right text-muted sm:text-left">{item.label}</dt>
-        <dd class="font-mono text-stat font-medium tracking-tight text-balance">{item.value}</dd>
+        <dd class:list={['font-mono text-stat font-medium tracking-tight text-balance', long && 'xl:text-[1.5rem]']}>
+          {item.value}
+        </dd>
       </div>
     ))
   }

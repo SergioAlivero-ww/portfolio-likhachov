@@ -8,7 +8,7 @@ import { satteri } from '@astrojs/markdown-satteri';
 // https://docs.astro.build/en/reference/configuration-reference/
 export default defineConfig({
   // Used for absolute URLs in meta tags (Open Graph)
-  site: 'https://serhii-likhachov-portfolio.netlify.app',
+  site: 'https://portfolio-likhachov.pages.dev',
   integrations: [mdx(), react()],
   markdown: {
     // Keep quotes and apostrophes exactly as written in content.md

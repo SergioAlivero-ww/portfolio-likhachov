@@ -8,6 +8,7 @@
 //
 // All labels come from the MDX file. The drawing is exactly as wide as a phone screen
 // minus the sheet padding, so it is drawn 1:1 and the text stays 14–15 px.
+// The sheet has the same width as every other figure on the page (720 px max).
 import Figure from '../Figure.astro';
 import SvgLabel from './SvgLabel.astro';
 import { plainLabel } from '../../lib/figure';
@@ -68,7 +69,7 @@ const id = `tree-${num}`; // unique on the page
 const label = rows.map((r) => (r.edge ? `${r.edge}: ` : '') + plainLabel(r.label)).join(' → ');
 ---
 
-<Figure num={num} caption={caption}>
+<Figure num={num} caption={caption} class="max-w-[720px]">
   <div class="grid gap-3 md:grid-cols-[327px_minmax(0,1fr)] md:gap-6">
     <div class="fig-anim">
       <svg
