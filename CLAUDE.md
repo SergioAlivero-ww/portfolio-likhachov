@@ -24,7 +24,7 @@ Arkusz techniczny / zeszyt inżyniera, ale CZYSTY i spokojny dla oka.
 - Projekty jako pliki MDX w content collection. Nowy plik = nowy projekt, który sam pojawia się w rejestrze na stronie głównej.
 - Fonty IBM Plex hostowane lokalnie.
 - Strona po angielsku.
-- Hosting: Netlify, automatyczny deploy z gałęzi main.
+- Hosting: Cloudflare Pages (https://portfolio-likhachov.pages.dev), automatyczny deploy z gałęzi main. netlify.toml zostaje tylko po to, żeby stary adres na Netlify przekierowywał na nowy.
 - Kod ma być prosty i czytelny. Muszę go rozumieć i umieć obronić na rozmowie.
 
 ## Treść
