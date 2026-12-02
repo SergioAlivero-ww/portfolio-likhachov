@@ -1,0 +1,116 @@
+---
+// Drawing: a decision tree read from top to bottom, indented like a file tree.
+// Each row is one step, drawn as a box:
+//  - a row WITH `edge` is a branch of the nearest row one level up; the edge ("yes", "no")
+//    is written above the box,
+//  - a row WITHOUT `edge` follows the row right above it.
+// The notes sit next to the drawing from 768 px, under it on phones.
+//
+// All labels come from the MDX file. The drawing is exactly as wide as a phone screen
+// minus the sheet padding, so it is drawn 1:1 and the text stays 14–15 px.
+import Figure from '../Figure.astro';
+import SvgLabel from './SvgLabel.astro';
+import { plainLabel } from '../../lib/figure';
+import { inline } from '../../lib/inline';
+
+interface Row {
+  /** 0 = first level, 1 = one level in … */
+  depth: number;
+  label: string;
+  /** Label of the branch that leads to this row, e.g. "yes" */
+  edge?: string;
+  /** true = a question, drawn with pointed ends */
+  decision?: boolean;
+}
+interface Props {
+  num: number;
+  caption: string;
+  rows: Row[];
+  notes?: string[];
+}
+const { num, caption, rows, notes } = Astro.props;
+
+const W = 325; // drawing width (+ 2 px for the outer lines = 327 px: a 375 px phone minus page and sheet padding)
+const INDENT = 48; // one level of indent
+const STEM = 24; // x of a vertical line, measured from the left edge of its box
+const BOX_H = 40;
+const PITCH = 64; // from one row to the next: box + room for the arrow and the edge label
+
+const boxes = rows.map((row, i) => ({ ...row, x: row.depth * INDENT, y: i * PITCH }));
+const height = (rows.length - 1) * PITCH + BOX_H;
+
+// The parent of a branch: the nearest row above it, one level up
+function parentOf(i: number) {
+  for (let j = i - 1; j >= 0; j--) {
+    if (boxes[j].depth === boxes[i].depth - 1) return boxes[j];
+  }
+  return boxes[0];
+}
+
+// Arrow into row i: from the parent's vertical line (branch) or from the row above
+function arrow(i: number) {
+  const b = boxes[i];
+  if (b.edge) {
+    const p = parentOf(i);
+    return `M${p.x + STEM} ${p.y + BOX_H} V${b.y + BOX_H / 2} H${b.x}`;
+  }
+  return `M${b.x + STEM} ${b.y - PITCH + BOX_H} V${b.y}`;
+}
+
+// A question: a box with pointed ends (every box ends at the right edge, W)
+function decisionPath(x: number, y: number) {
+  const r = W;
+  return `M${x + 12} ${y + 0.5} H${r - 12} L${r - 0.5} ${y + BOX_H / 2} L${r - 12} ${y + BOX_H - 0.5} H${x + 12} L${x + 0.5} ${y + BOX_H / 2} Z`;
+}
+
+const id = `tree-${num}`; // unique on the page
+// Text for screen readers, built from the same labels
+const label = rows.map((r) => (r.edge ? `${r.edge}: ` : '') + plainLabel(r.label)).join(' → ');
+---
+
+<Figure num={num} caption={caption}>
+  <div class="grid gap-3 md:grid-cols-[327px_minmax(0,1fr)] md:gap-6">
+    <div class="fig-anim">
+      <svg
+        class="gfx"
+        viewBox={`-1 -1 ${W + 2} ${height + 2}`}
+        style={`max-width: ${W + 2}px`}
+        role="img"
+        aria-label={`${caption}: ${label}`}
+      >
+        <defs>
+          <marker id={id} viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+            <path class="head" d="M0 0 L8 4 L0 8 Z"></path>
+          </marker>
+        </defs>
+        {
+          boxes.map((b, i) => (
+            <g class="step" style={`--i: ${i}`}>
+              {i > 0 && <path class="wire" d={arrow(i)} marker-end={`url(#${id})`} />}
+              {b.edge && (
+                <text class="t-mono-muted" x={b.x + 2} y={b.y - 7} font-size="14">
+                  {b.edge}
+                </text>
+              )}
+              {b.decision ? (
+                <path class="box" d={decisionPath(b.x, b.y)} />
+              ) : (
+                <rect class="box" x={b.x + 0.5} y={b.y + 0.5} width={W - b.x - 1} height={BOX_H - 1} />
+              )}
+              <SvgLabel x={b.x + (b.decision ? 18 : 12)} y={b.y + 25} label={b.label} />
+            </g>
+          ))
+        }
+      </svg>
+    </div>
+    {
+      notes && (
+        <ul class="self-start border-t border-line text-small">
+          {notes.map((note) => (
+            <li class="border-b border-line py-1" set:html={inline(note)} />
+          ))}
+        </ul>
+      )
+    }
+  </div>
+</Figure>

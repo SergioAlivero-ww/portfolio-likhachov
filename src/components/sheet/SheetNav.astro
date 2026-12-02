@@ -1,0 +1,25 @@
+---
+// Bottom of a project page: previous and next sheet, like page references in a set of drawings.
+import { workUrl, type WorkEntry } from '../../lib/work';
+
+interface Props {
+  prev: WorkEntry;
+  next: WorkEntry;
+}
+const { prev, next } = Astro.props;
+---
+
+<nav aria-label="Project sheets" class="grid grid-cols-2 gap-3 border-t border-ink pt-3 pb-1">
+  <a href={workUrl(prev)} class="group">
+    <span class="label block text-muted">Previous sheet</span>
+    <span class="link mt-1 block text-h3 font-semibold group-hover:decoration-ink">
+      ← <span class="font-mono font-medium">{prev.data.number}</span>{' '}{prev.data.title}
+    </span>
+  </a>
+  <a href={workUrl(next)} class="group text-right">
+    <span class="label block text-muted">Next sheet</span>
+    <span class="link mt-1 block text-h3 font-semibold group-hover:decoration-ink">
+      <span class="font-mono font-medium">{next.data.number}</span>{' '}{next.data.title} →
+    </span>
+  </a>
+</nav>

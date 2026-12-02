@@ -1,0 +1,72 @@
+---
+// Shared template of the JS project pages (Journalist, Astra, Ritual).
+// The order of the sections is defined once, here (content.md: "WSPÓLNY WZÓR").
+// Each MDX file only fills in the data (frontmatter "sheet") and draws its own
+// architecture in the MDX body, which comes in through the slot.
+//
+// Section 05 is either "Self-audit" (sheet.audit) or "Known issue" (sheet.knownIssue).
+import CaseSection from '../case/CaseSection.astro';
+import SpecTable from '../SpecTable.astro';
+import FeatureList from './FeatureList.astro';
+import HardParts from './HardParts.astro';
+import AuditTable from './AuditTable.astro';
+import KnownIssue from './KnownIssue.astro';
+import type { Sheet } from '../../lib/work';
+
+interface Props {
+  sheet: Sheet;
+}
+const { sheet } = Astro.props;
+
+const TOTAL = '06'; // last section number
+---
+
+<CaseSection num="00" total={TOTAL} label="Summary">
+  <SpecTable rows={sheet.summary} />
+</CaseSection>
+
+<CaseSection num="01" total={TOTAL} label="Why I built it">
+  {sheet.why.map((paragraph) => <p>{paragraph}</p>)}
+</CaseSection>
+
+<CaseSection num="02" total={TOTAL} label="What it does">
+  <FeatureList items={sheet.features} />
+</CaseSection>
+
+<CaseSection num="03" total={TOTAL} label="Architecture">
+  <slot />
+</CaseSection>
+
+<CaseSection num="04" total={TOTAL} label="Hard parts">
+  <HardParts items={sheet.hardParts} />
+</CaseSection>
+
+{
+  sheet.audit && (
+    <CaseSection num="05" total={TOTAL} label="Self-audit">
+      <p>{sheet.audit.intro}</p>
+      <AuditTable rows={sheet.audit.rows} />
+    </CaseSection>
+  )
+}
+
+{
+  sheet.knownIssue && (
+    <CaseSection num="05" total={TOTAL} label="Known issue">
+      <KnownIssue text={sheet.knownIssue} />
+    </CaseSection>
+  )
+}
+
+<CaseSection num="06" total={TOTAL} label="What I learned">
+  <ul>
+    {
+      sheet.learned.map((item) => (
+        <li>
+          <strong>{item.lead}</strong>
+          {item.text && ` ${item.text}`}
+        </li>
+      ))
+    }
+  </ul>
+</CaseSection>

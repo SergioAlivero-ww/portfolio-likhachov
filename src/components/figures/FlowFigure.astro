@@ -1,0 +1,108 @@
+---
+// Drawing: one or more vertical chains of steps joined by arrows ("a → b → c").
+// Phones: chains one under another. From 768 px: side by side.
+// Optional: a highlighted label above the chains and a return arrow from the last step back
+// to the first (first chain only).
+//
+// All labels come from the MDX file. Every step is a box of the same width.
+// A chain is narrower than a phone screen, so it is drawn 1:1 and the text stays 14–15 px.
+import Figure from '../Figure.astro';
+import SvgLabel from './SvgLabel.astro';
+import { plainLabel } from '../../lib/figure';
+
+interface Props {
+  num: number;
+  caption: string;
+  /** Each chain is a list of steps; `code` is drawn in mono */
+  chains: string[][];
+  /** Highlighted label above the drawing, e.g. "DATABASE → STATE → UI" */
+  highlight?: string;
+  /** Label of a return arrow from the last step back to the first */
+  loop?: string;
+}
+const { num, caption, chains, highlight, loop } = Astro.props;
+
+const BOX_W = 260;
+const BOX_H = 40;
+const GAP = 28; // arrow between two boxes
+const LOOP_W = 36; // room on the right for the return arrow
+const LOOP_H = 44; // room below for the return arrow and its label
+const CHAIN_GAP = 33; // between chains drawn side by side: 2 × 16 px + the hairline
+
+const top = (i: number) => i * (BOX_H + GAP);
+
+const drawings = chains.map((steps, c) => {
+  const withLoop = c === 0 && loop !== undefined;
+  const last = steps.length - 1;
+  return {
+    steps,
+    withLoop,
+    bottom: top(last) + BOX_H, // bottom edge of the last box
+    w: BOX_W + (withLoop ? LOOP_W : 0),
+    h: top(last) + BOX_H + (withLoop ? LOOP_H : 0),
+    // Text for screen readers, built from the same labels
+    label: steps.map(plainLabel).join(' → ') + (withLoop ? `. ${plainLabel(loop)}` : ''),
+  };
+});
+
+// The sheet is only as wide as the drawings next to each other (+ 2 × 24 px padding)
+const maxWidth = drawings.reduce((sum, d) => sum + d.w + 2, 0) + (drawings.length - 1) * CHAIN_GAP + 48;
+---
+
+<Figure num={num} caption={caption} style={`max-width: ${maxWidth}px`}>
+  {
+    highlight && (
+      <p class="mb-2 font-mono text-small">
+        <span class="bg-amber px-0.5 text-ink">{highlight}</span>
+      </p>
+    )
+  }
+  <div class="fig-anim grid gap-3 md:grid-flow-col md:justify-start md:gap-x-2">
+    {
+      drawings.map((d, c) => {
+        const id = `flow-${num}-${c}`; // unique on the page: figure number + chain
+        // A hairline separates the chains: above the next one on phones, between them from 768 px
+        return (
+          <div class:list={[c > 0 && 'border-t border-line pt-3 md:border-t-0 md:border-l md:pt-0 md:pl-2']}>
+            {/* Fixed width (never wider than the sheet), so the drawing is never scaled down */}
+            <div class="max-w-full" style={`width: ${d.w + 2}px`}>
+              <svg
+                class="gfx"
+                viewBox={`-1 -1 ${d.w + 2} ${d.h + 2}`}
+                role="img"
+                aria-label={`${caption}: ${d.label}`}
+              >
+                <defs>
+                  <marker id={id} viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+                    <path class="head" d="M0 0 L8 4 L0 8 Z" />
+                  </marker>
+                </defs>
+
+                {/* Each step fades in after the one before it (--i, see .fig-anim in global.css) */}
+                {d.steps.map((step, i) => (
+                  <g class="step" style={`--i: ${i}`}>
+                    {i > 0 && <path class="wire" d={`M${BOX_W / 2} ${top(i) - GAP} V${top(i)}`} marker-end={`url(#${id})`} />}
+                    <rect class="box" x="0.5" y={top(i) + 0.5} width={BOX_W - 1} height={BOX_H - 1} />
+                    <SvgLabel x={12} y={top(i) + 25} label={step} />
+                  </g>
+                ))}
+
+                {/* Return arrow: down from the last box, right, up, into the first box */}
+                {d.withLoop && loop && (
+                  <g class="step" style={`--i: ${d.steps.length}`}>
+                    <path
+                      class="wire"
+                      d={`M${BOX_W / 2} ${d.bottom} V${d.bottom + 20} H${BOX_W + LOOP_W - 8} V${BOX_H / 2} H${BOX_W}`}
+                      marker-end={`url(#${id})`}
+                    />
+                    <SvgLabel x={0} y={d.bottom + 40} label={loop} />
+                  </g>
+                )}
+              </svg>
+            </div>
+          </div>
+        );
+      })
+    }
+  </div>
+</Figure>

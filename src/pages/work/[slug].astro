@@ -1,11 +1,17 @@
 ---
 // One page per project from the "work" collection (/work/ksef-cost-radar/, /work/journalist/ …).
-// Shared header: back link, project line, title, optional lead, links and numbers.
-// The rest of the page is the MDX file itself.
+// Shared header: back link, project line, title, optional lead, Live / Code buttons and numbers.
+// Then:
+//  - JS projects (frontmatter "sheet"): the shared template ProjectSheet, with the MDX body
+//    as section 03 (Architecture), and links to the previous and next sheet at the bottom,
+//  - Radar: the MDX file itself.
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Button from '../../components/Button.astro';
 import StatBar from '../../components/StatBar.astro';
-import { getWorkPages, type WorkEntry } from '../../lib/work';
+import ProjectSheet from '../../components/sheet/ProjectSheet.astro';
+import SheetNav from '../../components/sheet/SheetNav.astro';
+import { getNeighbours, getWorkPages, type WorkEntry } from '../../lib/work';
 
 export async function getStaticPaths() {
   const entries = await getWorkPages();
@@ -19,6 +25,7 @@ interface Props {
 const { entry } = Astro.props;
 const { data } = entry;
 const { Content } = await render(entry);
+const { prev, next } = await getNeighbours(entry);
 
 // Radar is "Selected work" on the home page, the others are in "Projects"
 const back = data.number === '001' ? '/#work' : '/#projects';
@@ -33,18 +40,18 @@ const back = data.number === '001' ? '/#work' : '/#projects';
       {data.lead && <p class="mt-4 max-w-text text-lead">{data.lead}</p>}
       {
         (data.live || data.code) && (
-          <p class="mt-4 flex flex-wrap gap-x-3 gap-y-1 font-mono text-small">
+          <div class="mt-5 flex flex-col gap-1.5 sm:flex-row sm:flex-wrap">
             {data.live && (
-              <a class="link" href={data.live} target="_blank" rel="noopener">
+              <Button href={data.live} external>
                 Live ↗
-              </a>
+              </Button>
             )}
             {data.code && (
-              <a class="link" href={data.code} target="_blank" rel="noopener">
+              <Button href={data.code} variant="secondary" external>
                 Code ↗
-              </a>
+              </Button>
             )}
-          </p>
+          </div>
         )
       }
       {
@@ -56,7 +63,18 @@ const back = data.number === '001' ? '/#work' : '/#projects';
       }
     </header>
     <div class="wrap">
-      <Content />
+      {
+        data.sheet ? (
+          <>
+            <ProjectSheet sheet={data.sheet}>
+              <Content />
+            </ProjectSheet>
+            <SheetNav prev={prev} next={next} />
+          </>
+        ) : (
+          <Content />
+        )
+      }
     </div>
   </article>
 </BaseLayout>

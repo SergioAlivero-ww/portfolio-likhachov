@@ -1,0 +1,40 @@
+---
+// "Self-audit": ID / PROBLEM / FIX / STATUS. ID in mono, status as a small label.
+// From 768 px a real table. Phones: every row becomes a card (sharp corners)
+// with the ID and status on top, then problem and fix with their own small labels.
+interface Props {
+  rows: { id: string; problem: string; fix: string; status: string }[];
+}
+const { rows } = Astro.props;
+---
+
+<table class="w-full border-collapse text-left">
+  <thead class="sr-only md:not-sr-only">
+    <tr class="border-b border-ink">
+      <th class="label py-1 pr-3 font-normal text-muted">ID</th>
+      <th class="label py-1 pr-3 font-normal text-muted">Problem</th>
+      <th class="label py-1 pr-3 font-normal text-muted">Fix</th>
+      <th class="label py-1 font-normal text-muted">Status</th>
+    </tr>
+  </thead>
+  <tbody class="grid gap-1.5 md:table-row-group">
+    {
+      rows.map((row) => (
+        <tr class="grid grid-cols-[1fr_auto] gap-x-2 gap-y-1 border border-line bg-sheet p-2 md:table-row md:border-0 md:border-b md:bg-transparent md:p-0">
+          <td class="font-mono text-small md:py-1.5 md:pr-3 md:align-top md:whitespace-nowrap">{row.id}</td>
+          <td class="col-span-2 row-start-2 md:py-1.5 md:pr-3 md:align-top">
+            <span class="label block text-muted md:hidden">Problem</span>
+            {row.problem}
+          </td>
+          <td class="col-span-2 row-start-3 md:py-1.5 md:pr-3 md:align-top">
+            <span class="label block text-muted md:hidden">Fix</span>
+            {row.fix}
+          </td>
+          <td class="col-start-2 row-start-1 md:py-1.5 md:align-top">
+            <span class="label inline-block border border-ink px-0.5 leading-snug">{row.status}</span>
+          </td>
+        </tr>
+      ))
+    }
+  </tbody>
+</table>

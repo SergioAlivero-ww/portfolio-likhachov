@@ -7,40 +7,75 @@ hardPart: "timers based on Date.now() instead of counting seconds, so pause, res
 live: "https://astra-focus-tracker.netlify.app/"
 code: "https://github.com/SergioAlivero-ww/astra-focus-tracker"
 meta: "PROJECT 003 · 2026 · JS · LOCALSTORAGE"
+lead: "A focus timer: create activities, set daily goals, start, pause and watch live progress."
+stats:
+  - { value: "~420", label: "lines of JavaScript" }
+  - { value: "11", label: "commits" }
+  - { value: "May – Jun 2026", label: "built" }
+  - { value: "0", label: "libraries" }
 seoDescription: "A focus timer: create activities, set daily goals, start, pause and watch live progress."
+sheet:
+  summary:
+    - ["WHAT", "Minimal time tracker focused on where your time really goes"]
+    - ["MY ROLE", "Solo: planning, design, code, deployment"]
+    - ["STACK", "Vanilla JavaScript, localStorage, HTML, CSS"]
+    - ["STATUS", "Live. Finished as a portfolio project."]
+  why:
+    - "After Journalist I wanted a project with more complex state. Each activity in Astra has its own identity, timer, goal, progress and reset logic. The goal was not more features. It was to understand state: what you store, what you calculate and what you show."
+  features:
+    - "Create and delete activities"
+    - "Daily goal per activity"
+    - "Start, pause, resume"
+    - "Live timer on the card and in the detail view"
+    - "Live progress and progress bar"
+    - '"Goal achieved" modal, once a day'
+    - "Reset with confirmation"
+    - "Automatic daily reset"
+    - "Saved in localStorage"
+  hardParts:
+    - title: "Timestamps instead of `seconds++`."
+      text: >-
+        Counting seconds would have been easier, but browsers slow down timers in background tabs. Astra saves the start moment and calculates elapsed time from timestamps. It took several sessions to understand, and it was worth it.
+    - title: "Stored vs calculated."
+      text: >-
+        The timer doesn't save every second. It calculates what to display and updates stored time only on pause. Understanding this split was the main goal of the project.
+    - title: "Two views, one truth."
+      text: >-
+        Cards and the detail view update every second from the same state. Each card carries a `data-id`, so the app updates one element without re-rendering the whole view.
+    - title: "Buttons from state."
+      text: >-
+        `startBtn.disabled = isRunning` and `pauseBtn.disabled = !isRunning`, so double clicks on Start can't break the timer.
+  knownIssue: >-
+    `lastResetDate` comes from `toISOString()`, which is UTC time. In Poland the daily reset happens at 1:00 at night (2:00 in summer), not at midnight. The fix is to build the date from local time.
+  learned:
+    - { lead: "Design the state before the UI.", text: "The shape of the data decides how hard the rest will be." }
+    - { lead: "Separate stored data from calculated values." }
+    - { lead: "Understand before building.", text: "Some days I wrote almost no code and only mapped the flow. Those days saved the most time." }
 ---
 
-import CaseSection from '../../components/case/CaseSection.astro';
-import AstraFigure from '../../components/figures/AstraFigure.astro';
+import FlowFigure from '../../components/figures/FlowFigure.astro';
+import CodeFigure from '../../components/figures/CodeFigure.astro';
 
-<CaseSection label="Summary">
+<CodeFigure
+  num={1}
+  caption="STATE MODEL"
+  code={`STORED     { id, name, goalHours, todaySeconds, isRunning, startedAt,
+             lastResetDate, goalAchievedShown }
+DERIVED    getDisplaySeconds()   getProgress()
+RENDERED   activity cards · detail view · progress bar`}
+/>
 
-A focus timer: create activities, set daily goals, start, pause and watch live progress.
+<CodeFigure
+  num={2}
+  caption="TIMER"
+  code={`Start   isRunning = true,  startedAt = Date.now()
+Pause   todaySeconds += ⌊(Date.now() − startedAt) / 1000⌋
+        isRunning = false, startedAt = null`}
+  note="progress = round( todaySeconds / (goalHours × 3600) × 100 )"
+/>
 
-</CaseSection>
-
-<CaseSection label="Why I built it">
-
-To understand application state: what you store, what you calculate and what you show.
-
-</CaseSection>
-
-<CaseSection label="How it works">
-
-<AstraFigure />
-
-</CaseSection>
-
-<CaseSection label="Hard parts">
-
-- **Time from timestamps, not `seconds++`.** Start, pause and resume calculate time from `Date.now()`, so the result stays correct even when the browser slows down timers.
-- **Two views, one truth.** The home view and the detail view update live from the same state.
-- **Daily reset** without breaking saved data.
-
-</CaseSection>
-
-<CaseSection label="What I learned">
-
-Design the state before the UI. Separate stored data from calculated values. Plan the architecture before adding features.
-
-</CaseSection>
+<FlowFigure
+  num={3}
+  caption="STARTUP"
+  chains={[["`loadFromStorage()`", "`dailyReset()`", "`renderActivities()`"]]}
+/>

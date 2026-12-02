@@ -1,0 +1,13 @@
+---
+// One line of text in a drawing: `code` parts in mono 14 px, the rest in sans 15 px semibold.
+import { labelParts } from '../../lib/figure';
+
+interface Props {
+  x: number;
+  y: number;
+  label: string;
+}
+const { x, y, label } = Astro.props;
+---
+
+<text x={x} y={y}>{labelParts(label).map((part) => (part.code ? <tspan class="t-mono" font-size="14">{part.text}</tspan> : <tspan class="t strong" font-size="15">{part.text}</tspan>))}</text>

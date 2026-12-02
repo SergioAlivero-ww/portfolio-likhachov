@@ -179,6 +179,10 @@
   .prose-sheet > * + * {
     margin-top: calc(var(--spacing) * 2);
   }
+  /* Figures one after another: more room, so a caption is not glued to the next sheet */
+  .prose-sheet > figure + figure {
+    margin-top: calc(var(--spacing) * 5);
+  }
   .prose-sheet h3 {
     margin-top: calc(var(--spacing) * 5);
     font-size: var(--text-h3);
@@ -198,7 +202,7 @@
   .prose-sheet code {
     font-family: var(--font-mono);
     font-size: 0.9em;
-    overflow-wrap: anywhere;
+    white-space: nowrap;         /* keep `?share=` or `a = b` in one piece */
   }
   /* Only plain Markdown lists (components bring their own list styles) */
   .prose-sheet ul:not([class]) {
@@ -308,6 +312,31 @@
   /* Sheet-coloured outline behind text, so lines never cut through labels
      (every drawing sits on a sheet) */
   .gfx .halo      { paint-order: stroke; stroke: var(--color-sheet); stroke-width: 4px; stroke-linejoin: round; }
+}
+
+/* ================================================================
+   DRAWINGS (FlowFigure, TreeFigure): the steps appear one after another,
+   in reading order, the first time the drawing enters the screen, so the
+   animation shows the direction of the flow. Each step has its number
+   in --i. "html.js" is set in BaseLayout; without JavaScript, or with
+   reduced motion, everything is shown at once.
+   ================================================================ */
+@layer components {
+  .js .fig-anim .step {
+    opacity: 0;
+    transition: opacity 350ms ease;
+    transition-delay: calc(var(--i, 0) * 110ms);
+  }
+  .js .fig-anim.is-in .step {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .js .fig-anim .step {
+      opacity: 1;
+      transition: none;
+    }
+  }
 }
 
 /* ================================================================

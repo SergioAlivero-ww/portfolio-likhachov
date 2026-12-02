@@ -7,42 +7,97 @@ hardPart: "Google login behaving differently on mobile and desktop."
 live: "https://journalist-e3348.web.app"
 code: "https://github.com/SergioAlivero-ww/Journalist-app"
 meta: "PROJECT 002 · 2025–26 · JS · FIREBASE"
+lead: "A journaling app with Google login, a real database and public share links. My first project built without a tutorial, and the first app I use every day."
+stats:
+  - { value: "~1,100", label: "lines of JavaScript" }
+  - { value: "30", label: "commits" }
+  - { value: "Dec 2025 – Mar 2026", label: "built" }
+  - { value: "Daily", label: "in use" }
 seoDescription: "A journaling app with Google login, a real database and public share links. My first project built without a tutorial, and the first app I use every day."
+sheet:
+  summary:
+    - ["WHAT", "Journaling and notes app for the phone and the web"]
+    - ["MY ROLE", "Solo: idea, design, code, deployment"]
+    - ["STACK", "Vanilla JavaScript, Firebase Auth (Google), Firestore, Firebase Hosting, service worker"]
+    - ["STATUS", "Live. Used every day instead of the default notes app."]
+  why:
+    - "Courses taught me pieces of JavaScript, but not how they fit together. Small topics, small examples, no context. So I decided to build something real, with a real purpose and real problems."
+    - "I wanted an app simple enough to finish and useful enough to use every day: notes, plans, shopping lists, learning. No framework on purpose. I wanted to understand the DOM, events, state, rendering and data flow first."
+  features:
+    - "Google login, popup on desktop and redirect on mobile"
+    - "Write, edit and delete entries"
+    - "Search and filter by category"
+    - "Full detail view"
+    - "Public read-only share link"
+    - "Draft saved automatically while typing"
+    - "Category dropdown built from existing entries"
+    - "Light and dark theme"
+    - "App shell cached by a service worker"
+  hardParts:
+    - title: "Login on phones."
+      text: >-
+        `signInWithPopup` failed on mobile browsers. Fix: a separate mobile flow with `signInWithRedirect` and `getRedirectResult()` on load. My first lesson in environment-specific behavior.
+    - title: "Shared links."
+      text: >-
+        A link had to open one entry directly, without login and without edit buttons. Fix: `boot()` checks `?share=` before auth, `initAuth()` never overrides the public view, and the entry is copied to `publicEntries`.
+    - title: "Events on a dynamic UI."
+      text: >-
+        The detail view is rendered with `innerHTML`, and listeners went missing or got duplicated. Fix: one `bindDetailEvents()`, called once after each render.
+    - title: "Mobile-only bugs."
+      text: >-
+        Scroll jumps while typing, sticky hover states, tap highlight, long words breaking cards. Fix: `overflow-wrap`, `word-break`, touch states and reworked textarea behavior.
+    - title: "Copying links in Safari."
+      text: >-
+        `navigator.clipboard` isn't always available. Fix: a fallback with `execCommand`, then a prompt.
+  audit:
+    intro: "When the app worked, I audited my own code and fixed what would break later."
+    rows:
+      - { id: "A-001", problem: "openEntry() set ?entry= even in public view", fix: "Skip it in public view", status: "Done" }
+      - { id: "A-002", problem: "Listeners attached inside the render", fix: "One bindDetailEvents() after render", status: "Done" }
+      - { id: "A-004", problem: "renderEntries() called in many places, even before login", fix: "One source of truth for rendering", status: "Done" }
+      - { id: "A-005", problem: "showListView() mixed navigation with data", fix: "Views only switch; render runs only when entries change", status: "Done" }
+      - { id: "A-006", problem: "Two different save flows", fix: "One persistEntry() for both", status: "Done" }
+  learned:
+    - { lead: "Think in systems.", text: "Data, state, rendering and events are separate parts." }
+    - { lead: "Change data, then re-render.", text: "One source of truth makes the app predictable." }
+    - { lead: "Real debugging.", text: "Bugs without clear reasons, and bugs that only happen on phones." }
+    - { lead: 'From "make it work" to "make it feel right".', text: "Spacing, interactions, small UX details." }
+    - { lead: "What it means to finish.", text: "Features, fixes, clean-up, documentation, deployment." }
 ---
 
-import CaseSection from '../../components/case/CaseSection.astro';
-import JournalistFigure from '../../components/figures/JournalistFigure.astro';
+import FlowFigure from '../../components/figures/FlowFigure.astro';
+import TreeFigure from '../../components/figures/TreeFigure.astro';
+import CodeFigure from '../../components/figures/CodeFigure.astro';
 
-<CaseSection label="Summary">
+<FlowFigure
+  num={1}
+  caption="DATA FLOW"
+  highlight="DATABASE → STATE → UI"
+  chains={[
+    ["Firestore", "`loadEntriesFromFirestore()`", "entries (app state)", "`refreshListUI()`", "`renderEntries()`", "UI"],
+    ["UI", "`persistEntry()`", "Firestore", "reload", "render"],
+  ]}
+/>
 
-A journaling app with Google login, a real database and public share links. My first project built without a tutorial, and the first app I use every day.
+<CodeFigure
+  num={2}
+  caption="DATA MODEL"
+  code={`users/{uid}/entries/{entryId}   private entries
+publicEntries/{entryId}         shared copy, read-only`}
+/>
 
-</CaseSection>
-
-<CaseSection label="Why I built it">
-
-Courses taught me pieces of JavaScript, but not how they fit together. So I built something real, with real problems, in plain JavaScript on purpose.
-
-</CaseSection>
-
-<CaseSection label="How it works">
-
-<JournalistFigure />
-
-`Firestore → entries (state) → UI`, plus the URL as part of the state: `?entry=id` is the private view, `?share=id` is a public, read-only view. Navigation runs on `history.pushState`, without page reloads. Login has two paths: popup on desktop, redirect on mobile. A service worker keeps the app shell in cache.
-
-</CaseSection>
-
-<CaseSection label="Hard parts">
-
-- **Login on phones.** `signInWithPopup` didn't work reliably on mobile. I added a separate flow with `signInWithRedirect` and `getRedirectResult()`.
-- **The URL as app state.** Share links open one entry directly, in read-only mode, without reloading the page.
-- **Events on a dynamic UI.** After rendering with `innerHTML`, listeners went missing or got duplicated. I learned to bind them after every render.
-
-</CaseSection>
-
-<CaseSection label="What I learned">
-
-Keep data, state, rendering and events separate. Test on real phones, because mobile has its own bugs. Think in systems, not in lines of code.
-
-</CaseSection>
+<TreeFigure
+  num={3}
+  caption="BOOT AND ROUTING"
+  rows={[
+    { depth: 0, label: "`boot()`" },
+    { depth: 0, label: "URL has `?share=`?", decision: true },
+    { depth: 1, edge: "yes", label: "`loadSharedEntry()`" },
+    { depth: 1, label: "public read-only view (no login)" },
+    { depth: 1, edge: "no", label: "`initAuth()`" },
+    { depth: 2, edge: "logged in", label: "`load entries`" },
+    { depth: 2, label: "list view" },
+    { depth: 2, edge: "not logged in", label: "login view" },
+  ]}
+  notes={["`?entry=id` private view", "`?share=id` public view", "`history.pushState`, no page reloads"]}
+/>

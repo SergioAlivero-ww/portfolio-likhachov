@@ -1,0 +1,14 @@
+---
+// "Known issue": a thin frame with an amber left edge and a mono label.
+import { inline } from '../../lib/inline';
+
+interface Props {
+  text: string;
+}
+const { text } = Astro.props;
+---
+
+<div class="max-w-text border border-l-2 border-line border-l-amber px-2 py-2 md:px-3">
+  <p class="label text-muted">Known issue</p>
+  <p class="mt-1" set:html={inline(text)} />
+</div>

@@ -7,45 +7,58 @@ hardPart: "a daily reset that never loses your habits."
 live: "https://ritual-by-likhachov.netlify.app"
 code: "https://github.com/SergioAlivero-ww/ritual-habit-tracker"
 meta: "PROJECT 004 · 2026 · JS · LOCALSTORAGE"
+lead: "A habit tracker: add daily habits, tick them off and see today's progress. Every new day, habits reset by themselves."
+stats:
+  - { value: "~160", label: "lines of JavaScript" }
+  - { value: "1", label: "file" }
+  - { value: "May 2026", label: "built" }
+  - { value: "0", label: "libraries" }
 seoDescription: "A habit tracker: add daily habits, tick them off and see today's progress. Every new day, habits reset by themselves."
+sheet:
+  summary:
+    - ["WHAT", "Calm, minimal habit tracker"]
+    - ["MY ROLE", "Solo"]
+    - ["STACK", "Vanilla JavaScript, localStorage, HTML, CSS"]
+    - ["STATUS", "Live. A small project to train the fundamentals."]
+  why:
+    - "After Journalist I wanted to rebuild the basics in a small, clean project: state, rendering from data, events and localStorage. Intentionally simple, but finished and polished, not another generic to-do app."
+  features:
+    - "Add and delete habits"
+    - "Mark habits as done"
+    - '"Completed today: x / y" counter'
+    - "Automatic daily reset"
+    - "Random quote on each visit"
+    - "Saved in localStorage"
+  hardParts:
+    - title: "A reset that never deletes."
+      text: "The daily reset clears only the status, never the habits themselves."
+    - title: "Missing data."
+      text: >-
+        On the first visit `localStorage` returns `null`, so the app has to start from a safe default.
+    - title: "One array, one truth."
+      text: >-
+        The whole UI comes from the `habits` array. Change the data, render again.
+  knownIssue: >-
+    `getTodayDate()` uses `toISOString()`, which is UTC time. In Poland habits reset at 1:00 at night (2:00 in summer), not at midnight. The fix is to build the date from local time.
+  learned:
+    - { lead: "Small projects are the best place to train fundamentals." }
+    - { lead: "Render the UI from the data, never the other way round." }
 ---
 
-import CaseSection from '../../components/case/CaseSection.astro';
-import RitualFigure from '../../components/figures/RitualFigure.astro';
+import FlowFigure from '../../components/figures/FlowFigure.astro';
+import CodeFigure from '../../components/figures/CodeFigure.astro';
 
-<CaseSection label="Summary">
+<FlowFigure
+  num={1}
+  caption="RENDER FROM DATA"
+  chains={[["`habits[]`", "`renderHabits()`", "DOM"]]}
+  loop="`change habits → save → render`"
+/>
 
-A habit tracker: add daily habits, tick them off and see today's progress. Every new day, habits reset by themselves.
-
-</CaseSection>
-
-<CaseSection label="Why I built it">
-
-After Journalist I wanted to rebuild the basics in a smaller, cleaner project: state, rendering from data, events and localStorage.
-
-</CaseSection>
-
-<CaseSection label="How it works">
-
-<RitualFigure />
-
-</CaseSection>
-
-<CaseSection label="Hard parts">
-
-- **A daily reset that never deletes habits,** only their status.
-- **The whole UI rendered from one array.** Change the data, render again.
-
-</CaseSection>
-
-<CaseSection label="Known issue">
-
-`getTodayDate()` uses `toISOString()`, which is UTC time. In Poland habits reset at 1:00 at night (2:00 in summer), not at midnight. The fix is to build the date from local time.
-
-</CaseSection>
-
-<CaseSection label="What I learned">
-
-Small projects are the best place to train fundamentals. Render the UI from the data, never the other way round.
-
-</CaseSection>
+<CodeFigure
+  num={2}
+  caption="DAILY RESET"
+  code={`on load → today = getTodayDate()
+if (lastResetDate ≠ today) → all habits: done = false → save today
+render → "Completed today: x / y"`}
+/>

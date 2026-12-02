@@ -1,0 +1,27 @@
+---
+// "Hard parts": one row per problem. A fixed column with the ID (P-01, P-02 …) on the left,
+// the bold title and the description on the right, a hairline between rows.
+// The IDs follow the order in the MDX file.
+import { inline } from '../../lib/inline';
+
+interface Props {
+  items: { title: string; text: string }[];
+}
+const { items } = Astro.props;
+
+const id = (i: number) => `P-${String(i + 1).padStart(2, '0')}`;
+---
+
+<ol class="border-t border-line">
+  {
+    items.map((item, i) => (
+      <li class="grid grid-cols-[3.5rem_minmax(0,1fr)] items-baseline gap-x-2 border-b border-line py-2 md:grid-cols-[6rem_minmax(0,1fr)]">
+        <span class="font-mono text-small text-muted">{id(i)}</span>
+        <div>
+          <p class="font-semibold" set:html={inline(item.title)} />
+          <p class="mt-0.5" set:html={inline(item.text)} />
+        </div>
+      </li>
+    ))
+  }
+</ol>

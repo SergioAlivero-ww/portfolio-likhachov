@@ -345,65 +345,235 @@ KSeF Cost Radar is a commercial AmberLabs product, so the code is private. I'm h
 
 ---
 
-# PODSTRONY: projekty JS (wspólny wzór)
-Wzór: Summary → Why I built it → How it works (1 rysunek techniczny) → Hard parts → What I learned.
+# PODSTRONY: projekty JS (Journalist, Astra, Ritual) — zatwierdzone 02.12.2026
 
-## Journalist
-`PROJECT 002 · 2025–26 · JS · FIREBASE` · `Live ↗` · `Code ↗`
+## WSPÓLNY WZÓR (Journalist, Astra, Ritual)
+1. Nagłówek: etykieta (mono), tytuł, lead, przyciski Live ↗ i Code ↗
+2. Pasek 4 liczb (jak na stronie głównej)
+3. 00 · Summary (tabela)
+4. 01 · Why I built it
+5. 02 · What it does (lista w 2 kolumnach, z małym znacznikiem przed każdą pozycją)
+6. 03 · Architecture (rysunki techniczne FIG. + ramki z kodem/modelem danych)
+7. 04 · Hard parts (P-01, P-02… : tytuł pogrubiony + opis)
+8. 05 · Self-audit (TYLKO Journalist, tabela) albo 05 · Known issue (Astra, Ritual)
+9. 06 · What I learned
+10. Nawigacja między arkuszami na dole: ← poprzedni · następny →
 
-**Summary:** A journaling app with Google login, a real database and public share links. My first project built without a tutorial, and the first app I use every day.
+Ozdoby jak na stronie głównej: SectionMark przy każdej sekcji, narożniki przy rysunkach i ramkach z kodem, podpisy „FIG. n — …” z „NTS” po prawej, identyfikatory P-01 / A-001 w mono.
 
-**Why I built it:** Courses taught me pieces of JavaScript, but not how they fit together. So I built something real, with real problems, in plain JavaScript on purpose.
+---
 
-**How it works:** FIG. 1:
-`Firestore → entries (state) → UI`, plus the URL as part of the state: `?entry=id` is the private view, `?share=id` is a public, read-only view. Navigation runs on `history.pushState`, without page reloads. Login has two paths: popup on desktop, redirect on mobile. A service worker keeps the app shell in cache.
+# JOURNALIST (/work/journalist)
 
-**Hard parts:**
-- **Login on phones.** `signInWithPopup` didn't work reliably on mobile. I added a separate flow with `signInWithRedirect` and `getRedirectResult()`.
-- **The URL as app state.** Share links open one entry directly, in read-only mode, without reloading the page.
-- **Events on a dynamic UI.** After rendering with `innerHTML`, listeners went missing or got duplicated. I learned to bind them after every render.
+Etykieta: `PROJECT 002 · 2025–26 · JS · FIREBASE`
+Tytuł: **Journalist**
+Lead: A journaling app with Google login, a real database and public share links. My first project built without a tutorial, and the first app I use every day.
+Przyciski: `Live ↗` (https://journalist-e3348.web.app) · `Code ↗` (https://github.com/SergioAlivero-ww/Journalist-app)
 
-**What I learned:** Keep data, state, rendering and events separate. Test on real phones, because mobile has its own bugs. Think in systems, not in lines of code.
+Pasek liczb:
+| ~1,100 | lines of JavaScript |
+| 30 | commits |
+| Dec 2025 – Mar 2026 | built |
+| Daily | in use |
 
-## Astra
-`PROJECT 003 · 2026 · JS · LOCALSTORAGE` · `Live ↗` · `Code ↗`
+## 00 · Summary
+| | |
+|---|---|
+| WHAT | Journaling and notes app for the phone and the web |
+| MY ROLE | Solo: idea, design, code, deployment |
+| STACK | Vanilla JavaScript, Firebase Auth (Google), Firestore, Firebase Hosting, service worker |
+| STATUS | Live. Used every day instead of the default notes app. |
 
-**Summary:** A focus timer: create activities, set daily goals, start, pause and watch live progress.
+## 01 · Why I built it
+Courses taught me pieces of JavaScript, but not how they fit together. Small topics, small examples, no context. So I decided to build something real, with a real purpose and real problems.
 
-**Why I built it:** To understand application state: what you store, what you calculate and what you show.
+I wanted an app simple enough to finish and useful enough to use every day: notes, plans, shopping lists, learning. No framework on purpose. I wanted to understand the DOM, events, state, rendering and data flow first.
 
-**How it works:** FIG. 1 — model stanu (stored → derived → rendered):
+## 02 · What it does
+- Google login, popup on desktop and redirect on mobile
+- Write, edit and delete entries
+- Search and filter by category
+- Full detail view
+- Public read-only share link
+- Draft saved automatically while typing
+- Category dropdown built from existing entries
+- Light and dark theme
+- App shell cached by a service worker
+
+## 03 · Architecture
+FIG. 1 — DATA FLOW
+`Firestore → loadEntriesFromFirestore() → entries (app state) → refreshListUI() → renderEntries() → UI`
+Pod spodem (druga linia, przepływ zapisu): `UI → persistEntry() → Firestore → reload → render`
+Wyróżniony podpis na rysunku: `DATABASE → STATE → UI`
+
+FIG. 2 — DATA MODEL (ramka z modelem danych, mono):
 ```
-stored    { todaySeconds, isRunning, startedAt }
-derived   live = todaySeconds + ⌊(Date.now() − startedAt) / 1000⌋
-rendered  home view + detail view, from the same state
+users/{uid}/entries/{entryId}   private entries
+publicEntries/{entryId}         shared copy, read-only
 ```
 
-**Hard parts:**
-- **Time from timestamps, not `seconds++`.** Start, pause and resume calculate time from `Date.now()`, so the result stays correct even when the browser slows down timers.
-- **Two views, one truth.** The home view and the detail view update live from the same state.
-- **Daily reset** without breaking saved data.
+FIG. 3 — BOOT AND ROUTING
+`boot()` → decyzja: URL has `?share=`?
+- yes → `loadSharedEntry()` → public read-only view (no login)
+- no → `initAuth()` → logged in: `load entries` → list view / not logged in: login view
+Objaśnienie obok: `?entry=id` private view · `?share=id` public view · `history.pushState`, no page reloads
 
-**What I learned:** Design the state before the UI. Separate stored data from calculated values. Plan the architecture before adding features.
+## 04 · Hard parts
+- **P-01 · Login on phones.** `signInWithPopup` failed on mobile browsers. Fix: a separate mobile flow with `signInWithRedirect` and `getRedirectResult()` on load. My first lesson in environment-specific behavior.
+- **P-02 · Shared links.** A link had to open one entry directly, without login and without edit buttons. Fix: `boot()` checks `?share=` before auth, `initAuth()` never overrides the public view, and the entry is copied to `publicEntries`.
+- **P-03 · Events on a dynamic UI.** The detail view is rendered with `innerHTML`, and listeners went missing or got duplicated. Fix: one `bindDetailEvents()`, called once after each render.
+- **P-04 · Mobile-only bugs.** Scroll jumps while typing, sticky hover states, tap highlight, long words breaking cards. Fix: `overflow-wrap`, `word-break`, touch states and reworked textarea behavior.
+- **P-05 · Copying links in Safari.** `navigator.clipboard` isn't always available. Fix: a fallback with `execCommand`, then a prompt.
 
-## Ritual
-`PROJECT 004 · 2026 · JS · LOCALSTORAGE` · `Live ↗` · `Code ↗`
+## 05 · Self-audit
+When the app worked, I audited my own code and fixed what would break later.
 
-**Summary:** A habit tracker: add daily habits, tick them off and see today's progress. Every new day, habits reset by themselves.
+| ID | PROBLEM | FIX | STATUS |
+|---|---|---|---|
+| A-001 | openEntry() set ?entry= even in public view | Skip it in public view | Done |
+| A-002 | Listeners attached inside the render | One bindDetailEvents() after render | Done |
+| A-004 | renderEntries() called in many places, even before login | One source of truth for rendering | Done |
+| A-005 | showListView() mixed navigation with data | Views only switch; render runs only when entries change | Done |
+| A-006 | Two different save flows | One persistEntry() for both | Done |
 
-**Why I built it:** After Journalist I wanted to rebuild the basics in a smaller, cleaner project: state, rendering from data, events and localStorage.
+## 06 · What I learned
+- **Think in systems.** Data, state, rendering and events are separate parts.
+- **Change data, then re-render.** One source of truth makes the app predictable.
+- **Real debugging.** Bugs without clear reasons, and bugs that only happen on phones.
+- **From "make it work" to "make it feel right".** Spacing, interactions, small UX details.
+- **What it means to finish.** Features, fixes, clean-up, documentation, deployment.
 
-**How it works:** FIG. 1 — logika resetu:
+Nawigacja: `← 001 KSeF Cost Radar` · `003 Astra →`
+
+---
+
+# ASTRA (/work/astra)
+
+Etykieta: `PROJECT 003 · 2026 · JS · LOCALSTORAGE`
+Tytuł: **Astra**
+Lead: A focus timer: create activities, set daily goals, start, pause and watch live progress.
+Przyciski: `Live ↗` (https://astra-focus-tracker.netlify.app/) · `Code ↗` (https://github.com/SergioAlivero-ww/astra-focus-tracker)
+
+Pasek liczb:
+| ~420 | lines of JavaScript |
+| 11 | commits |
+| May – Jun 2026 | built |
+| 0 | libraries |
+
+## 00 · Summary
+| | |
+|---|---|
+| WHAT | Minimal time tracker focused on where your time really goes |
+| MY ROLE | Solo: planning, design, code, deployment |
+| STACK | Vanilla JavaScript, localStorage, HTML, CSS |
+| STATUS | Live. Finished as a portfolio project. |
+
+## 01 · Why I built it
+After Journalist I wanted a project with more complex state. Each activity in Astra has its own identity, timer, goal, progress and reset logic. The goal was not more features. It was to understand state: what you store, what you calculate and what you show.
+
+## 02 · What it does
+- Create and delete activities
+- Daily goal per activity
+- Start, pause, resume
+- Live timer on the card and in the detail view
+- Live progress and progress bar
+- "Goal achieved" modal, once a day
+- Reset with confirmation
+- Automatic daily reset
+- Saved in localStorage
+
+## 03 · Architecture
+FIG. 1 — STATE MODEL (trzy warstwy)
+```
+STORED     { id, name, goalHours, todaySeconds, isRunning, startedAt,
+             lastResetDate, goalAchievedShown }
+DERIVED    getDisplaySeconds()   getProgress()
+RENDERED   activity cards · detail view · progress bar
+```
+
+FIG. 2 — TIMER (dwa przejścia stanu)
+```
+Start   isRunning = true,  startedAt = Date.now()
+Pause   todaySeconds += ⌊(Date.now() − startedAt) / 1000⌋
+        isRunning = false, startedAt = null
+```
+Formuła postępu obok (z kodu): `progress = round( todaySeconds / (goalHours × 3600) × 100 )`
+
+FIG. 3 — STARTUP
+`loadFromStorage() → dailyReset() → renderActivities()`
+
+## 04 · Hard parts
+- **P-01 · Timestamps instead of `seconds++`.** Counting seconds would have been easier, but browsers slow down timers in background tabs. Astra saves the start moment and calculates elapsed time from timestamps. It took several sessions to understand, and it was worth it.
+- **P-02 · Stored vs calculated.** The timer doesn't save every second. It calculates what to display and updates stored time only on pause. Understanding this split was the main goal of the project.
+- **P-03 · Two views, one truth.** Cards and the detail view update every second from the same state. Each card carries a `data-id`, so the app updates one element without re-rendering the whole view.
+- **P-04 · Buttons from state.** `startBtn.disabled = isRunning` and `pauseBtn.disabled = !isRunning`, so double clicks on Start can't break the timer.
+
+## 05 · Known issue
+`lastResetDate` comes from `toISOString()`, which is UTC time. In Poland the daily reset happens at 1:00 at night (2:00 in summer), not at midnight. The fix is to build the date from local time.
+
+## 06 · What I learned
+- **Design the state before the UI.** The shape of the data decides how hard the rest will be.
+- **Separate stored data from calculated values.**
+- **Understand before building.** Some days I wrote almost no code and only mapped the flow. Those days saved the most time.
+
+Nawigacja: `← 002 Journalist` · `004 Ritual →`
+
+---
+
+# RITUAL (/work/ritual)
+
+Etykieta: `PROJECT 004 · 2026 · JS · LOCALSTORAGE`
+Tytuł: **Ritual**
+Lead: A habit tracker: add daily habits, tick them off and see today's progress. Every new day, habits reset by themselves.
+Przyciski: `Live ↗` (https://ritual-by-likhachov.netlify.app) · `Code ↗` (https://github.com/SergioAlivero-ww/ritual-habit-tracker)
+
+Pasek liczb:
+| ~160 | lines of JavaScript |
+| 1 | file |
+| May 2026 | built |
+| 0 | libraries |
+
+## 00 · Summary
+| | |
+|---|---|
+| WHAT | Calm, minimal habit tracker |
+| MY ROLE | Solo |
+| STACK | Vanilla JavaScript, localStorage, HTML, CSS |
+| STATUS | Live. A small project to train the fundamentals. |
+
+## 01 · Why I built it
+After Journalist I wanted to rebuild the basics in a small, clean project: state, rendering from data, events and localStorage. Intentionally simple, but finished and polished, not another generic to-do app.
+
+## 02 · What it does
+- Add and delete habits
+- Mark habits as done
+- "Completed today: x / y" counter
+- Automatic daily reset
+- Random quote on each visit
+- Saved in localStorage
+
+## 03 · Architecture
+FIG. 1 — RENDER FROM DATA
+`habits[] → renderHabits() → DOM`
+Każda akcja (dodaj, odhacz, usuń) wraca tą samą drogą: `change habits → save → render`
+
+FIG. 2 — DAILY RESET
 ```
 on load → today = getTodayDate()
 if (lastResetDate ≠ today) → all habits: done = false → save today
 render → "Completed today: x / y"
 ```
 
-**Hard parts:**
-- **A daily reset that never deletes habits,** only their status.
-- **The whole UI rendered from one array.** Change the data, render again.
+## 04 · Hard parts
+- **P-01 · A reset that never deletes.** The daily reset clears only the status, never the habits themselves.
+- **P-02 · Missing data.** On the first visit `localStorage` returns `null`, so the app has to start from a safe default.
+- **P-03 · One array, one truth.** The whole UI comes from the `habits` array. Change the data, render again.
 
-**Known issue:** `getTodayDate()` uses `toISOString()`, which is UTC time. In Poland habits reset at 1:00 at night (2:00 in summer), not at midnight. The fix is to build the date from local time.
+## 05 · Known issue
+`getTodayDate()` uses `toISOString()`, which is UTC time. In Poland habits reset at 1:00 at night (2:00 in summer), not at midnight. The fix is to build the date from local time.
 
-**What I learned:** Small projects are the best place to train fundamentals. Render the UI from the data, never the other way round.
+## 06 · What I learned
+- **Small projects are the best place to train fundamentals.**
+- **Render the UI from the data, never the other way round.**
+
+Nawigacja: `← 003 Astra` · `001 KSeF Cost Radar →`

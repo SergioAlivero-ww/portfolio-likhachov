@@ -1,0 +1,46 @@
+---
+// Code or a data model as a figure: mono text on the lighter sheet, crop marks and caption
+// (Figure). Optional note under a hairline, e.g. a formula.
+//
+// Aligned code is really two columns: a name, then (after 2 or more spaces) its value,
+//   STORED     { id, name, … }
+//   users/{uid}/entries/{entryId}   private entries
+// From 768 px both columns sit side by side, aligned like the original.
+// Phones: the value goes under its name, indented, so nothing scrolls sideways.
+// Lines without such a gap use the full width; when they wrap, the rest is indented.
+import Figure from '../Figure.astro';
+
+interface Props {
+  num: number;
+  caption: string;
+  code: string;
+  note?: string;
+}
+const { num, caption, code, note } = Astro.props;
+
+// "STORED     { id, … }" → { name: "STORED", value: "{ id, … }" }
+// "           lastResetDate, … }" → { name: "", value: "lastResetDate, … }" } (continues the line above)
+// "on load → today = getTodayDate()" → { name: "on load → today = getTodayDate()", value: null }
+const lines = code.split('\n').map((line) => {
+  const match = line.match(/^(.*?) {2,}(.*)$/);
+  return match ? { name: match[1], value: match[2] } : { name: line, value: null };
+});
+---
+
+<Figure num={num} caption={caption} class="max-w-[720px]">
+  <div class="grid font-mono text-small break-words md:grid-cols-[max-content_minmax(0,1fr)] md:gap-x-[3ch]">
+    {
+      lines.map((line) =>
+        line.value === null ? (
+          <span class="pl-[2ch] -indent-[2ch] md:col-span-2">{line.name}</span>
+        ) : (
+          <>
+            <span class:list={[!line.name && 'hidden md:block']}>{line.name}</span>
+            <span class="pl-[2ch] whitespace-pre-wrap md:pl-0">{line.value}</span>
+          </>
+        ),
+      )
+    }
+  </div>
+  {note && <p class="mt-2 border-t border-line pt-2 font-mono text-small break-words">{note}</p>}
+</Figure>

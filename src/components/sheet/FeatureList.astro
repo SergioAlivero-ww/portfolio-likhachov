@@ -1,0 +1,21 @@
+---
+// "What it does": two columns from 768 px, one on phones.
+// A small mono "+" before each item, a hairline between items.
+interface Props {
+  items: string[];
+}
+const { items } = Astro.props;
+---
+
+<ul class="border-t border-line md:columns-2 md:gap-6">
+  {
+    items.map((item) => (
+      <li class="flex break-inside-avoid gap-1.5 border-b border-line py-1">
+        <span class="font-mono text-muted" aria-hidden="true">
+          +
+        </span>
+        <span>{item}</span>
+      </li>
+    ))
+  }
+</ul>

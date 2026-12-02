@@ -4,6 +4,9 @@ import type { RegisterRow } from '../components/Register.astro';
 
 export type WorkEntry = CollectionEntry<'work'>;
 
+/** Sections of a JS project page (frontmatter "sheet") */
+export type Sheet = NonNullable<WorkEntry['data']['sheet']>;
+
 /** All projects, sorted by register number (001, 002…) */
 export async function getWork(): Promise<WorkEntry[]> {
   const entries = await getCollection('work');
@@ -13,6 +16,16 @@ export async function getWork(): Promise<WorkEntry[]> {
 /** Projects with their own page, in register order */
 export async function getWorkPages(): Promise<WorkEntry[]> {
   return (await getWork()).filter((entry) => entry.data.page);
+}
+
+/** Previous and next project page, in register order; the last one leads back to the first */
+export async function getNeighbours(entry: WorkEntry): Promise<{ prev: WorkEntry; next: WorkEntry }> {
+  const pages = await getWorkPages();
+  const i = pages.findIndex((page) => page.id === entry.id);
+  return {
+    prev: pages[(i - 1 + pages.length) % pages.length],
+    next: pages[(i + 1) % pages.length],
+  };
 }
 
 /** URL of a project page */

@@ -19,7 +19,14 @@ const hasWide = Astro.slots.has('wide');
 
 <section class="grid gap-x-6 gap-y-2 pb-4 md:pb-5 lg:grid-cols-[13rem_minmax(0,1fr)]">
   <div class="lg:col-span-2">
-    <SectionMark size="sm" num={num} total={total} label={label} prefix={num ? `${num} · ` : undefined} />
+    <SectionMark
+      size="sm"
+      num={num}
+      total={total}
+      label={label}
+      prefix={num ? `${num} · ` : undefined}
+      as={title ? 'p' : 'h2'}
+    />
   </div>
   <div class="min-w-0 lg:col-start-2">
     {title && <h2 class="max-w-[28ch] text-title font-semibold tracking-tight text-balance">{title}</h2>}

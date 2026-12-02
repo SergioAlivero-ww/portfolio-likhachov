@@ -2,6 +2,7 @@
 // Bar of key numbers. Hairline grid: the gaps between cells show the line colour.
 // Phones: one row per number.
 // 3 numbers: 3 columns from 640px. 4 numbers: 2 columns from 640px, 4 from 1024px.
+// A long value (e.g. "Dec 2025 – Mar 2026") wraps onto two balanced lines instead of overflowing.
 interface Props {
   items: { value: string; label: string }[];
 }
@@ -14,7 +15,7 @@ const columns = items.length === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2 lg:grid-
     items.map((item) => (
       <div class="flex flex-row-reverse items-baseline justify-between gap-2 bg-sheet px-2 py-2 sm:flex-col-reverse sm:items-start sm:justify-start sm:gap-1 sm:py-2.5">
         <dt class="label text-right text-muted sm:text-left">{item.label}</dt>
-        <dd class="font-mono text-stat font-medium tracking-tight whitespace-nowrap">{item.value}</dd>
+        <dd class="font-mono text-stat font-medium tracking-tight text-balance">{item.value}</dd>
       </div>
     ))
   }
