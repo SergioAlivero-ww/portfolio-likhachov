@@ -14,6 +14,8 @@
   --color-muted: #4F4B45;      /* secondary text: 7.1:1 on paper, 6.9:1 with the grain
                                   (WCAG AA with margin) */
   --color-line: #D9D3C8;       /* hairlines that separate content */
+  --color-grey: #6F6A62;       /* dark grey for older items in graphics (Experience ruler):
+                                  4.4:1 on paper, clearly lighter than ink */
   --color-amber: #E0A852;      /* highlighter: max 1–2 times per screen,
                                   never as text colour (too light on paper) */
 
